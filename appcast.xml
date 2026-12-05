@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+  <channel>
+    <title>Glance updates</title>
+    <link>https://majiddgull.github.io/GlanceAI/appcast.xml</link>
+    <description>New versions of Glance for Mac.</description>
+    <language>en</language>
+    <!-- Each release adds an <item> here with sparkle:version (CFBundleVersion) and an
+         enclosure signed with: swift scripts/update-sign.swift sign build/Glance.zip -->
+  </channel>
+</rss>

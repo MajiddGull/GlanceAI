@@ -203,7 +203,7 @@ footer a { text-decoration: none } footer a:hover { color: var(--fg) } footer .s
         <li>Copy the key. It starts with <code>gsk_</code> and Groq shows it only once.</li>
         <li>Paste it into Glance's setup window and click <b>Check Key</b>.</li>
       </ol>
-      <p class="note">The key is stored in your Mac's Keychain, never on any server of ours. You can change it later in Glance → Settings → AI.</p>
+      <p class="note">The key is stored only on your Mac, in a file only your account can read, never on any server of ours. You can change it later in Glance → Settings → AI.</p>
     </div>
     <div class="shots">
       <figure class="shot"><img src="img/onboarding-3-light.png" width="550" height="520" alt="Glance setup window: Connect your Groq key, with a field to paste the key and a Check Key button."><figcaption>Paste the key and click Check Key.</figcaption></figure>
@@ -232,7 +232,7 @@ footer a { text-decoration: none } footer a:hover { color: var(--fg) } footer .s
       <div class="item"><h3>What it reads</h3><p>Only the text you selected, and the sentence around it, at the moment you tap <span class="key">⌥</span>. It doesn't read your screen in the background, take screenshots or look at other apps' files.</p></div>
       <div class="item"><h3>Keyboard</h3><p>Glance watches for a lone tap of the Option key so it knows when to start. It doesn't record, store or send what you type.</p></div>
       <div class="item"><h3>What leaves your Mac</h3><p>Your selection, its sentence and the page title or address go to Groq with your own key, to write the explanation. If you're on Pro, Glance checks your licence with Dodo Payments about once a day. It also checks GitHub for updates. Nothing else.</p></div>
-      <div class="item"><h3>What stays on your Mac</h3><p>Your notes, saved answers and settings. Your Groq key and licence sit in the macOS Keychain. No account, no analytics, no tracking, no ads.</p></div>
+      <div class="item"><h3>What stays on your Mac</h3><p>Your notes, saved answers and settings. Your Groq key and licence sit in a private file only your Mac account can read. No account, no analytics, no tracking, no ads.</p></div>
       <div class="item"><h3>You stay in control</h3><p>Turn off Accessibility for Glance at any time and it stops reading anything. Settings → Privacy and data can export or delete everything, and <a href="#uninstall">uninstalling</a> removes it fully. Questions: <a href="mailto:maajidgull@gmail.com">maajidgull@gmail.com</a>.</p></div>
     </div>
   </section>
@@ -245,7 +245,7 @@ footer a { text-decoration: none } footer a:hover { color: var(--fg) } footer .s
       <div class="item"><h3>“No text is selected”</h3><p>Select the word first, then tap ⌥ while it's still highlighted. A few apps (some games and remote desktops) don't share their text with macOS; copy the text into Notes or a browser and try there.</p></div>
       <div class="item"><h3>“Groq didn't accept your key”</h3><p>Make a new key at <a href="https://console.groq.com/keys">console.groq.com/keys</a>, then paste it in Glance → Settings → AI and click Test Key.</p></div>
       <div class="item"><h3>Answers in Chrome are too general</h3><p>In Chrome choose View → Developer → Allow JavaScript from Apple Events. Also check System Settings → Privacy &amp; Security → Automation: Glance should be allowed to control Google Chrome.</p></div>
-      <div class="item"><h3>macOS asks for my password about “Glance” in the Keychain</h3><p>After an update, macOS may ask once whether Glance can read its own saved key. Enter your Mac password and click <b>Always Allow</b>.</p></div>
+      <div class="item"><h3>“Groq rate limit hit”</h3><p>Groq's free tier allows a burst of lookups per minute. Wait a few seconds and tap ⌥ again. Heavy readers can add billing in the Groq console.</p></div>
     </div>
   </section>
 
@@ -268,8 +268,8 @@ footer a { text-decoration: none } footer a:hover { color: var(--fg) } footer .s
     <div class="grid">
       <div class="item"><h3>1. Free your licence (Pro only)</h3><p>Glance menu → <b>Deactivate This Mac</b>, so the key works on another Mac.</p></div>
       <div class="item"><h3>2. Quit and delete the app</h3><p>Glance menu → <b>Quit Glance</b>, then drag Glance from Applications to the Bin.</p></div>
-      <div class="item"><h3>3. Delete its files (removes your notes)</h3><p>In Finder press ⇧⌘G and remove <code>~/Library/Application Support/Glance</code>, <code>~/Library/Logs/Glance</code> and <code>~/Library/Preferences/dev.glance.Glance.plist</code>.</p></div>
-      <div class="item"><h3>4. Remove keys and permissions</h3><p>In Keychain Access, search “Glance” and delete the items. In System Settings → Privacy &amp; Security → Accessibility and Automation, select Glance and click −.</p></div>
+      <div class="item"><h3>3. Delete its files (removes your notes)</h3><p>In Finder press ⇧⌘G and remove <code>~/Library/Application Support/Glance</code> (notes and saved keys), <code>~/Library/Logs/Glance</code> and <code>~/Library/Preferences/dev.glance.Glance.plist</code>.</p></div>
+      <div class="item"><h3>4. Remove keys and permissions</h3><p>Step 3 already removed your saved keys. In System Settings → Privacy &amp; Security → Accessibility and Automation, select Glance and click −.</p></div>
     </div>
   </section>
 
