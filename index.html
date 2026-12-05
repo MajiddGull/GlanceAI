@@ -69,8 +69,8 @@ nav .links a:hover { color: var(--fg) }
 .scene .chap { font: 500 13px/1.4 var(--ui); color: var(--fg3); margin-bottom: 14px }
 .scene .dim { color: var(--fg3) }
 .scene .sel { background: var(--sel); border-radius: 2px; padding: 0 1px }
-.scene .pop { position: absolute; left: min(600px, 54%); top: 150px; width: 380px; max-width: 42% }
-.scene .pop img { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 24px 60px rgba(0,0,0,.18) }
+.scene .pop { position: absolute; left: min(620px, 55%); top: 205px; width: 380px; max-width: 42% }
+.scene .pop img { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 3px rgba(0,0,0,.08)) drop-shadow(0 18px 30px rgba(0,0,0,.16)) }
 .scene .tap { position: absolute; right: 20px; bottom: 16px; font-size: 12px; color: var(--fg3) }
 @media (prefers-reduced-motion: no-preference) {
   .scene .sel { animation: selIn .35s ease-out .3s both }
@@ -178,16 +178,16 @@ footer .sp { margin-left: auto }
         <span class="meta">macOS 14 or later, Apple silicon · <a href="install.html">5-minute setup guide</a></span>
       </div>
       <figure class="stage">
-        <div class="scene" role="img" aria-label="A page about operating systems with the word kernel selected, and the Glance panel next to it explaining kernel in this context.">
-          <div class="bar"><i></i><i></i><i></i><span>pages.cs.wisc.edu · Operating Systems: Three Easy Pieces</span></div>
+        <div class="scene" role="img" aria-label="API documentation with the word idempotent selected, and the Glance panel next to it explaining it in this context.">
+          <div class="bar"><i></i><i></i><i></i><span>docs.stripe.com · Idempotent requests</span></div>
           <div class="read">
-            <p class="chap">Chapter 6 · Limited Direct Execution</p>
-            <p>To let a program do something restricted, like reading the disk, the hardware offers a way to ask for help. The program executes a special trap instruction, which jumps into the <span class="sel">kernel</span> and raises the privilege level to kernel mode. Once there, the system can perform whatever privileged operations are needed, and then return to the program with a return-from-trap instruction.</p>
-            <p class="dim">When finished, the OS calls a special instruction that returns into the calling user program while lowering the privilege level back to user mode.</p>
+            <p class="chap">API reference · Idempotent requests</p>
+            <p>The API supports idempotency for safely retrying requests without accidentally performing the same operation twice. When creating or updating an object, use an idempotency key. Then, if a connection error occurs, you can safely repeat the request without risk of creating a second object. All POST requests accept idempotency keys, and GET and DELETE requests are <span class="sel">idempotent</span> by definition.</p>
+            <p class="dim">Keys are removed from the system automatically after they're at least 24 hours old, and a new request is generated if a key is reused after the original is pruned.</p>
           </div>
           <picture class="pop">
-            <source srcset="img/popup-answer-dark.png" media="(prefers-color-scheme: dark)">
-            <img src="img/popup-answer-light.png" width="380" height="247" alt="">
+            <source srcset="img/popup-hero-dark.png" media="(prefers-color-scheme: dark)">
+            <img src="img/popup-hero-light.png" width="380" height="223" alt="">
           </picture>
           <div class="tap"><span class="key">⌥</span> tapped · 0.19 s</div>
         </div>
