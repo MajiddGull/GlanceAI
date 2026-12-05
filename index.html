@@ -179,11 +179,11 @@ footer .sp { margin-left: auto }
       </div>
       <figure class="stage">
         <div class="scene" role="img" aria-label="API documentation with the word idempotent selected, and the Glance panel next to it explaining it in this context.">
-          <div class="bar"><i></i><i></i><i></i><span>docs.stripe.com · Idempotent requests</span></div>
+          <div class="bar"><i></i><i></i><i></i><span>api docs · Retrying requests</span></div>
           <div class="read">
-            <p class="chap">API reference · Idempotent requests</p>
-            <p>The API supports idempotency for safely retrying requests without accidentally performing the same operation twice. When creating or updating an object, use an idempotency key. Then, if a connection error occurs, you can safely repeat the request without risk of creating a second object. All POST requests accept idempotency keys, and GET and DELETE requests are <span class="sel">idempotent</span> by definition.</p>
-            <p class="dim">Keys are removed from the system automatically after they're at least 24 hours old, and a new request is generated if a key is reused after the original is pruned.</p>
+            <p class="chap">Payments API · Retrying requests</p>
+            <p>Networks fail. If a charge request times out, your server can't tell whether the payment went through. Send every charge with a unique request key and our servers remember the result, so retrying the same request is always safe: charges made this way are <span class="sel">idempotent</span>, and a customer is never billed twice for one order.</p>
+            <p class="dim">Request keys expire after 24 hours. Retrying with an expired key is treated as a brand-new request.</p>
           </div>
           <picture class="pop">
             <source srcset="img/popup-hero-dark.png" media="(prefers-color-scheme: dark)">
