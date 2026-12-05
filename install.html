@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set up Glance · 5 minutes</title>
+<meta name="description" content="Install Glance on your Mac in about five minutes: download, open, allow two permissions, add a free Groq key, try your first lookup.">
+<style>
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --raised: #f2f2f0; --fg: #1b1b1d; --fg2: #4f4f55; --fg3: #6b6b72;
+  --line: rgba(27,27,29,.10); --hl: #ffd84a; --hl-ink: #1b1b1d; --sel: rgba(10,102,232,.20);
+  --btn: #1b1b1d; --btn-fg: #ffffff;
+  --shadow: 0 1px 2px rgba(0,0,0,.05), 0 16px 40px rgba(0,0,0,.08);
+  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --read: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #121213; --surface: #1c1c1e; --raised: #242427; --fg: #ececee; --fg2: #b0b0b6; --fg3: #909096;
+  --line: rgba(236,236,238,.11); --hl: #e6bd34; --hl-ink: #141415; --sel: rgba(59,140,255,.32);
+  --btn: #ececee; --btn-fg: #141415; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 20px 48px rgba(0,0,0,.45); color-scheme: dark } }
+
+* { box-sizing: border-box }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--ui); -webkit-font-smoothing: antialiased }
+::selection { background: var(--sel) }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 6px }
+h1, h2, h3, p { margin: 0 }
+h1, h2 { text-wrap: balance }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(24px, env(safe-area-inset-left, 0px)) max(24px, env(safe-area-inset-right, 0px)) }
+.key { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 .3em; border-radius: .32em;
+  font: 500 .82em/1 var(--ui); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 0 var(--line); vertical-align: .08em }
+mark { color: var(--hl-ink); background: linear-gradient(transparent 10%, var(--hl) 10%, var(--hl) 92%, transparent 92%); padding: 0 .08em; border-radius: .12em }
+code { font: .88em ui-monospace, "SF Mono", Menlo, monospace; background: var(--raised); padding: .1em .35em; border-radius: 5px; overflow-wrap: anywhere }
+
+nav { display: flex; align-items: center; gap: 28px; height: 72px }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none }
+nav .links { margin-left: auto; display: flex; gap: 24px; font-size: 14px; color: var(--fg2) }
+nav .links a { text-decoration: none } nav .links a:hover { color: var(--fg) }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 12px; font: 500 16px/1 var(--ui);
+  background: var(--btn); color: var(--btn-fg); text-decoration: none; transition: transform .12s cubic-bezier(.22,1,.36,1), opacity .12s }
+.btn:hover { opacity: .9 } .btn:active { transform: scale(.98) }
+.btn svg { width: 18px; height: 18px }
+
+.top { padding-block: 64px 24px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; align-items: end }
+.top h1 { font: 500 clamp(38px, 5.6vw, 64px)/1.05 var(--read); letter-spacing: -0.03em; max-width: 15ch }
+.top .sub { margin-top: 20px; font-size: 19px; color: var(--fg2); max-width: 36rem }
+.top .acts { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px }
+.top .meta { font-size: 14px; color: var(--fg3) }
+.toc { font-size: 14px; color: var(--fg2); border-left: 1px solid var(--line); padding-left: 24px }
+.toc p { color: var(--fg3); margin-bottom: 8px }
+.toc ol { margin: 0; padding-left: 18px; display: grid; gap: 4px }
+.toc a { text-decoration: none } .toc a:hover { color: var(--fg); text-decoration: underline }
+
+.step { display: grid; grid-template-columns: 56px minmax(0, 34rem) minmax(0, 1fr); gap: 0 40px; padding-block: 56px; border-top: 1px solid var(--line) }
+.step .n { font: 500 28px/1.2 var(--read); color: var(--fg3); font-variant-numeric: tabular-nums }
+.step h2 { font: 500 clamp(26px, 3vw, 32px)/1.15 var(--read); letter-spacing: -0.015em }
+.step .body { color: var(--fg2) }
+.step .body > * + * { margin-top: 14px }
+.step .body h2 + * { margin-top: 16px }
+.step .body b { color: var(--fg); font-weight: 600 }
+.step .body ol, .step .body ul { padding-left: 20px; margin-bottom: 0 } .step .body li + li { margin-top: 6px }
+.note { font-size: 14px; color: var(--fg3) }
+.shot { margin: 0; align-self: start }
+.shot img { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow), 0 0 0 1px var(--line); background: var(--surface) }
+.shot img.narrow { max-width: 300px }
+.shot figcaption { margin-top: 10px; font-size: 13px; color: var(--fg3) }
+.shot + .shot { margin-top: 24px }
+
+.practice { font: 400 20px/1.75 var(--read); color: var(--fg); background: var(--surface); border-radius: 14px; padding: 28px 32px;
+  box-shadow: var(--shadow), 0 0 0 1px var(--line) }
+
+.section { padding-block: 64px; border-top: 1px solid var(--line) }
+.section > h2 { font: 500 clamp(28px, 3.4vw, 36px)/1.15 var(--read); letter-spacing: -0.02em; max-width: 22ch }
+.section > p.lead { margin-top: 14px; color: var(--fg2); max-width: 38rem; font-size: 17px }
+.grid { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px }
+.item { padding-block: 22px 26px; border-top: 1px solid var(--line) }
+.item h3 { font: 600 16px/1.35 var(--ui) }
+.item p { margin-top: 6px; color: var(--fg2); font-size: 15px }
+.item p + p { margin-top: 8px }
+
+.prices { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.price { background: var(--surface); border-radius: 14px; padding: 24px; box-shadow: 0 0 0 1px var(--line) }
+.price .p { font: 500 30px/1.1 var(--read); letter-spacing: -0.02em; margin-top: 8px }
+.price .p small { font: 400 14px var(--ui); color: var(--fg3); letter-spacing: 0 }
+.price .d { margin-top: 10px; font-size: 14px; color: var(--fg2) }
+
+footer { margin-top: 64px; padding-block: 32px 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px 32px; font-size: 13px; color: var(--fg3) }
+footer a { text-decoration: none } footer a:hover { color: var(--fg) } footer .sp { margin-left: auto }
+
+@media (max-width: 960px) {
+  .top { grid-template-columns: minmax(0, 1fr); gap: 32px }
+  .toc { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px }
+  .step { grid-template-columns: 40px minmax(0, 1fr); gap: 24px 20px }
+  .step .shots { grid-column: 2 }
+}
+@media (max-width: 700px) {
+  nav .links { display: none }
+  .top { padding-top: 32px }
+  .step { grid-template-columns: minmax(0, 1fr); padding-block: 40px }
+  .step .n { font-size: 20px } .step .shots { grid-column: 1 }
+  .grid, .prices { grid-template-columns: minmax(0, 1fr) }
+  .practice { font-size: 18px; padding: 22px }
+  footer .sp { margin-left: 0 }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="dl" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.6 8 10.8l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="wrap">
+  <nav aria-label="Main">
+    <a class="brand" href="index.html"><span class="key">⌥</span>Glance</a>
+    <div class="links"><a href="index.html#how">How it works</a><a href="#pricing">Pricing</a><a href="#safe">Is it safe?</a><a href="#help">Help</a></div>
+  </nav>
+
+  <header class="top">
+    <div>
+      <h1>Set up Glance in five minutes</h1>
+      <p class="sub">Six short steps. At the end you'll select a word, tap <span class="key">⌥</span>, and read what it means right where you are.</p>
+      <div class="acts">
+        <a class="btn" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download Glance</a>
+        <span class="meta">Mac only · macOS 14 Sonoma or later · Apple silicon</span>
+      </div>
+    </div>
+    <div class="toc" aria-label="Steps">
+      <p>On this page</p>
+      <ol>
+        <li><a href="#s1">Download</a></li>
+        <li><a href="#s2">Move to Applications</a></li>
+        <li><a href="#s3">Open it the first time</a></li>
+        <li><a href="#s4">Allow two permissions</a></li>
+        <li><a href="#s5">Add your free Groq key</a></li>
+        <li><a href="#s6">Your first lookup</a></li>
+      </ol>
+      <p style="margin-top:16px"><a href="#safe">Is it safe?</a> · <a href="#help">Problems</a> · <a href="#pricing">Pricing</a> · <a href="#uninstall">Uninstall</a></p>
+    </div>
+  </header>
+
+  <section class="step" id="s1" aria-labelledby="s1-h">
+    <div class="n">1</div>
+    <div class="body">
+      <h2 id="s1-h">Download the app</h2>
+      <p>Click <b>Download Glance</b> above. You get a file called <code>Glance.dmg</code> in your Downloads folder, a few megabytes.</p>
+      <p class="note">Glance needs a Mac with Apple silicon (M1 or newer) running macOS 14 or later. Check under Apple menu → About This Mac.</p>
+    </div>
+  </section>
+
+  <section class="step" id="s2" aria-labelledby="s2-h">
+    <div class="n">2</div>
+    <div class="body">
+      <h2 id="s2-h">Drag it into Applications</h2>
+      <p>Double-click <code>Glance.dmg</code>. A window opens with the Glance icon and your Applications folder. Drag <b>Glance</b> onto <b>Applications</b>, then close the window and eject the disk in Finder's sidebar.</p>
+      <p class="note">Don't run Glance from inside the disk window. macOS only keeps its permissions when it lives in Applications.</p>
+    </div>
+  </section>
+
+  <section class="step" id="s3" aria-labelledby="s3-h">
+    <div class="n">3</div>
+    <div class="body">
+      <h2 id="s3-h">Open it the first time</h2>
+      <p>Open Applications and double-click <b>Glance</b>. macOS shows <b>“Glance” Not Opened</b>, because Glance isn't yet registered with Apple's paid developer programme. Click <b>Done</b>, not Move to Trash.</p>
+      <ol>
+        <li>Open <b>System Settings</b> → <b>Privacy &amp; Security</b>.</li>
+        <li>Scroll down to <b>Security</b>. You'll see “Glance” was blocked to protect your Mac.</li>
+        <li>Click <b>Open Anyway</b>, enter your Mac password, then click <b>Open Anyway</b> once more.</li>
+      </ol>
+      <p>You only do this once. Updates open normally. Read <a href="#safe">why this warning appears</a>.</p>
+      <p class="note">On recent macOS, right-click → Open no longer skips this warning. Use Open Anyway in System Settings.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img class="narrow" src="img/gatekeeper.png" width="260" height="268" alt="macOS dialog: “Glance” Not Opened. Apple could not verify Glance is free of malware. Buttons: Move to Trash, Done."><figcaption>Click Done.</figcaption></figure>
+      <figure class="shot"><img src="img/open-anyway.png" width="480" height="180" alt="System Settings, Privacy and Security, Security section: “Glance” was blocked to protect your Mac, with an Open Anyway button."><figcaption>Privacy &amp; Security, near the bottom.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="step" id="s4" aria-labelledby="s4-h">
+    <div class="n">4</div>
+    <div class="body">
+      <h2 id="s4-h">Allow two permissions</h2>
+      <p>A short setup window opens. Glance lives in your menu bar (the <span class="key">⌥</span> icon at the top right), not in the Dock.</p>
+      <p><b>Accessibility</b> lets Glance read the text you selected when you tap <span class="key">⌥</span>. Click <b>Open System Settings</b>, find Glance in the Accessibility list and turn its switch on. The setup window notices by itself.</p>
+      <p><b>Chrome</b> (only if you use Chrome): the first time you look something up there, macOS asks “Glance wants access to control Google Chrome”. Click <b>Allow</b>. Glance uses it to read the paragraph around your selection, so the meaning fits the page.</p>
+      <p><b>Optional, better answers in Chrome:</b> in Chrome's menu bar choose <b>View → Developer → Allow JavaScript from Apple Events</b>. Without it Glance still works, with a little less context.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="img/onboarding-2-light.png" width="550" height="520" alt="Glance setup window: Let Glance see your selection, with Open System Settings button and a Glance switch."><figcaption>Glance's setup window waits for the switch.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="step" id="s5" aria-labelledby="s5-h">
+    <div class="n">5</div>
+    <div class="body">
+      <h2 id="s5-h">Add your free Groq key</h2>
+      <p>Glance writes explanations with Groq, a fast AI service. You use your own key, which is free for normal reading.</p>
+      <ol>
+        <li>Go to <a href="https://console.groq.com/keys">console.groq.com/keys</a> and sign in with Google or your email.</li>
+        <li>Click <b>Create API Key</b>, name it “Glance”, and click <b>Submit</b>.</li>
+        <li>Copy the key. It starts with <code>gsk_</code> and Groq shows it only once.</li>
+        <li>Paste it into Glance's setup window and click <b>Check Key</b>.</li>
+      </ol>
+      <p class="note">The key is stored in your Mac's Keychain, never on any server of ours. You can change it later in Glance → Settings → AI.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="img/onboarding-3-light.png" width="550" height="520" alt="Glance setup window: Connect your Groq key, with a field to paste the key and a Check Key button."><figcaption>Paste the key and click Check Key.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="step" id="s6" aria-labelledby="s6-h">
+    <div class="n">6</div>
+    <div class="body">
+      <h2 id="s6-h">Your first lookup</h2>
+      <p>Double-click one of the highlighted words below to select it, then tap <span class="key">⌥</span> Option on its own: press and let go, quickly.</p>
+      <p class="practice">The payments API is <mark>idempotent</mark>, so retrying a request after a timeout won't charge the customer twice. Each call carries a <mark>nonce</mark>, and the server keeps a <mark>ledger</mark> of every key it has already seen.</p>
+      <p>A small panel appears next to your pointer with the meaning <i>in this sentence</i>, usually in under half a second. Press Esc or click anywhere to close it.</p>
+      <p>Every word you look up is saved in Glance's window. Open it from the menu bar or press <span class="key">⌥⇧G</span>.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot"><img src="img/popup-answer-light.png" width="550" height="300" alt="The Glance popup explaining kernel in context."><figcaption>What you'll see.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section" id="safe" aria-labelledby="safe-h">
+    <h2 id="safe-h">Is Glance safe to use?</h2>
+    <p class="lead">Yes. Here is exactly what it does and doesn't do, so you can judge for yourself.</p>
+    <div class="grid">
+      <div class="item"><h3>Why macOS warns you</h3><p>Apple shows that warning for any app whose maker hasn't paid for Apple's developer programme ($99 a year) and sent each build to Apple for an automatic scan. Glance is signed by its developer, but not yet by Apple. The warning means “Apple hasn't checked this”, not “this is harmful”.</p></div>
+      <div class="item"><h3>What it reads</h3><p>Only the text you selected, and the sentence around it, at the moment you tap <span class="key">⌥</span>. It doesn't read your screen in the background, take screenshots or look at other apps' files.</p></div>
+      <div class="item"><h3>Keyboard</h3><p>Glance watches for a lone tap of the Option key so it knows when to start. It doesn't record, store or send what you type.</p></div>
+      <div class="item"><h3>What leaves your Mac</h3><p>Your selection, its sentence and the page title or address go to Groq with your own key, to write the explanation. If you're on Pro, Glance checks your licence with Dodo Payments about once a day. It also checks GitHub for updates. Nothing else.</p></div>
+      <div class="item"><h3>What stays on your Mac</h3><p>Your notes, saved answers and settings. Your Groq key and licence sit in the macOS Keychain. No account, no analytics, no tracking, no ads.</p></div>
+      <div class="item"><h3>You stay in control</h3><p>Turn off Accessibility for Glance at any time and it stops reading anything. Settings → Privacy and data can export or delete everything, and <a href="#uninstall">uninstalling</a> removes it fully. Questions: <a href="mailto:maajidgull@gmail.com">maajidgull@gmail.com</a>.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="help" aria-labelledby="help-h">
+    <h2 id="help-h">If something doesn't work</h2>
+    <div class="grid">
+      <div class="item"><h3>Nothing happens when I tap ⌥</h3><p>Click the ⌥ icon in the menu bar. If it says Accessibility isn't allowed, click that line and turn Glance on. Tap ⌥ quickly and on its own; holding it or pressing another key with it is ignored on purpose.</p><p>Still nothing after an update? In Accessibility, select Glance, click −, then add it again with +.</p></div>
+      <div class="item"><h3>“Apple could not verify Glance”</h3><p>That's the first-open warning. Follow <a href="#s3">step 3</a>: System Settings → Privacy &amp; Security → Open Anyway.</p></div>
+      <div class="item"><h3>“No text is selected”</h3><p>Select the word first, then tap ⌥ while it's still highlighted. A few apps (some games and remote desktops) don't share their text with macOS; copy the text into Notes or a browser and try there.</p></div>
+      <div class="item"><h3>“Groq didn't accept your key”</h3><p>Make a new key at <a href="https://console.groq.com/keys">console.groq.com/keys</a>, then paste it in Glance → Settings → AI and click Test Key.</p></div>
+      <div class="item"><h3>Answers in Chrome are too general</h3><p>In Chrome choose View → Developer → Allow JavaScript from Apple Events. Also check System Settings → Privacy &amp; Security → Automation: Glance should be allowed to control Google Chrome.</p></div>
+      <div class="item"><h3>macOS asks for my password about “Glance” in the Keychain</h3><p>After an update, macOS may ask once whether Glance can read its own saved key. Enter your Mac password and click <b>Always Allow</b>.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="pricing-h">
+    <h2 id="pricing-h">Pricing</h2>
+    <p class="lead">Every feature is free for 7 days, no card needed. After that, lookups stay free; saved notes, Go to source and Explain deeper need Glance Pro.</p>
+    <div class="prices">
+      <div class="price"><h3>Free trial</h3><p class="p">7 days</p><p class="d">Everything unlocked from the first launch.</p></div>
+      <div class="price"><h3>Monthly</h3><p class="p">$5 <small>or ₹299 a month</small></p><p class="d">Cancel any time.</p></div>
+      <div class="price"><h3>Yearly</h3><p class="p">$40 <small>or ₹2,499 a year</small></p><p class="d">About a third less than monthly.</p></div>
+    </div>
+    <div class="grid" style="margin-top:28px">
+      <div class="item"><h3>How to buy</h3><p>In the Glance menu choose <b>Get Glance Pro</b>, or use the buttons on the <a href="index.html#pricing">home page</a>. You pay with Dodo Payments in your browser. Afterwards the thanks page has an <b>Open Glance</b> button that activates Pro on this Mac, and your licence key is emailed to you.</p></div>
+      <div class="item"><h3>Manage or cancel</h3><p>In the Glance menu choose <b>Manage Subscription</b>, or Settings → Licence. It opens Dodo's customer portal, where you can change your card, switch plans or cancel. One licence works on 2 Macs; use <b>Deactivate This Mac</b> to move it.</p></div>
+    </div>
+  </section>
+
+  <section class="section" id="uninstall" aria-labelledby="un-h">
+    <h2 id="un-h">How to uninstall</h2>
+    <div class="grid">
+      <div class="item"><h3>1. Free your licence (Pro only)</h3><p>Glance menu → <b>Deactivate This Mac</b>, so the key works on another Mac.</p></div>
+      <div class="item"><h3>2. Quit and delete the app</h3><p>Glance menu → <b>Quit Glance</b>, then drag Glance from Applications to the Bin.</p></div>
+      <div class="item"><h3>3. Delete its files (removes your notes)</h3><p>In Finder press ⇧⌘G and remove <code>~/Library/Application Support/Glance</code>, <code>~/Library/Logs/Glance</code> and <code>~/Library/Preferences/dev.glance.Glance.plist</code>.</p></div>
+      <div class="item"><h3>4. Remove keys and permissions</h3><p>In Keychain Access, search “Glance” and delete the items. In System Settings → Privacy &amp; Security → Accessibility and Automation, select Glance and click −.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Glance for Mac</span>
+    <a href="index.html">Home</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="mailto:maajidgull@gmail.com">maajidgull@gmail.com</a>
+    <span class="sp">Made for people who read difficult things</span>
+  </footer>
+</div>
+</body>
+</html>
