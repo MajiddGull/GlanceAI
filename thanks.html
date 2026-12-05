@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Thank You · Glance Pro</title>
+<style>
+/* Layout: one calm column. The licence key is the one bright element. */
+:root {
+  --bg: #fbfbfa; --surface: #ffffff; --raised: #f2f2f0; --fg: #1b1b1d; --fg2: #4f4f55; --fg3: #6b6b72;
+  --line: rgba(27,27,29,.10); --hl: #ffd84a; --hl-ink: #1b1b1d; --btn: #1b1b1d; --btn-fg: #fff;
+  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
+  --read: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #121213; --surface: #1c1c1e; --raised: #242427; --fg: #ececee; --fg2: #b0b0b6; --fg3: #909096;
+  --line: rgba(236,236,238,.11); --hl: #e6bd34; --hl-ink: #141415; --btn: #ececee; --btn-fg: #141415; color-scheme: dark } }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--ui); -webkit-font-smoothing: antialiased }
+.wrap { max-width: 620px; margin: 0 auto; padding-block: 0 96px;
+  padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)) }
+nav { display: flex; align-items: center; height: 72px; font-weight: 600 }
+nav a { text-decoration: none; color: inherit; display: flex; align-items: center; gap: 10px }
+.key { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 .3em; border-radius: .32em;
+  font: 500 .82em/1 var(--ui); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 0 var(--line) }
+h1 { margin: 40px 0 0; font: 500 clamp(34px, 6vw, 48px)/1.08 var(--read); letter-spacing: -0.02em; text-wrap: balance }
+p { margin: 12px 0 0; color: var(--fg2); max-width: 52ch }
+.card { margin-top: 28px; background: var(--surface); border-radius: 14px; padding: 20px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 12px 32px rgba(0,0,0,.07), 0 0 0 1px var(--line) }
+.label { font-size: 13px; color: var(--fg3) }
+.licence { margin-top: 8px; font: 500 16px/1.5 var(--mono); word-break: break-all; padding: 10px 12px; border-radius: 8px;
+  background: var(--hl); color: var(--hl-ink) }
+.btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center }
+.btn { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 10px; font: 500 15px/1 var(--ui);
+  background: var(--btn); color: var(--btn-fg); text-decoration: none; border: 0; cursor: pointer; transition: transform .12s cubic-bezier(.22,1,.36,1), opacity .12s }
+.btn:hover { opacity: .9 } .btn:active { transform: scale(.98) }
+.btn.ghost { background: var(--raised); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line) }
+.btn:focus-visible, a:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px }
+.done { font-size: 13px; color: var(--fg3) }
+ol { margin: 20px 0 0; padding-left: 20px; color: var(--fg2) } ol li { margin-top: 6px }
+.small { font-size: 13px; color: var(--fg3); margin-top: 28px }
+.small a { color: inherit }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="index.html"><span class="key">⌥</span>Glance</a></nav>
+
+  <!-- 1. Paid, key included -->
+  <section id="s-key" hidden>
+    <h1>You're on Glance Pro</h1>
+    <p id="for-email">Thank you. Your licence key is below, and it's also in your email.</p>
+    <div class="card">
+      <div class="label">Your licence key</div>
+      <div class="licence" id="licence"></div>
+      <div class="btns">
+        <a class="btn" id="open">Open Glance</a>
+        <button class="btn ghost" id="copy" type="button">Copy key</button>
+        <span class="done" id="copied" hidden>Copied</span>
+      </div>
+    </div>
+    <ol>
+      <li><strong>Open Glance</strong> and confirm “Activate Glance Pro on this Mac?”.</li>
+      <li>Or, in the Glance menu, choose <strong>Enter Licence Key…</strong> and paste the key.</li>
+      <li>One key works on 2 Macs.</li>
+    </ol>
+  </section>
+
+  <!-- 2. Paid, key not in the link -->
+  <section id="s-email" hidden>
+    <h1>You're on Glance Pro</h1>
+    <p>Thank you. <strong>Check your email for your licence key</strong>. It can take a minute to arrive. Then open Glance and choose <strong>Enter Licence Key…</strong>.</p>
+    <div class="btns"><a class="btn" href="glance://activate">Open Glance</a></div>
+  </section>
+
+  <!-- 3. Still processing -->
+  <section id="s-pending" hidden>
+    <h1>Your payment is still processing</h1>
+    <p>That's normal for some banks and UPI. You'll get an email with your licence key as soon as it completes. There's no need to pay again.</p>
+  </section>
+
+  <!-- 4. Didn't go through -->
+  <section id="s-failed" hidden>
+    <h1>The payment didn't go through</h1>
+    <p>No money was taken for Glance Pro. You can try again with the same or a different card or UPI.</p>
+    <div class="btns">
+      <a class="btn" id="retry-yearly" href="#">Yearly, $40 / ₹2,499</a>
+      <a class="btn ghost" id="retry-monthly" href="#">Monthly, $5 / ₹299</a>
+    </div>
+  </section>
+
+  <p class="small">Don't have Glance yet? <a href="index.html">Download it here</a>. Questions or refunds: maajidgull@gmail.com</p>
+</div>
+
+<script>
+(function () {
+  // Checkout links (test mode). Live links replace these when going live.
+  var LINKS = {
+    monthly: "https://test.checkout.dodopayments.com/buy/pdt_0NtQNYuXMGEPFxH9Sqhzk?quantity=1&redirect_url=https://majiddgull.github.io%2FGlanceAI%2Fthanks.html&showDiscounts=false",
+    yearly:  "https://test.checkout.dodopayments.com/buy/pdt_0NtQOWLhSNI65FRpjxtBv?quantity=1&redirect_url=https://majiddgull.github.io%2FGlanceAI%2Fthanks.html&showDiscounts=false"
+  };
+  // Dodo appends: subscription_id / payment_id, status (always), license_key (comma-separated), email.
+  var q = new URLSearchParams(location.search);
+  var key = (q.get("license_key") || "").split(",")[0].trim();
+  var status = (q.get("status") || "").toLowerCase();
+  var email = q.get("email") || "";
+  // Remove everything from the address bar right away so the key doesn't stay in history. Nothing is stored or sent.
+  if (location.search) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+
+  var ok = ["succeeded", "active", "paid"];
+  var pending = ["processing", "pending", "requires_customer_action", "requires_payment_method"];
+  var show = function (id) { document.getElementById(id).hidden = false; };
+
+  if (status && pending.indexOf(status) >= 0) { show("s-pending"); return; }
+  if (status && ok.indexOf(status) < 0) {
+    document.getElementById("retry-monthly").href = LINKS.monthly;
+    document.getElementById("retry-yearly").href = LINKS.yearly;
+    show("s-failed"); return;
+  }
+  if (!key) { show("s-email"); return; }
+
+  document.getElementById("licence").textContent = key;
+  if (email) document.getElementById("for-email").textContent = "Thank you. Your licence key is below, and it's also in your email (" + email + ").";
+  document.getElementById("open").href = "glance://activate?license_key=" + encodeURIComponent(key);
+  document.getElementById("copy").addEventListener("click", function () {
+    var done = document.getElementById("copied");
+    var shown = function () { done.hidden = false; setTimeout(function () { done.hidden = true; }, 1600); };
+    if (navigator.clipboard) { navigator.clipboard.writeText(key).then(shown, function () { selectKey(); }); } else { selectKey(); }
+  });
+  function selectKey() {
+    var r = document.createRange(); r.selectNodeContents(document.getElementById("licence"));
+    var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+  }
+  show("s-key");
+})();
+</script>
+</body>
+</html>
