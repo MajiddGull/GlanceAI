@@ -71,7 +71,7 @@ nav .links a:hover { color: var(--fg) }
 .scene .sel { background: var(--sel); border-radius: 2px; padding: 0 1px }
 .scene .hpop { position: absolute; left: min(620px, 55%); top: 150px; width: 380px; max-width: 42% }
 .scene .hpop img { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 3px rgba(0,0,0,.08)) drop-shadow(0 18px 30px rgba(0,0,0,.16)) }
-.scene .tap { position: absolute; left: 160px; bottom: 18px; font-size: 12px; color: var(--fg3) }
+.scene .tap { position: absolute; left: 56px; bottom: 18px; font-size: 12px; color: var(--fg3) }
 @media (prefers-reduced-motion: no-preference) {
   .scene .sel { animation: selIn .35s ease-out .3s both }
   .scene .hpop { animation: popIn .32s cubic-bezier(.22,1,.36,1) 1s both; transform-origin: 0 20% }
@@ -84,6 +84,7 @@ nav .links a:hover { color: var(--fg) }
   .scene .read { padding: 28px 24px 8px; font-size: 17px }
   .scene .hpop { position: static; display: block; width: auto; max-width: 380px; margin: 8px 24px 52px }
   .scene .dim { display: none }
+  .scene .tap { left: 24px }
 }
 
 /* Demo strip: the product, drawn in code */
