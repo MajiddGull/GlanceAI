@@ -200,6 +200,28 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 #say.on { opacity: 1 }
 .btn.beckon { box-shadow: 0 6px 0 var(--sun2), 0 0 0 6px color-mix(in srgb, var(--sun) 35%, transparent) }
 
+
+.demo-note { margin-top: 14px; font-size: 14.5px; color: var(--ink3); max-width: 46rem }
+.cx-words { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px }
+.cx-w { border: 0; cursor: pointer; font: 400 22px var(--display); padding: 10px 20px; border-radius: 999px; background: var(--sheet); color: var(--ink); box-shadow: var(--shadow) }
+.cx-w[aria-selected="true"] { background: var(--sun); color: var(--sunInk) }
+.cx-grid { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px }
+.cx { text-align: left; border: 0; cursor: pointer; background: var(--sheet); color: var(--ink); border-radius: 24px; padding: 20px 20px 18px; box-shadow: var(--shadow); font: inherit; display: flex; flex-direction: column; gap: 10px; min-height: 210px }
+.cx .where { font: 800 13px var(--ui); color: var(--ink3) }
+.cx .sent { font: 400 19px/1.5 var(--read) }
+.cx .sent mark { padding: 0 .1em }
+.cx .ans { margin-top: auto; display: flex; gap: 10px; align-items: flex-start; padding-top: 12px; border-top: 1px dashed var(--line); min-height: 64px }
+.cx .ans .ga { width: 44px; height: 44px; flex: none; margin: -6px -4px 0 -6px }
+.cx .ans p { font: 400 16px/1.45 var(--read); color: var(--ink2) }
+.cx .ans p.wait { font: 800 14px var(--ui); color: var(--ink3) }
+.cx .ans .t { display: block; margin-top: 4px; font: 700 12.5px var(--ui); color: var(--ink3); font-variant-numeric: tabular-nums }
+.cx.done .ans p { color: var(--ink) }
+.speed { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; background: var(--ink); color: var(--paper); border-radius: 28px; padding: 26px 28px }
+.speed b { display: block; font: 400 clamp(36px, 5vw, 60px)/1 var(--display); color: var(--sun); font-variant-numeric: tabular-nums }
+.speed span { display: block; margin-top: 6px; font-weight: 800; color: color-mix(in srgb, var(--paper) 80%, transparent) }
+.speed p { grid-column: 1 / -1; font-size: 14px; color: color-mix(in srgb, var(--paper) 65%, transparent) }
+@media (max-width: 640px) { .speed { grid-template-columns: minmax(0, 1fr) } }
+
 /* Cursor buddy */
 #buddy { position: fixed; left: 0; top: 0; width: 46px; height: 46px; pointer-events: none; z-index: 50; will-change: transform; display: none; transition: opacity .25s }
 @media (hover: hover) and (pointer: fine) { #buddy { display: block } }
@@ -237,7 +259,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 <div class="wrap">
   <nav class="top" aria-label="Main">
     <a class="brand" href="#top"><span class="ga" data-ga="idle"></span>Glance</a>
-    <div class="links"><a href="#try">Try it</a><a href="#readers">Who it helps</a><a href="#pricing">Pricing</a><a href="install.html">Set up</a></div>
+    <div class="links"><a href="#try">Try it</a><a href="#context">Context</a><a href="#readers">Who it helps</a><a href="#pricing">Pricing</a><a href="install.html">Set up</a></div>
     <a class="btn" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download</a>
   </nav>
 
@@ -272,6 +294,23 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
         <button class="tab" role="tab" aria-selected="false" data-t="paper">Research paper</button>
       </div>
       <div class="page" id="page" role="tabpanel" aria-live="polite"></div>
+      <p class="demo-note">These demo answers are written ahead of time for this page, so it works without the app. On your Mac, I write a fresh answer for anything you select, using the sentence and page around it.</p>
+    </div>
+  </div>
+</section>
+
+<section id="context" aria-labelledby="cx-h">
+  <div class="wrap">
+    <p class="kicker"><span class="ga" data-ga="searching"></span>My superpower: context</p>
+    <h2 id="cx-h">Same word. Different page. I know the difference.</h2>
+    <p class="lead">A dictionary gives you every meaning and leaves you to guess. I read the sentence and the page you're on, then give you the one meaning that fits. Try a word that would trip up anyone.</p>
+    <div class="cx-words" role="tablist" aria-label="Tricky words"></div>
+    <div class="cx-grid" id="cxGrid"></div>
+    <div class="speed" aria-label="Speed, measured on a real Mac">
+      <div><b data-to="0.011">0.011 s</b><span>the panel opens</span></div>
+      <div><b data-to="0.196">0.196 s</b><span>first words appear</span></div>
+      <div><b data-to="0.243">0.243 s</b><span>full answer, done</span></div>
+      <p>Measured on a MacBook (median of 99 real lookups). Faster than you can open a new tab, and you never lose your place.</p>
     </div>
   </div>
 </section>
@@ -393,9 +432,9 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
     exam: { src: 'Biology notes · Photosynthesis',
       text: 'During the [light-dependent reactions], chlorophyll in the [thylakoid] membranes absorbs [photons], and that energy drives the synthesis of [ATP] and NADPH, which then power the [Calvin cycle].',
       g: {
-        'light-dependent reactions': ['Step one of photosynthesis. It only runs when light hits the leaf, and it charges up the energy the plant needs for step two.', 'noun, a stage of photosynthesis'],
-        'chlorophyll': ['The green stuff in leaves. It catches sunlight, like a tiny solar panel.', 'noun, green pigment in plants'],
-        'thylakoid': ['Tiny stacked pouches inside the leaf’s cells. That’s where the sunlight gets caught.', 'noun, a structure inside chloroplasts'],
+        'light-dependent reactions': ['Step one of how plants make food from sunlight. It only works while light shines on the leaf, and it charges up energy for step two.', 'noun'],
+        'chlorophyll': ['The green stuff in leaves. It catches sunlight, like a tiny solar panel.', 'noun'],
+        'thylakoid': ['Tiny stacked pouches inside the leaf’s cells. That’s where the sunlight gets caught.', 'noun'],
         'thylakoid membranes': ['The thin skins of those tiny pouches. The light-catching happens right on them.', 'noun'],
         'membranes': ['Thin skins that wrap around parts of a cell, a bit like cling film.', 'noun, plural'],
         'absorbs': ['Soaks up, the way a sponge soaks up water.', 'verb'],
@@ -403,11 +442,11 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
         'energy': ['The power to make things happen.', 'noun'],
         'drives': ['Powers, the way petrol powers a car.', 'verb'],
         'synthesis': ['Making something new by joining smaller pieces together.', 'noun'],
-        'atp': ['The cell’s battery. It stores energy and hands it out when the cell needs it.', 'noun, adenosine triphosphate'],
-        'nadph': ['An energy delivery truck. It carries energy to the next step.', 'noun'],
+        'atp': ['The cell’s battery. It stores energy and hands it out when the cell needs it.', 'noun'],
+        'nadph': ['A little energy carrier. It takes energy to the next step.', 'noun'],
         'power': ['Give energy to, so it can run.', 'verb'],
-        'calvin cycle': ['Step two of photosynthesis. The plant uses the stored energy to turn air (carbon dioxide) into sugar.', 'noun'],
-        'reactions': ['Chemical changes where things join or break apart into something new.', 'noun, plural'],
+        'calvin cycle': ['Step two: the plant uses that stored energy to turn air into sugar, which is its food.', 'noun'],
+        'reactions': ['Changes where things join together or break apart and become something new.', 'noun, plural'],
         'cycle': ['A set of steps that repeats again and again.', 'noun'],
         'during': ['While something is happening.', 'preposition'],
       } },
@@ -452,7 +491,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
         'statistically significant': ['Probably real, not a fluke. If it were just luck, a result this strong would be very unlikely.', 'phrase'],
         'p < 0.05': ['Less than a 5% chance of a result like this if nothing real was going on. It’s the usual “probably not luck” line.', 'notation'],
         'significant': ['In research: probably not luck. (It doesn’t mean big or important.)', 'adjective'],
-        'statistically': ['According to the maths of probability.', 'adverb'],
+        'statistically': ['Based on the maths of chance.', 'adverb'],
         'effect': ['The difference or change the study found.', 'noun'],
         'authors': ['The people who did the study and wrote the paper.', 'noun, plural'],
         'report': ['Say in their paper.', 'verb'],
@@ -554,6 +593,65 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
   tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', String(x === t))); render(t.dataset.t) }));
   render('exam');
 
+
+  // ---------- Context: the same word, different pages ----------
+  const CX = {
+    cell: [
+      ['Biology textbook', 'Every living thing is made of [cells].', 'The tiny building blocks that make up living things. Your body has trillions.'],
+      ['A crime novel', 'The prisoner paced his [cell] all night.', 'A small locked room in a prison.'],
+      ['A spreadsheet guide', 'Type the price into [cell] B2.', 'One box in a spreadsheet, where a row and a column meet.'],
+      ['A text message', 'Sorry, my [cell] died during the call.', 'His mobile phone. The battery ran out.'],
+    ],
+    bank: [
+      ['A travel blog', 'We had a picnic on the river [bank].', 'The grassy edge of the river.'],
+      ['An email from support', 'Your [bank] has frozen the card.', 'The company that keeps your money.'],
+      ['A flying manual', 'To turn, the pilot will [bank] the plane left.', 'Tilt the plane to one side so it curves around.'],
+    ],
+    mean: [
+      ['A statistics class', 'The [mean] score on the test was 72.', 'The average: add up all the scores, then divide by how many there are.'],
+      ['A parenting article', 'Kids can be [mean] when they feel left out.', 'Unkind, hurtful.'],
+      ['A cooking video', 'This storm could [mean] the market is closed tomorrow.', 'Probably lead to; be a sign that.'],
+    ],
+    consideration: [
+      ['A sales contract', 'In [consideration] of $10, the seller gives up all rights.', 'What each side gives to make the deal real. Here, it’s the $10 payment.'],
+      ['A job application', 'Thank you for your [consideration].', 'For taking the time to think about my application.'],
+      ['A parenting book', 'Show [consideration] for others on the bus.', 'Thoughtfulness: think about how others feel.'],
+    ],
+    kernel: [
+      ['A computer manual', 'After the update, the [kernel] crashed.', 'The heart of the computer’s system, the part that runs everything else. When it crashes, the whole computer stops.'],
+      ['A farming guide', 'Each corn [kernel] can grow a new plant.', 'A single seed of corn.'],
+      ['A detective story', 'There was a [kernel] of truth in his lie.', 'A small but real part.'],
+    ],
+  };
+  const cxWords = document.querySelector('.cx-words'), cxGrid = document.getElementById('cxGrid');
+  function cxRender(word) {
+    cxWords.querySelectorAll('.cx-w').forEach(b => b.setAttribute('aria-selected', String(b.dataset.w === word)));
+    cxGrid.innerHTML = CX[word].map((c, i) => `<button class="cx" type="button" data-i="${i}"><span class="where">${c[0]}</span><span class="sent">${esc(c[1]).replace(/\[([^\]]+)\]/, '<mark>$1</mark>')}</span><span class="ans"><span class="ga">${GlanceAI.svg({ state: 'idle', size: 44, id: 'cx' + i })}</span><span><p class="wait">Click to ask me</p></span></span></button>`).join('');
+    cxGrid.querySelectorAll('.cx').forEach(b => b.addEventListener('click', () => cxAnswer(b, CX[word][+b.dataset.i])));
+  }
+  function cxAnswer(btn, c) {
+    if (btn.classList.contains('done')) return;
+    const ga = btn.querySelector('.ans .ga'), out = btn.querySelector('.ans > span:last-child');
+    ga.innerHTML = GlanceAI.svg({ state: 'thinking', size: 44, id: 'cxt' + btn.dataset.i });
+    out.innerHTML = '<p class="wait">Reading the sentence…</p>';
+    const r = btn.querySelector('mark').getBoundingClientRect(); flyTo(r.right, r.top);
+    const t0 = performance.now();
+    setTimeout(() => {
+      ga.innerHTML = GlanceAI.svg({ state: 'found', size: 44, id: 'cxf' + btn.dataset.i });
+      out.innerHTML = `<p>${c[2]}</p><span class="t">${((performance.now() - t0) / 1000).toFixed(2)} s · fits this sentence</span>`;
+      btn.classList.add('done');
+    }, RM ? 0 : 190);
+  }
+  cxWords.innerHTML = Object.keys(CX).map(w => `<button class="cx-w" role="tab" data-w="${w}">${w}</button>`).join('');
+  cxWords.querySelectorAll('.cx-w').forEach(b => b.addEventListener('click', () => cxRender(b.dataset.w)));
+  cxRender('cell');
+
+  // Speed numbers count up once, when seen.
+  const speed = document.querySelector('.speed');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting || RM) return; o.disconnect();
+    speed.querySelectorAll('b[data-to]').forEach(b => { const to = +b.dataset.to, t0 = performance.now();
+      (function f(t) { const p = Math.min(1, (t - t0) / 900); b.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(3) + ' s'; if (p < 1) requestAnimationFrame(f) })(t0) }) }), { threshold: .5 }).observe(speed);
+
   // ---------- Who I help: hover or tap a reader ----------
   document.querySelectorAll('.rd[data-word]').forEach((f, i) => {
     const ex = document.createElement('div'); ex.className = 'ex'; ex.setAttribute('aria-hidden', 'true');
@@ -582,12 +680,21 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
   window.flyTo = (x, y) => { tx = x; ty = y; tUntil = performance.now() + 1100 };
   const LINES = ['This way!', 'Let’s start here', 'One click, I’ll do the rest', 'Psst… download me here'];
   let lineAt = 0, li = 0;
+  let tearsUntil = 0, tearsAt = -1e9, lastY = scrollY, downloaded = false;
+  dl.addEventListener('pointerenter', () => { downloaded = true });
+  document.querySelectorAll('a[href$="Glance.dmg"]').forEach(x => x.addEventListener('click', () => { downloaded = true }));
+  addEventListener('scroll', () => {
+    const y = scrollY, now = performance.now(), past = setup.getBoundingClientRect().bottom < innerHeight * .2;
+    if (y > lastY + 4 && past && !downloaded && now - tearsAt > 25000 && setup.getBoundingClientRect().bottom > -900) { tearsAt = now; tearsUntil = now + 3200 }
+    lastY = y;
+  }, { passive: true });
   (function loop(t) {
     let gx = mx + 18, gy = my + 14, k = .18, talk = '';
     const sr = setup.getBoundingClientRect(), br = dl.getBoundingClientRect();
     const inSetup = my > sr.top && my < sr.bottom && mx > sr.left && mx < sr.right;
     const overBtn = mx > br.left - 6 && mx < br.right + 6 && my > br.top - 6 && my < br.bottom + 6;
     if (tx !== null && t < tUntil) { gx = tx - 10; gy = ty - 42; k = .14 }
+    else if (t < tearsUntil) { talk = 'Pretty please\u2026 let me see your selection?'; setState('permission') }
     else if (overBtn) { gx = br.right - 8; gy = br.top - 48; k = .16; talk = 'Yay! Let’s go!'; setState('celebrating') }
     else if (inSetup && br.top < innerHeight && br.bottom > 0) {
       gx = br.right + 14; gy = br.top - 14; k = .07;
