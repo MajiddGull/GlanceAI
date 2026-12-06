@@ -49,8 +49,8 @@ footer a { color: inherit; text-decoration: none } footer a:hover { color: var(-
 <div class="wrap">
   <nav aria-label="Main"><a href="index.html">Glance</a><a class="back" href="index.html">Back to Glance</a></nav>
   <h1>Privacy Policy</h1>
-  <p class="lead">Effective 6 December 2026. Glance is a Mac app made by one independent developer, Majid Gul, in India. This policy explains what data Glance and this website handle, why, and what you can ask for.</p>
-  <p class="note"><strong>In short:</strong> I don't run any servers that receive your reading. Glance has no accounts, no analytics and no tracking. Your notes stay on your Mac. Text you look up goes to Groq, using your own Groq key, to write the explanation.</p>
+  <p class="lead">Effective 6 December 2026 (updated for GlanceAI's server). Glance is a Mac app made by one independent developer, Majid Gul, in India. This policy explains what data Glance and this website handle, why, and what you can ask for.</p>
+  <p class="note"><strong>In short:</strong> Glance has no accounts, no analytics and no tracking. Your notes stay on your Mac. When you tap the trigger key, the text you selected passes through GlanceAI's small server to Groq, which writes the explanation. The server doesn't store your text.</p>
   <div class="toc"><strong>Contents</strong><ol>
     <li><a href="#who">Who is responsible</a></li><li><a href="#leaves">What leaves your Mac</a></li><li><a href="#stays">What stays on your Mac</a></li>
     <li><a href="#site">This website</a></li><li><a href="#pay">Payments</a></li><li><a href="#why">Why the data is used</a></li>
@@ -65,16 +65,18 @@ footer a { color: inherit; text-decoration: none } footer a:hover { color: var(-
   <div class="tbl"><table>
     <thead><tr><th>What</th><th>Goes to</th><th>When</th></tr></thead>
     <tbody>
-      <tr><td>The text you selected, the sentence or paragraph around it, and the page title, web address or file name</td><td>Groq, through your own Groq API key</td><td>Each time you tap the trigger key or use Explain deeper</td></tr>
-      <tr><td>The words you looked up this week (only the words)</td><td>Groq, through your own key</td><td>Once a week, to name the topics on your weekly card</td></tr>
+      <tr><td>The text you selected, the sentence or paragraph around it, and the page title, web address or file name</td><td>GlanceAI's server (on Cloudflare), which passes it to Groq. If you add your own Groq key in Settings, it goes straight to Groq instead.</td><td>Each time you tap the trigger key or use Explain deeper</td></tr>
+      <tr><td>The words you looked up this week (only the words)</td><td>The same way</td><td>Once a week, to name the topics on your weekly card</td></tr>
+      <tr><td>A random install ID, your licence key if you have Pro, and your network's IP address</td><td>GlanceAI's server</td><td>With each lookup, to apply your plan's daily limit</td></tr>
       <tr><td>The selection and its context</td><td>The AI chat you choose (ChatGPT, Claude, Gemini or Perplexity), in your web browser</td><td>Only when you click Ask</td></tr>
       <tr><td>Your licence key and your Mac's name</td><td>Dodo Payments, to check your licence</td><td>When you activate, then about once a day</td></tr>
       <tr><td>A request for the update list (no personal data; your IP address is visible to the host)</td><td>GitHub, which hosts the update list</td><td>About once a day, if automatic updates are on</td></tr>
     </tbody></table></div>
   <p>Glance never records your keystrokes, takes screenshots, or reads anything until you tap the trigger key. It watches only for a lone tap of that key.</p>
+  <p><strong>What GlanceAI's server keeps:</strong> never your selected text or the explanation. It keeps only counters: how many lookups each install ID and each network (stored as a one-way hash of the IP address) made each day, the date each install ID was first seen, and a cached yes/no for whether a licence key is valid (stored as a one-way hash). These are used only to apply fair daily limits.</p>
 
   <h2 id="stays">3. What stays on your Mac</h2>
-  <p>Your notes, saved answers, settings, profile name and speed logs are files on your Mac. Your Groq key and licence are kept in a private file that only your Mac user account can read. None of this is sent to me. You can export or delete it in Glance → Settings → Privacy and data, or by <a href="install.html#uninstall">uninstalling</a>.</p>
+  <p>Your notes, saved answers, settings, profile name and speed logs are files on your Mac. Your licence, and your own Groq key if you add one, are kept in a private file that only your Mac user account can read. None of this is sent to me. You can export or delete it in Glance → Settings → Privacy and data, or by <a href="install.html#uninstall">uninstalling</a>.</p>
 
   <h2 id="site">4. This website</h2>
   <p>These pages use no cookies, no analytics and no tracking scripts. The site and the app downloads are hosted by GitHub, which, like any web host, receives your IP address and browser details when you visit or download, and handles them under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. I don't receive those logs.</p>
@@ -95,6 +97,7 @@ footer a { color: inherit; text-decoration: none } footer a:hover { color: var(-
   <h2 id="keep">7. How long it's kept</h2>
   <ul>
     <li>Data on your Mac: until you delete it.</li>
+    <li>Daily counters on GlanceAI's server: kept for up to 90 days, then deleted. Ask me to delete your install ID's records any time.</li>
     <li>Licence and payment records: kept by Dodo Payments for as long as tax and accounting law requires.</li>
     <li>Your emails to me: for as long as needed to help you, then deleted on request.</li>
     <li>What Groq or your chosen AI chat receive: kept under their own policies (<a href="https://groq.com/privacy-policy/">Groq's privacy policy</a>).</li>
@@ -107,7 +110,7 @@ footer a { color: inherit; text-decoration: none } footer a:hover { color: var(-
   <p>Glance isn't directed at children under 13, and purchases must be made by an adult or with a parent's permission. If you believe a child has given me personal data, email me and I'll delete it.</p>
 
   <h2 id="transfer">10. Where data goes</h2>
-  <p>Groq, GitHub, Dodo Payments and the AI chats may process data in the United States and other countries. They are responsible for protecting it under their own policies.</p>
+  <p>Cloudflare (which runs GlanceAI's server), Groq, GitHub, Dodo Payments and the AI chats may process data in the United States and other countries. They are responsible for protecting it under their own policies.</p>
 
   <h2 id="changes">11. Changes</h2>
   <p>If this policy changes, the new version will appear here with a new date. Significant changes will also be noted in the app's update notes.</p>

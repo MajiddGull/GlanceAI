@@ -134,7 +134,7 @@ footer a { text-decoration: none } footer a:hover { color: var(--fg) } footer .s
         <li><a href="#s2">Move to Applications</a></li>
         <li><a href="#s3">Open it the first time</a></li>
         <li><a href="#s4">Allow two permissions</a></li>
-        <li><a href="#s5">Add your free Groq key</a></li>
+        <li><a href="#s5">No key needed (optional)</a></li>
         <li><a href="#s6">Your first lookup</a></li>
       </ol>
       <p style="margin-top:16px"><a href="#safe">Is it safe?</a> · <a href="#help">Problems</a> · <a href="#pricing">Pricing</a> · <a href="#uninstall">Uninstall</a></p>
@@ -195,15 +195,15 @@ footer a { text-decoration: none } footer a:hover { color: var(--fg) } footer .s
   <section class="step" id="s5" aria-labelledby="s5-h">
     <div class="n">5</div>
     <div class="body">
-      <h2 id="s5-h">Add your free Groq key</h2>
-      <p>Glance writes explanations with Groq, a fast AI service. You use your own key, which is free for normal reading.</p>
+      <h2 id="s5-h">No key needed (optional extra)</h2>
+      <p>Nothing to set up here: GlanceAI's server writes your explanations. Power users can add their own free Groq key in Glance → Settings → AI for the fastest answers and a choice of model:</p>
       <ol>
         <li>Go to <a href="https://console.groq.com/keys">console.groq.com/keys</a> and sign in with Google or your email.</li>
         <li>Click <b>Create API Key</b>, name it “Glance”, and click <b>Submit</b>.</li>
         <li>Copy the key. It starts with <code>gsk_</code> and Groq shows it only once.</li>
         <li>Paste it into Glance's setup window and click <b>Check Key</b>.</li>
       </ol>
-      <p class="note">The key is stored only on your Mac, in a file only your account can read, never on any server of ours. You can change it later in Glance → Settings → AI.</p>
+      <p class="note">If you add one, the key is stored only on your Mac, in a file only your account can read. Remove it any time to go back to GlanceAI's server.</p>
     </div>
     <div class="shots">
       <figure class="shot"><img src="img/onboarding-3-light.png" width="550" height="520" alt="Glance setup window: Connect your Groq key, with a field to paste the key and a Check Key button."><figcaption>Paste the key and click Check Key.</figcaption></figure>
@@ -231,7 +231,7 @@ footer a { text-decoration: none } footer a:hover { color: var(--fg) } footer .s
       <div class="item"><h3>Why macOS warns you</h3><p>Apple shows that warning for any app whose maker hasn't paid for Apple's developer programme ($99 a year) and sent each build to Apple for an automatic scan. Glance is signed by its developer, but not yet by Apple. The warning means “Apple hasn't checked this”, not “this is harmful”.</p></div>
       <div class="item"><h3>What it reads</h3><p>Only the text you selected, and the sentence around it, at the moment you tap <span class="key">⌥</span>. It doesn't read your screen in the background, take screenshots or look at other apps' files.</p></div>
       <div class="item"><h3>Keyboard</h3><p>Glance watches for a lone tap of the Option key so it knows when to start. It doesn't record, store or send what you type.</p></div>
-      <div class="item"><h3>What leaves your Mac</h3><p>Your selection, its sentence and the page title or address go to Groq with your own key, to write the explanation. If you're on Pro, Glance checks your licence with Dodo Payments about once a day. It also checks GitHub for updates. Nothing else.</p></div>
+      <div class="item"><h3>What leaves your Mac</h3><p>Your selection, its sentence and the page title or address pass through GlanceAI's server to Groq, which writes the explanation. The server keeps no text, only daily counters for fair limits. If you're on Pro, Glance checks your licence with Dodo Payments about once a day. It also checks GitHub for updates. Nothing else.</p></div>
       <div class="item"><h3>What stays on your Mac</h3><p>Your notes, saved answers and settings. Your Groq key and licence sit in a private file only your Mac account can read. No account, no analytics, no tracking, no ads.</p></div>
       <div class="item"><h3>You stay in control</h3><p>Turn off Accessibility for Glance at any time and it stops reading anything. Settings → Privacy and data can export or delete everything, and <a href="#uninstall">uninstalling</a> removes it fully. Questions: <a href="mailto:maajidgull@gmail.com">maajidgull@gmail.com</a>.</p></div>
     </div>
