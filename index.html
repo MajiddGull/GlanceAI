@@ -9,14 +9,14 @@
 <meta property="og:description" content="Stuck on a word? Tap ⌥. GlanceAI explains it in this context, in about 0.2 seconds.">
 <meta property="og:image" content="https://majiddgull.github.io/GlanceAI/img/scenes/10-everyone.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,500&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
 /* World: a warm reading room. Paper cream, ink brown, one bright yellow light (GlanceAI). Playful, never noisy. */
 :root {
   --paper: #F6F1E6; --sheet: #FFFBF2; --ink: #2B2117; --ink2: #5A4D3E; --ink3: #6A5C4A; --line: rgba(43,33,23,.12);
   --sun: #F5D34A; --sun2: #E9B92E; --sunInk: #2B2117; --leaf: #6E8B4E; --sky: #DCE6EE;
   --shadow: 0 2px 4px rgba(60,40,10,.06), 0 18px 48px rgba(60,40,10,.12);
-  --display: "Fraunces", "New York", Georgia, serif; --ui: "Nunito", -apple-system, system-ui, sans-serif;
+  --display: "Young Serif", "New York", Georgia, serif; --read: "Literata", "New York", Georgia, serif; --ui: "Nunito", -apple-system, system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root {
@@ -31,7 +31,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 va
 a { color: inherit; text-underline-offset: 3px }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--sun2); outline-offset: 3px; border-radius: 8px }
 h1, h2, h3, p { margin: 0 }
-h1, h2 { text-wrap: balance; font-family: var(--display); font-variation-settings: "SOFT" 100; letter-spacing: -0.02em }
+h1, h2 { text-wrap: balance; font-family: var(--display); font-weight: 400; letter-spacing: -0.015em }
 .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)) }
 .key { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding: 0 .35em; border-radius: .4em; font: 800 .8em/1 var(--ui);
   background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 2px 0 var(--line); vertical-align: .1em; color: var(--ink) }
@@ -54,9 +54,9 @@ nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; box-shadow: 0 4px 0
 
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-block: 36px 24px }
-.hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: .98; font-weight: 600 }
+.hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: .98; font-weight: 400 }
 .hero h1 .key { font-size: .5em; height: 1.5em; min-width: 1.6em; border-radius: .32em; vertical-align: .32em; box-shadow: 0 3px 0 var(--line) }
-.hero h1 .say { display: block; font-size: .42em; font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-bottom: 14px; font-family: var(--ui) }
+.hero h1 .say { display: block; font-size: clamp(19px, 2.2vw, 28px); font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-bottom: 14px; font-family: var(--ui) }
 .hero p.sub { margin-top: 22px; font-size: 20px; color: var(--ink2); max-width: 32rem }
 .hero .acts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
 .hero .meta { margin-top: 16px; font-size: 14px; color: var(--ink3) }
@@ -68,7 +68,7 @@ nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; box-shadow: 0 4px 0
 section { padding-block: 84px }
 .kicker { font-weight: 800; color: var(--ink3); font-size: 15px; display: flex; align-items: center; gap: 10px }
 .kicker .ga { width: 34px; height: 34px }
-h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 600; margin-top: 10px; max-width: 18ch }
+h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 400; margin-top: 10px; max-width: 18ch }
 .lead { margin-top: 16px; font-size: 19px; color: var(--ink2); max-width: 40rem }
 .try { margin-top: 34px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start }
 .tabs { display: grid; gap: 8px }
@@ -77,7 +77,7 @@ h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 600; m
 .tab[aria-selected="true"] { background: var(--sheet); color: var(--ink); box-shadow: var(--shadow) }
 .page { position: relative; background: var(--sheet); border-radius: 28px; padding: 40px 44px 52px; box-shadow: var(--shadow); min-height: 300px }
 .page .src { font-size: 13.5px; color: var(--ink3); font-weight: 700 }
-.page .txt { margin-top: 14px; font: 400 clamp(20px, 2.2vw, 25px)/1.7 var(--display); font-variation-settings: "SOFT" 50 }
+.page .txt { margin-top: 14px; font: 400 clamp(20px, 2.2vw, 24px)/1.75 var(--read) }
 .page .w { background: none; border: 0; padding: 0 .05em; font: inherit; color: inherit; cursor: pointer; border-radius: 4px;
   background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--sun) 55%, transparent) 62%, color-mix(in srgb, var(--sun) 55%, transparent) 94%, transparent 94%); transition: background-color .15s }
 .page .w:hover, .page .w[aria-expanded="true"] { background-color: color-mix(in srgb, var(--sun) 35%, transparent) }
@@ -86,8 +86,8 @@ h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 600; m
   box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 24px 60px rgba(60,40,10,.25); transform-origin: top left }
 .pop .ph { display: flex; align-items: center; gap: 10px }
 .pop .ph .ga { width: 46px; height: 46px; flex: none; margin: -8px -4px -8px -8px }
-.pop .term { font: 700 21px var(--display); background: linear-gradient(transparent 58%, #F5D34A 58%, #F5D34A 92%, transparent 92%) }
-.pop .mean { margin-top: 8px; font: 400 17px/1.5 var(--display) }
+.pop .term { font: 400 21px var(--display); background: linear-gradient(transparent 58%, #F5D34A 58%, #F5D34A 92%, transparent 92%) }
+.pop .mean { margin-top: 8px; font: 400 16.5px/1.55 var(--read) }
 .pop .foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(43,33,23,.12); font-size: 12.5px; color: #6A5C4A; font-weight: 700; display: flex; justify-content: space-between }
 @media (prefers-reduced-motion: no-preference) { .pop.in { animation: popIn .26s cubic-bezier(.22,1.2,.36,1) both } @keyframes popIn { from { opacity: 0; transform: scale(.92) translateY(6px) } } }
 
@@ -97,7 +97,7 @@ h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 600; m
 .rd:hover { transform: translateY(-4px) rotate(-.4deg) }
 .rd img { width: 100%; height: auto; display: block; aspect-ratio: 3 / 2; object-fit: cover }
 .rd figcaption { padding: 16px 18px 20px }
-.rd b { display: block; font: 600 21px/1.2 var(--display) }
+.rd b { display: block; font: 400 21px/1.2 var(--display) }
 .rd span { display: block; margin-top: 4px; color: var(--ink2); font-size: 15.5px }
 
 /* How */
@@ -105,14 +105,14 @@ h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 600; m
 .step { background: var(--sheet); border-radius: 26px; padding: 26px; box-shadow: var(--shadow); position: relative }
 .step .ga { width: 120px; height: 120px; display: block; margin: -6px auto 6px }
 .step .n { position: absolute; top: 18px; left: 20px; font: 800 14px var(--ui); color: var(--ink3) }
-.step h3 { font: 600 24px/1.2 var(--display); text-align: center }
+.step h3 { font: 400 24px/1.2 var(--display); text-align: center }
 .step p { margin-top: 8px; color: var(--ink2); text-align: center; font-size: 16px }
 
 /* Features */
 .feats { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px }
 .feat { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; background: var(--sheet); border-radius: 24px; padding: 18px 22px 18px 12px; box-shadow: var(--shadow) }
 .feat .ga { width: 96px; height: 96px }
-.feat h3 { font: 600 21px/1.25 var(--display) }
+.feat h3 { font: 400 21px/1.25 var(--display) }
 .feat p { margin-top: 4px; color: var(--ink2); font-size: 15.5px }
 
 /* Install */
@@ -122,7 +122,7 @@ h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 600; m
 .isteps { margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s }
 .istep { background: color-mix(in srgb, var(--paper) 7%, transparent); border: 1px solid color-mix(in srgb, var(--paper) 12%, transparent); border-radius: 24px; padding: 18px 18px 22px }
 .istep .ga { width: 104px; height: 104px; display: block; margin: 0 auto }
-.istep h3 { font: 600 20px/1.25 var(--display); margin-top: 6px }
+.istep h3 { font: 400 20px/1.25 var(--display); margin-top: 6px }
 .istep p { margin-top: 6px; font-size: 15px; color: color-mix(in srgb, var(--paper) 75%, transparent) }
 .install .acts { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap }
 .install .btn.ghost { color: var(--paper); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--paper) 25%, transparent) }
@@ -133,7 +133,7 @@ h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 600; m
 .price.pro { outline: 3px solid var(--sun) }
 .price .ga { width: 88px; height: 88px; margin: -12px 0 0 -10px }
 .price h3 { font: 800 15px var(--ui); color: var(--ink3) }
-.price .amt { font: 600 44px/1 var(--display); margin-top: 6px } .price .amt small { font: 700 15px var(--ui); color: var(--ink3) }
+.price .amt { font: 400 44px/1 var(--display); margin-top: 6px } .price .amt small { font: 700 15px var(--ui); color: var(--ink3) }
 .price p { margin-top: 10px; color: var(--ink2); font-size: 15.5px; flex: 1 }
 .price .btn { margin-top: 18px; justify-content: center }
 .fine { margin-top: 18px; font-size: 14px; color: var(--ink3); max-width: 62rem }
@@ -141,7 +141,7 @@ h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 600; m
 /* Safe + FAQ */
 .safe { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
 .safe div { background: var(--sheet); border-radius: 22px; padding: 22px; box-shadow: var(--shadow) }
-.safe h3 { font: 600 20px/1.3 var(--display) } .safe p { margin-top: 6px; color: var(--ink2); font-size: 15.5px }
+.safe h3 { font: 400 20px/1.3 var(--display) } .safe p { margin-top: 6px; color: var(--ink2); font-size: 15.5px }
 details { background: var(--sheet); border-radius: 18px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 12px }
 summary { font: 700 17px var(--ui); cursor: pointer; list-style: none } summary::-webkit-details-marker { display: none }
 summary::after { content: "+"; float: right; font-weight: 800; color: var(--ink3) } details[open] summary::after { content: "–" }
@@ -245,7 +245,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 <section id="how" aria-labelledby="how-h">
   <div class="wrap">
     <p class="kicker"><span class="ga" data-ga="thinking"></span>How it works</p>
-    <h2 id="how-h">Three tiny moves. No new tab.</h2>
+    <h2 id="how-h">Select it, tap ⌥, read the meaning</h2>
     <div class="how">
       <div class="step"><span class="n">1</span><span class="ga" data-ga="selectText"></span><h3>Select it</h3><p>Highlight a word or sentence anywhere: Chrome, Preview PDFs, Notes, Mail, most apps.</p></div>
       <div class="step"><span class="n">2</span><span class="ga" data-ga="thinking"></span><h3>Tap <span class="key">⌥</span></h3><p>Press Option once, on its own. I read the sentence around it and think for a blink.</p></div>
