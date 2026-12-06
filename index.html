@@ -150,6 +150,55 @@ details p { margin-top: 10px; color: var(--ink2) }
 footer { margin-top: 60px; padding-block: 34px 56px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px 28px; font-size: 14.5px; color: var(--ink3); align-items: center }
 footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var(--ink) } footer .sp { margin-left: auto }
 
+
+/* Real-popup replica (matches the Mac app) */
+.page .txt { user-select: text; -webkit-user-select: text }
+.page .tw { background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--sun) 55%, transparent) 62%, color-mix(in srgb, var(--sun) 55%, transparent) 94%, transparent 94%); cursor: pointer; border-radius: 3px }
+.page .tw:hover { background-color: color-mix(in srgb, var(--sun) 30%, transparent) }
+.chip { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 6px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--ink); color: var(--paper); font: 800 13.5px var(--ui); box-shadow: 0 6px 18px rgba(0,0,0,.2) }
+.chip .ga { width: 28px; height: 28px } .chip .key { background: transparent; color: var(--paper); border-color: color-mix(in srgb, var(--paper) 35%, transparent); box-shadow: none }
+.gpop { position: absolute; z-index: 7; width: min(380px, calc(100% - 24px)); border-radius: 20px; padding: 16px 20px 10px; color: #1B1B1D;
+  background: rgba(255,249,236,.94); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,.7); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 22px 60px rgba(60,40,10,.25); transform-origin: top left }
+@media (prefers-color-scheme: dark) { .gpop { background: rgba(43,36,27,.92); color: #F3EBDD; border-color: rgba(255,255,255,.08) } }
+.gpop .gh { display: flex; align-items: center; gap: 10px }
+.gpop .gh .ga { width: 44px; height: 44px; flex: none; margin: -6px -2px -6px -8px }
+.gpop .hw { font: 600 22px/1.2 "New York", "Literata", Georgia, serif; background: linear-gradient(transparent 58%, #F5D34A 58%, #F5D34A 90%, transparent 90%); color: inherit; padding: 0 3px }
+@media (prefers-color-scheme: dark) { .gpop .hw { background: linear-gradient(transparent 58%, rgba(245,211,74,.55) 58%, rgba(245,211,74,.55) 90%, transparent 90%) } }
+.gpop .body { margin-top: 10px; font: 400 17px/1.5 var(--read); min-height: 3em }
+.gpop .sk { display: block; height: 10px; border-radius: 6px; margin-top: 10px; background: linear-gradient(90deg, rgba(120,100,70,.14), rgba(120,100,70,.26), rgba(120,100,70,.14)); background-size: 200% 100% }
+@media (prefers-reduced-motion: no-preference) { .gpop .sk { animation: shim 1s linear infinite } @keyframes shim { to { background-position: -200% 0 } } .gpop.in { animation: popIn .22s cubic-bezier(.22,1.2,.36,1) both } }
+.gpop .dict { margin-top: 8px; font-size: 13px; opacity: .7; display: flex; gap: 6px; align-items: center }
+.gpop .foot { margin-top: 12px; padding-top: 9px; border-top: 1px solid rgba(120,100,70,.18); display: flex; align-items: center; gap: 10px; font-size: 12.5px }
+.gpop .foot .src { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .75; font-weight: 700 }
+.gpop .foot .ask { font-weight: 800; border: 0; background: transparent; color: inherit; font-size: 12.5px; cursor: pointer; padding: 4px 6px; border-radius: 8px }
+.gpop .foot .ask:hover, .gpop .foot .cp:hover { background: rgba(120,100,70,.12) }
+.gpop .foot .cp { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 4px 6px; border-radius: 8px; font-size: 12.5px; font-weight: 700 }
+.gpop .foot .t { opacity: .6; font-variant-numeric: tabular-nums }
+.gpop .close { position: absolute; top: 8px; right: 10px; border: 0; background: transparent; color: inherit; opacity: .5; cursor: pointer; font-size: 18px; line-height: 1; padding: 4px }
+
+/* Reader cards: a word from their world */
+.rd { position: relative; cursor: pointer; outline: none }
+.rd .ex { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 16px;
+  background: rgba(255,249,236,.95); color: #1B1B1D; box-shadow: 0 10px 30px rgba(0,0,0,.2); opacity: 0; transform: translateY(-8px) scale(.97); transition: opacity .2s, transform .25s cubic-bezier(.22,1.2,.36,1) }
+.rd .ex .ga { width: 46px; height: 46px; flex: none; margin: -6px -4px -6px -6px }
+.rd .ex b { font: 600 18px "New York", "Literata", Georgia, serif; background: linear-gradient(transparent 58%, #F5D34A 58%, #F5D34A 90%, transparent 90%); display: inline; margin: 0 }
+.rd .ex span { display: block; margin-top: 3px; font: 400 15px/1.45 var(--read); color: #3A3128 }
+.rd:hover .ex, .rd:focus-visible .ex, .rd.on .ex { opacity: 1; transform: none }
+.rd:focus-visible { box-shadow: 0 0 0 3px var(--sun2), var(--shadow) }
+
+/* Setup: steps light up in turn; the buddy guides to Download */
+.istep { transition: transform .35s cubic-bezier(.22,1.2,.36,1), background-color .3s, border-color .3s }
+.istep.on { transform: translateY(-8px); background: color-mix(in srgb, var(--sun) 16%, transparent); border-color: var(--sun) }
+.install .rail { height: 4px; border-radius: 4px; margin-top: 22px; background: color-mix(in srgb, var(--paper) 12%, transparent); overflow: hidden }
+.install .rail i { display: block; height: 100%; width: 0; background: var(--sun); border-radius: 4px; transition: width .6s cubic-bezier(.22,1,.36,1) }
+@media (prefers-reduced-motion: no-preference) { .istep.on .ga { animation: hop .6s cubic-bezier(.22,1.4,.36,1) } @keyframes hop { 40% { transform: translateY(-12px) } } }
+#say { position: fixed; left: 0; top: 0; z-index: 51; pointer-events: none; background: var(--sun); color: var(--sunInk); font: 800 14px var(--ui); padding: 8px 12px; border-radius: 14px 14px 14px 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; transition: opacity .2s; white-space: nowrap }
+#say.on { opacity: 1 }
+.btn.beckon { box-shadow: 0 6px 0 var(--sun2), 0 0 0 6px color-mix(in srgb, var(--sun) 35%, transparent) }
+
 /* Cursor buddy */
 #buddy { position: fixed; left: 0; top: 0; width: 46px; height: 46px; pointer-events: none; z-index: 50; will-change: transform; display: none }
 @media (hover: hover) and (pointer: fine) { #buddy { display: block } }
@@ -182,6 +231,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dl" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.6 8 10.8l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
 <div id="buddy" aria-hidden="true"></div>
+<div id="say" aria-hidden="true"></div>
 
 <div class="wrap">
   <nav class="top" aria-label="Main">
@@ -207,37 +257,20 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
   </header>
 </div>
 
+
 <section id="try" aria-labelledby="try-h">
   <div class="wrap">
     <p class="kicker"><span class="ga" data-ga="hello"></span>Try me, no install needed</p>
-    <h2 id="try-h">Pick something to read. Click a <mark>highlighted</mark> word.</h2>
-    <p class="lead">On your Mac you'd select any word and tap <span class="key">⌥</span>. Here, just click. I read the whole sentence, so you get the meaning that fits.</p>
+    <h2 id="try-h">Select any word. Tap <span class="key">⌥</span>. Meet me.</h2>
+    <p class="lead">Just like on your Mac: highlight any word or phrase below, then tap the Option key. No keyboard? Tap the little button that appears. Yellow words are the tricky ones.</p>
     <div class="try">
       <div class="tabs" role="tablist" aria-label="Reading samples">
-        <button class="tab" role="tab" aria-selected="true" data-t="paper">A research paper</button>
-        <button class="tab" role="tab" aria-selected="false" data-t="law">A rental contract</button>
-        <button class="tab" role="tab" aria-selected="false" data-t="novel">A classic novel</button>
-        <button class="tab" role="tab" aria-selected="false" data-t="exam">Biology notes</button>
+        <button class="tab" role="tab" aria-selected="true" data-t="exam">Biology notes</button>
+        <button class="tab" role="tab" aria-selected="false" data-t="novel">Classic novel</button>
+        <button class="tab" role="tab" aria-selected="false" data-t="law">Rental contract</button>
+        <button class="tab" role="tab" aria-selected="false" data-t="paper">Research paper</button>
       </div>
       <div class="page" id="page" role="tabpanel" aria-live="polite"></div>
-    </div>
-  </div>
-</section>
-
-<section id="readers" aria-labelledby="rd-h">
-  <div class="wrap">
-    <p class="kicker"><span class="ga" data-ga="reading"></span>Who I help</p>
-    <h2 id="rd-h">Anyone who reads things that are hard to read</h2>
-    <div class="readers">
-      <figure class="rd"><img loading="lazy" src="img/scenes/01-researcher.jpg" width="1400" height="933" alt="A researcher surrounded by towering research papers while GlanceAI lights up one phrase with a torch."><figcaption><b>Research papers</b><span>Jargon, statistics, methods sections. I light up the phrase you're stuck on.</span></figcaption></figure>
-      <figure class="rd"><img loading="lazy" src="img/scenes/02-exam-student.jpg" width="1400" height="933" alt="A student studying late under a mountain of textbooks, GlanceAI on his shoulder with a magnifying glass."><figcaption><b>Exam prep</b><span>Late nights, thick textbooks. I explain the formula without you losing your place.</span></figcaption></figure>
-      <figure class="rd"><img loading="lazy" src="img/scenes/03-book-lover.jpg" width="1400" height="933" alt="An older man reading a novel in an armchair inside a giant book, GlanceAI pointing with a tiny dictionary."><figcaption><b>Books you love</b><span>Old words in great novels, without breaking the spell.</span></figcaption></figure>
-      <figure class="rd"><img loading="lazy" src="img/scenes/04-lawyer.jpg" width="1400" height="933" alt="A lawyer in a maze of contract pages, GlanceAI drawing a glowing path out."><figcaption><b>Contracts and law</b><span>Clauses in plain words, so nothing slips past you.</span></figcaption></figure>
-      <figure class="rd"><img loading="lazy" src="img/scenes/05-doctor.jpg" width="1400" height="933" alt="A doctor on a night shift, GlanceAI lighting up a medical term on his laptop."><figcaption><b>Medicine</b><span>Journals and reports, decoded on a tired night shift.</span></figcaption></figure>
-      <figure class="rd"><img loading="lazy" src="img/scenes/06-second-language.jpg" width="1400" height="933" alt="A young woman watching words fly off her screen like paper birds; GlanceAI catches one."><figcaption><b>English as a second language</b><span>Read in English with someone kind beside you.</span></figcaption></figure>
-      <figure class="rd"><img loading="lazy" src="img/scenes/07-developer.jpg" width="1400" height="933" alt="A developer sitting on a giant keyboard while GlanceAI surfs a mouse cursor."><figcaption><b>Technical docs</b><span>New acronyms every day. I keep up so you can.</span></figcaption></figure>
-      <figure class="rd"><img loading="lazy" src="img/scenes/08-family.jpg" width="1400" height="933" alt="A grandmother and grandson reading an insurance form together, helped by GlanceAI."><figcaption><b>Forms and letters</b><span>Insurance, taxes, official letters, for the whole family.</span></figcaption></figure>
-      <figure class="rd"><img loading="lazy" src="img/scenes/09-finance.jpg" width="1400" height="933" alt="A finance professional with a pop-up skyline of charts; GlanceAI on top with a magnifying glass."><figcaption><b>Reports and finance</b><span>Annual reports and earnings calls, minus the guesswork.</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -254,6 +287,44 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
   </div>
 </section>
 
+<div class="wrap">
+  <section class="install" id="setup" aria-labelledby="in-h">
+    <p class="kicker"><span class="ga" data-ga="installing"></span>Setup, together</p>
+    <h2 id="in-h">I'll walk you through setup. It takes about five minutes.</h2>
+    <p class="lead">Glance isn't from the App Store yet, so macOS asks a few questions the first time. I'll be there for each one.</p>
+    <div class="isteps">
+      <div class="istep"><span class="ga" data-ga="installing"></span><h3>1. Download and drag</h3><p>Open Glance.dmg and drag me into Applications.</p></div>
+      <div class="istep"><span class="ga" data-ga="oops"></span><h3>2. "Open Anyway"</h3><p>macOS says it can't check me yet. Click Open Anyway in Privacy &amp; Security. Just once.</p></div>
+      <div class="istep"><span class="ga" data-ga="permission"></span><h3>3. Let me see your selection</h3><p>Pretty please? Turn on Accessibility so I can read the text you select, and only that.</p></div>
+      <div class="istep"><span class="ga" data-ga="celebrating"></span><h3>4. Try your first word</h3><p>Select a word, tap <span class="key">⌥</span>. That's it, we're friends now.</p></div>
+    </div>
+    <div class="rail" aria-hidden="true"><i></i></div>
+    <div class="acts">
+      <a class="btn sun" id="dlSetup" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download for Mac</a>
+      <a class="btn ghost" href="install.html">Read the full setup guide</a>
+    </div>
+  </section>
+</div>
+
+<section id="readers" aria-labelledby="rd-h">
+  <div class="wrap">
+    <p class="kicker"><span class="ga" data-ga="reading"></span>Who I help</p>
+    <h2 id="rd-h">Anyone who reads things that are hard to read</h2>
+    <p class="lead">Hover or tap a reader to see a word I explained for them.</p>
+    <div class="readers">
+      <figure class="rd" tabindex="0" data-word="p-value" data-mean="How likely the result is just luck. Smaller number = more likely it’s real."><img loading="lazy" src="img/scenes/01-researcher.jpg" width="1400" height="933" alt="A researcher surrounded by towering research papers while GlanceAI lights up one phrase with a torch."><figcaption><b>Research papers</b><span>Jargon, statistics, methods sections. I light up the phrase you're stuck on.</span></figcaption></figure>
+      <figure class="rd" tabindex="0" data-word="mitochondria" data-mean="The cell’s power station. It turns food into energy."><img loading="lazy" src="img/scenes/02-exam-student.jpg" width="1400" height="933" alt="A student studying late under a mountain of textbooks, GlanceAI on his shoulder with a magnifying glass."><figcaption><b>Exam prep</b><span>Late nights, thick textbooks. I explain the formula without you losing your place.</span></figcaption></figure>
+      <figure class="rd" tabindex="0" data-word="ephemeral" data-mean="Lasting a very short time, like a soap bubble."><img loading="lazy" src="img/scenes/03-book-lover.jpg" width="1400" height="933" alt="An older man reading a novel in an armchair inside a giant book, GlanceAI pointing with a tiny dictionary."><figcaption><b>Books you love</b><span>Old words in great novels, without breaking the spell.</span></figcaption></figure>
+      <figure class="rd" tabindex="0" data-word="force majeure" data-mean="A huge event nobody could control, like a flood, that lets you off the contract."><img loading="lazy" src="img/scenes/04-lawyer.jpg" width="1400" height="933" alt="A lawyer in a maze of contract pages, GlanceAI drawing a glowing path out."><figcaption><b>Contracts and law</b><span>Clauses in plain words, so nothing slips past you.</span></figcaption></figure>
+      <figure class="rd" tabindex="0" data-word="idiopathic" data-mean="It means doctors don’t know the cause yet."><img loading="lazy" src="img/scenes/05-doctor.jpg" width="1400" height="933" alt="A doctor on a night shift, GlanceAI lighting up a medical term on his laptop."><figcaption><b>Medicine</b><span>Journals and reports, decoded on a tired night shift.</span></figcaption></figure>
+      <figure class="rd" tabindex="0" data-word="break the ice" data-mean="Say something friendly so everyone relaxes."><img loading="lazy" src="img/scenes/06-second-language.jpg" width="1400" height="933" alt="A young woman watching words fly off her screen like paper birds; GlanceAI catches one."><figcaption><b>English as a second language</b><span>Read in English with someone kind beside you.</span></figcaption></figure>
+      <figure class="rd" tabindex="0" data-word="idempotent" data-mean="Doing it twice gives the same result as doing it once."><img loading="lazy" src="img/scenes/07-developer.jpg" width="1400" height="933" alt="A developer sitting on a giant keyboard while GlanceAI surfs a mouse cursor."><figcaption><b>Technical docs</b><span>New acronyms every day. I keep up so you can.</span></figcaption></figure>
+      <figure class="rd" tabindex="0" data-word="deductible" data-mean="The part of the bill you pay yourself before insurance pays the rest."><img loading="lazy" src="img/scenes/08-family.jpg" width="1400" height="933" alt="A grandmother and grandson reading an insurance form together, helped by GlanceAI."><figcaption><b>Forms and letters</b><span>Insurance, taxes, official letters, for the whole family.</span></figcaption></figure>
+      <figure class="rd" tabindex="0" data-word="EBITDA" data-mean="Profit before interest, taxes and some accounting costs. Roughly: how much the business really earns."><img loading="lazy" src="img/scenes/09-finance.jpg" width="1400" height="933" alt="A finance professional with a pop-up skyline of charts; GlanceAI on top with a magnifying glass."><figcaption><b>Reports and finance</b><span>Annual reports and earnings calls, minus the guesswork.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="ft-h">
   <div class="wrap">
     <p class="kicker"><span class="ga" data-ga="weekly"></span>I remember for you</p>
@@ -266,24 +337,6 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
     </div>
   </div>
 </section>
-
-<div class="wrap">
-  <section class="install" aria-labelledby="in-h">
-    <p class="kicker"><span class="ga" data-ga="installing"></span>Setup, together</p>
-    <h2 id="in-h">I'll walk you through setup. It takes about five minutes.</h2>
-    <p class="lead">Glance isn't from the App Store yet, so macOS asks a few questions the first time. I'll be there for each one.</p>
-    <div class="isteps">
-      <div class="istep"><span class="ga" data-ga="installing"></span><h3>1. Download and drag</h3><p>Open Glance.dmg and drag me into Applications.</p></div>
-      <div class="istep"><span class="ga" data-ga="oops"></span><h3>2. "Open Anyway"</h3><p>macOS says it can't check me yet. Click Open Anyway in Privacy &amp; Security. Just once.</p></div>
-      <div class="istep"><span class="ga" data-ga="permission"></span><h3>3. Let me see your selection</h3><p>Pretty please? Turn on Accessibility so I can read the text you select, and only that.</p></div>
-      <div class="istep"><span class="ga" data-ga="celebrating"></span><h3>4. Try your first word</h3><p>Select a word, tap <span class="key">⌥</span>. That's it, we're friends now.</p></div>
-    </div>
-    <div class="acts">
-      <a class="btn sun" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download for Mac</a>
-      <a class="btn ghost" href="install.html">Read the full setup guide</a>
-    </div>
-  </section>
-</div>
 
 <section id="pricing" aria-labelledby="pr-h">
   <div class="wrap">
@@ -328,63 +381,224 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 <script src="js/glanceai.js"></script>
 <script>
 (function () {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Draw every GlanceAI on the page.
   let n = 0;
-  document.querySelectorAll('[data-ga]').forEach(el => { el.innerHTML = GlanceAI.svg({ state: el.dataset.ga, size: '100%', id: 'p' + (n++) }); el.querySelector('svg').setAttribute('width', '100%'); el.querySelector('svg').setAttribute('height', '100%') });
+  document.querySelectorAll('[data-ga]').forEach(el => { el.innerHTML = GlanceAI.svg({ state: el.dataset.ga, size: '100%', id: 'p' + (n++) }) });
 
-  // Try it: sample readings with explanations written for these exact sentences.
+  // ---------- Try me: works like the app ----------
+  // Every meaningful word in each sample has a simple, sentence-aware explanation.
   const S = {
-    paper: { src: 'Journal of Applied Psychology · Results', parts: ['The authors report a ', ['statistically significant', 'Unlikely to be pure chance under the usual test, here a less than 5% chance. It does not mean the effect is large or important.'], ' effect (p < 0.05), though the ', ['confidence interval', 'The range where the true value probably lies. A wide range means the estimate is uncertain.'], ' is wide and the result may not ', ['replicate', 'Show the same result when other researchers repeat the study.'], '.'] },
-    law: { src: 'Residential lease · Clause 9', parts: ['The tenant shall ', ['indemnify', 'Pay the landlord back for any losses or legal costs those claims cause.'], ' the landlord against any claims arising from the tenant’s ', ['negligence', 'Carelessness: not taking reasonable care, so someone gets hurt or something gets damaged.'], ', ', ['notwithstanding', 'Even though clause 4 says something different, this rule still applies.'], ' clause 4.'] },
-    novel: { src: 'A classic novel · Chapter 3', parts: ['His manner was so ', ['supercilious', 'Acting as if he is better than everyone else; looking down on people.'], ' that even the servants regarded him with a kind of weary ', ['forbearance', 'Patient self-control: they put up with him without complaining.'], '.'] },
-    exam: { src: 'Biology notes · Photosynthesis', parts: ['During the ', ['light-dependent reactions', 'The first stage of photosynthesis. It only happens in light and makes the energy carriers the next stage needs.'], ', chlorophyll absorbs ', ['photons', 'Tiny packets of light energy.'], ', and that energy drives the synthesis of ', ['ATP', 'The cell’s energy currency: a molecule that stores energy and releases it when the cell needs it.'], '.'] },
+    exam: { src: 'Biology notes · Photosynthesis',
+      text: 'During the [light-dependent reactions], chlorophyll in the [thylakoid] membranes absorbs [photons], and that energy drives the synthesis of [ATP] and NADPH, which then power the [Calvin cycle].',
+      g: {
+        'light-dependent reactions': ['Step one of photosynthesis. It only runs when light hits the leaf, and it charges up the energy the plant needs for step two.', 'noun, a stage of photosynthesis'],
+        'chlorophyll': ['The green stuff in leaves. It catches sunlight, like a tiny solar panel.', 'noun, green pigment in plants'],
+        'thylakoid': ['Tiny stacked pouches inside the leaf’s cells. That’s where the sunlight gets caught.', 'noun, a structure inside chloroplasts'],
+        'thylakoid membranes': ['The thin skins of those tiny pouches. The light-catching happens right on them.', 'noun'],
+        'membranes': ['Thin skins that wrap around parts of a cell, a bit like cling film.', 'noun, plural'],
+        'absorbs': ['Soaks up, the way a sponge soaks up water.', 'verb'],
+        'photons': ['Tiny packets of light. Sunlight is made of billions of them.', 'noun, plural'],
+        'energy': ['The power to make things happen.', 'noun'],
+        'drives': ['Powers, the way petrol powers a car.', 'verb'],
+        'synthesis': ['Making something new by joining smaller pieces together.', 'noun'],
+        'atp': ['The cell’s battery. It stores energy and hands it out when the cell needs it.', 'noun, adenosine triphosphate'],
+        'nadph': ['An energy delivery truck. It carries energy to the next step.', 'noun'],
+        'power': ['Give energy to, so it can run.', 'verb'],
+        'calvin cycle': ['Step two of photosynthesis. The plant uses the stored energy to turn air (carbon dioxide) into sugar.', 'noun'],
+        'reactions': ['Chemical changes where things join or break apart into something new.', 'noun, plural'],
+        'cycle': ['A set of steps that repeats again and again.', 'noun'],
+        'during': ['While something is happening.', 'preposition'],
+      } },
+    novel: { src: 'A classic novel · Chapter 3',
+      text: 'His manner was so [supercilious] that even the servants regarded him with a kind of weary [forbearance], and his letters, though [eloquent], were always a little [disingenuous].',
+      g: {
+        'supercilious': ['Snooty. He acts like he’s better than everyone else.', 'adjective'],
+        'manner': ['The way he behaves around people.', 'noun'],
+        'servants': ['People paid to work in a big house: cooking, cleaning, serving.', 'noun, plural'],
+        'regarded': ['Looked at him, or thought about him, in a certain way.', 'verb'],
+        'weary': ['Tired and fed up.', 'adjective'],
+        'forbearance': ['Patience. They put up with him without complaining.', 'noun'],
+        'eloquent': ['Beautifully written. He’s very good with words.', 'adjective'],
+        'disingenuous': ['Not quite honest. He pretends to be more sincere than he really is.', 'adjective'],
+        'letters': ['Messages written on paper and posted. Old-school emails.', 'noun, plural'],
+        'kind of': ['A sort of.', 'phrase'],
+        'though': ['Even if.', 'conjunction'],
+      } },
+    law: { src: 'Residential lease · Clause 9',
+      text: 'The tenant shall [indemnify] the landlord against any claims arising from the tenant’s [negligence], [notwithstanding] clause 4, and any security deposit may be retained [pro rata].',
+      g: {
+        'tenant': ['You, the person renting the home.', 'noun'],
+        'landlord': ['The owner you rent the home from.', 'noun'],
+        'shall': ['Must. In a contract, “shall” means it’s a rule, not a choice.', 'verb'],
+        'indemnify': ['Cover the cost. If someone sues the landlord because of you, you pay.', 'verb'],
+        'claims': ['Demands for money, like “you owe me for this damage.”', 'noun, plural'],
+        'arising from': ['Caused by.', 'phrase'],
+        'arising': ['Coming from, caused by.', 'verb'],
+        'negligence': ['Carelessness. Not taking reasonable care, so something goes wrong.', 'noun'],
+        'notwithstanding': ['Even if clause 4 says something else, this rule wins.', 'preposition'],
+        'clause': ['One numbered rule in a contract.', 'noun'],
+        'clause 4': ['Rule number 4 in this same contract.', 'noun'],
+        'security deposit': ['The money you paid upfront that the landlord holds in case of damage.', 'noun'],
+        'deposit': ['Money paid upfront and held as a safety net.', 'noun'],
+        'retained': ['Kept.', 'verb'],
+        'pro rata': ['A fair share. They keep an amount that matches how much damage or time is involved.', 'adverb, Latin'],
+        'against': ['To protect from.', 'preposition'],
+      } },
+    paper: { src: 'Journal of Applied Psychology · Results',
+      text: 'The authors report a [statistically significant] effect ([p < 0.05]), though the [confidence interval] is wide, the [sample size] was small, and the result may not [replicate].',
+      g: {
+        'statistically significant': ['Probably real, not a fluke. If it were just luck, a result this strong would be very unlikely.', 'phrase'],
+        'p < 0.05': ['Less than a 5% chance of a result like this if nothing real was going on. It’s the usual “probably not luck” line.', 'notation'],
+        'significant': ['In research: probably not luck. (It doesn’t mean big or important.)', 'adjective'],
+        'statistically': ['According to the maths of probability.', 'adverb'],
+        'effect': ['The difference or change the study found.', 'noun'],
+        'authors': ['The people who did the study and wrote the paper.', 'noun, plural'],
+        'report': ['Say in their paper.', 'verb'],
+        'confidence interval': ['The range where the true answer probably sits. A wide range means they’re not very sure.', 'noun'],
+        'interval': ['A range between two numbers.', 'noun'],
+        'confidence': ['How sure they are.', 'noun'],
+        'wide': ['A big gap between the low and high end, so the answer is fuzzy.', 'adjective'],
+        'sample size': ['How many people they studied. Fewer people = shakier results.', 'noun'],
+        'sample': ['The group of people or things they studied.', 'noun'],
+        'replicate': ['Happen again when other scientists repeat the study. If it doesn’t, it may have been a fluke.', 'verb'],
+        'result': ['What the study found.', 'noun'],
+        'though': ['But.', 'conjunction'],
+      } },
   };
+  const STOP = new Set('a an the and or of in to is was were be been it its his her their them they he she we you i that this which then with for on at by from as so even any may not did does do had has have very more most some such than too just'.split(' '));
+
   const page = document.getElementById('page');
   const tabs = [...document.querySelectorAll('.tab')];
-  let pop = null;
-  function render(key) {
-    const s = S[key];
-    page.innerHTML = '<p class="src">' + s.src + '</p><p class="txt">' + s.parts.map((p, i) => typeof p === 'string' ? p.replace(/</g, '&lt;') : `<button class="w" aria-expanded="false" data-i="${i}">${p[0]}</button>`).join('') + '</p><p class="hint"><span class="key">⌥</span> On your Mac: select any word, then tap Option.</p>';
-    page.querySelectorAll('.w').forEach(b => b.addEventListener('click', () => explain(b, s.parts[+b.dataset.i], s.src)));
-    const first = page.querySelector('.w');
-    if (first) setTimeout(() => explain(first, s.parts[+first.dataset.i], s.src, true), 400);
-  }
-  function explain(btn, [term, meaning], src, quiet) {
-    page.querySelectorAll('.w').forEach(x => x.setAttribute('aria-expanded', 'false'));
-    btn.setAttribute('aria-expanded', 'true');
-    if (pop) pop.remove();
-    pop = document.createElement('div');
-    pop.className = 'pop in'; pop.setAttribute('role', 'status');
-    pop.innerHTML = `<div class="ph"><span class="ga">${GlanceAI.svg({ state: 'found', size: 46, id: 'pop' + term.length })}</span><span class="term">${term}</span></div><p class="mean">${meaning}</p><p class="foot"><span>${src}</span><span>0.19 s</span></p>`;
-    page.appendChild(pop);
-    const pr = page.getBoundingClientRect(), br = btn.getBoundingClientRect();
-    let x = br.left - pr.left, y = br.bottom - pr.top + 10;
-    x = Math.max(16, Math.min(x, pr.width - pop.offsetWidth - 16));
-    pop.style.left = x + 'px'; pop.style.top = y + 'px';
-    if (!quiet) flyTo(br.right, br.top);
-  }
-  tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', String(x === t))); render(t.dataset.t) }));
-  render('paper');
+  let cur = 'exam', pop = null, chip = null;
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-  // Cursor buddy: GlanceAI follows the pointer, looks where you move, and flies to words you click.
-  const buddy = document.getElementById('buddy');
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (fine) {
-    buddy.innerHTML = GlanceAI.svg({ state: 'idle', size: 46, id: 'buddy' });
-    const svg = buddy.querySelector('svg');
-    let mx = innerWidth / 2, my = innerHeight / 2, bx = mx, by = my, tx = null, ty = null, tUntil = 0;
-    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY });
-    window.flyTo = (x, y) => { tx = x; ty = y; tUntil = performance.now() + 1200 };
-    (function loop(t) {
-      const goX = tx !== null && t < tUntil ? tx - 10 : mx + 18, goY = tx !== null && t < tUntil ? ty - 40 : my + 14;
-      const k = tx !== null && t < tUntil ? .14 : .18;
-      const vx = (goX - bx) * k, vy = (goY - by) * k;
-      bx += vx; by += vy;
-      buddy.style.transform = `translate(${bx}px, ${by}px) rotate(${Math.max(-14, Math.min(14, vx * 1.2))}deg)`;
-      GlanceAI.look(svg, Math.max(-1, Math.min(1, vx / 12)), Math.max(-1, Math.min(1, vy / 12)));
-      requestAnimationFrame(loop);
-    })(0);
-  } else { window.flyTo = () => {} }
+  function render(key) {
+    cur = key; closePop();
+    const s = S[key];
+    const html = esc(s.text).replace(/\[([^\]]+)\]/g, (_, w) => `<span class="tw" tabindex="0" role="button">${w}</span>`);
+    page.innerHTML = `<p class="src">${s.src}</p><p class="txt">${html}</p><p class="hint"><span class="key">⌥</span> Select any word, then tap Option. Or click a yellow word.</p>`;
+    page.querySelectorAll('.tw').forEach(w => {
+      w.addEventListener('click', () => { selectNode(w); explain(w.textContent, w.getBoundingClientRect()) });
+      w.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); explain(w.textContent, w.getBoundingClientRect()) } });
+    });
+  }
+  function selectNode(node) { const r = document.createRange(); r.selectNodeContents(node); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r) }
+  function norm(t) { return t.toLowerCase().replace(/[’']s\b/g, '').replace(/[^\w<.\s-]/g, ' ').replace(/\s+/g, ' ').replace(/^[\s.]+|[\s.]+$/g, '').trim() }
+  function lookup(text) {
+    const g = S[cur].g, t = norm(text);
+    if (g[t]) return [t, ...g[t]];
+    const keys = Object.keys(g).sort((a, b) => b.length - a.length);
+    for (const k of keys) if (t.includes(k)) return [k, ...g[k]];
+    for (const k of keys) if (k.includes(t) && t.length > 3) return [k, ...g[k]];
+    const words = t.split(' ').filter(w => !STOP.has(w));
+    if (!words.length) return [t || text, 'That’s an everyday word, you’ve got this one! I’m best with the tricky ones. Try a yellow word.', 'everyday word'];
+    return [t, 'On your Mac I’d explain this one too. In this demo I only know the words on this page, so try a yellow one!', ''];
+  }
+  function selRect() {
+    const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) return null;
+    const r = sel.getRangeAt(0); if (!page.contains(r.commonAncestorContainer)) return null;
+    return { text: sel.toString(), rect: r.getBoundingClientRect() };
+  }
+  function place(el, rect) {
+    const pr = page.getBoundingClientRect();
+    let x = rect.left - pr.left, y = rect.bottom - pr.top + 10;
+    x = Math.max(12, Math.min(x, pr.width - el.offsetWidth - 12));
+    el.style.left = x + 'px'; el.style.top = y + 'px';
+  }
+  function closePop() { if (pop) pop.remove(); pop = null; if (chip) chip.remove(); chip = null }
+  function showChip() {
+    const s = selRect(); if (chip) { chip.remove(); chip = null }
+    if (!s || !s.text.trim() || (pop && pop.dataset.text === s.text)) return;
+    chip = document.createElement('button');
+    chip.className = 'chip';
+    chip.innerHTML = `<span class="ga">${GlanceAI.svg({ state: 'hello', size: 28, id: 'chip' })}</span>Tap <span class="key">⌥</span> or click me`;
+    page.appendChild(chip); place(chip, s.rect);
+    chip.addEventListener('mousedown', e => e.preventDefault());
+    chip.addEventListener('click', () => { const s2 = selRect() || s; explain(s2.text, s2.rect) });
+  }
+  function explain(text, rect) {
+    if (!text || !text.trim()) return;
+    if (chip) { chip.remove(); chip = null }
+    if (pop) pop.remove();
+    const [term, meaning, dict] = lookup(text);
+    const shown = text.trim().length < 40 ? text.trim() : term;
+    pop = document.createElement('div'); pop.className = 'gpop in'; pop.dataset.text = text; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'GlanceAI explanation');
+    pop.innerHTML = `<button class="close" aria-label="Close">×</button><div class="gh"><span class="ga">${GlanceAI.svg({ state: 'thinking', size: 44, id: 'pp' })}</span><span class="hw">${esc(shown)}</span></div>
+      <p class="body" aria-live="polite"><span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span></p>
+      <p class="dict" hidden></p>
+      <div class="foot"><span class="src">○ ${esc(S[cur].src)}</span><button class="ask" type="button">Ask ChatGPT ↗</button><button class="cp" type="button">Copy</button><span class="t"></span></div>`;
+    page.appendChild(pop); place(pop, rect);
+    pop.querySelector('.close').onclick = closePop;
+    flyTo(rect.right, rect.top);
+    const t0 = performance.now();
+    setTimeout(() => {
+      pop && (pop.querySelector('.gh .ga').innerHTML = GlanceAI.svg({ state: 'found', size: 44, id: 'pp2' }));
+      const body = pop && pop.querySelector('.body'); if (!body) return;
+      const words = meaning.split(' '); let k = 0; body.textContent = '';
+      const tick = () => { if (!pop || !body.isConnected) return; k = Math.min(words.length, k + (RM ? words.length : 2)); body.textContent = words.slice(0, k).join(' '); if (k < words.length) setTimeout(tick, 18); else {
+        const d = pop.querySelector('.dict'); if (dict) { d.hidden = false; d.textContent = '📖 ' + dict }
+        pop.querySelector('.t').textContent = ((performance.now() - t0) / 1000).toFixed(2) + ' s' } };
+      tick();
+    }, RM ? 0 : 170);
+    pop.querySelector('.cp').onclick = e => { navigator.clipboard && navigator.clipboard.writeText(shown + ': ' + meaning); e.target.textContent = 'Copied' };
+    pop.querySelector('.ask').onclick = () => open('https://chatgpt.com/?prompt=' + encodeURIComponent('Explain "' + shown + '" in this sentence: ' + S[cur].text.replace(/[\[\]]/g, '')), '_blank', 'noopener');
+  }
+  // Option-tap, exactly like the app: Option pressed and released alone, quickly.
+  let altAt = 0, altClean = false;
+  addEventListener('keydown', e => { if (e.key === 'Alt') { altAt = performance.now(); altClean = true } else altClean = false });
+  addEventListener('keyup', e => { if (e.key === 'Alt' && altClean && performance.now() - altAt < 400) { const s = selRect(); if (s && s.text.trim()) { e.preventDefault(); explain(s.text, s.rect) } } });
+  document.addEventListener('selectionchange', () => { clearTimeout(window.__chipT); window.__chipT = setTimeout(showChip, 160) });
+  addEventListener('keydown', e => { if (e.key === 'Escape') closePop() });
+  tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', String(x === t))); render(t.dataset.t) }));
+  render('exam');
+
+  // ---------- Who I help: hover or tap a reader ----------
+  document.querySelectorAll('.rd[data-word]').forEach((f, i) => {
+    const ex = document.createElement('div'); ex.className = 'ex'; ex.setAttribute('aria-hidden', 'true');
+    ex.innerHTML = `<span class="ga">${GlanceAI.svg({ state: 'found', size: 46, id: 'rd' + i })}</span><div><b>${f.dataset.word}</b><span>${f.dataset.mean}</span></div>`;
+    f.appendChild(ex);
+    f.setAttribute('aria-label', f.querySelector('b').textContent + '. ' + f.dataset.word + ': ' + f.dataset.mean);
+    f.addEventListener('click', () => { const on = !f.classList.contains('on'); document.querySelectorAll('.rd.on').forEach(x => x.classList.remove('on')); f.classList.toggle('on', on) });
+  });
+
+  // ---------- Setup: steps light up in turn ----------
+  const steps = [...document.querySelectorAll('.istep')], rail = document.querySelector('.install .rail i');
+  let si = 0, stepTimer = null;
+  function lightStep() { steps.forEach((s, k) => s.classList.toggle('on', k === si)); rail.style.width = ((si + 1) / steps.length * 100) + '%'; si = (si + 1) % steps.length }
+  const setup = document.getElementById('setup'), dl = document.getElementById('dlSetup');
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !stepTimer) { lightStep(); stepTimer = setInterval(lightStep, 2200) } else if (!e.isIntersecting && stepTimer) { clearInterval(stepTimer); stepTimer = null } }), { threshold: .35 }).observe(setup);
+
+  // ---------- Cursor buddy ----------
+  const buddy = document.getElementById('buddy'), say = document.getElementById('say');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches && !RM;
+  if (!fine) { window.flyTo = () => {}; return }
+  let state = 'idle', svg;
+  function setState(st) { if (st === state && svg) return; state = st; buddy.innerHTML = GlanceAI.svg({ state: st, size: 46, id: 'buddy' }); svg = buddy.querySelector('svg') }
+  setState('idle');
+  let mx = innerWidth / 2, my = innerHeight / 2, bx = mx, by = my, tx = null, ty = null, tUntil = 0;
+  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY });
+  window.flyTo = (x, y) => { tx = x; ty = y; tUntil = performance.now() + 1100 };
+  const LINES = ['This way!', 'Let’s start here', 'One click, I’ll do the rest', 'Psst… download me here'];
+  let lineAt = 0, li = 0;
+  (function loop(t) {
+    let gx = mx + 18, gy = my + 14, k = .18, talk = '';
+    const sr = setup.getBoundingClientRect(), br = dl.getBoundingClientRect();
+    const inSetup = my > sr.top && my < sr.bottom && mx > sr.left && mx < sr.right;
+    const overBtn = mx > br.left - 6 && mx < br.right + 6 && my > br.top - 6 && my < br.bottom + 6;
+    if (tx !== null && t < tUntil) { gx = tx - 10; gy = ty - 42; k = .14 }
+    else if (overBtn) { gx = br.right - 8; gy = br.top - 48; k = .16; talk = 'Yay! Let’s go!'; setState('celebrating') }
+    else if (inSetup && br.top < innerHeight && br.bottom > 0) {
+      gx = br.right + 14; gy = br.top - 14; k = .07;
+      if (t - lineAt > 2400) { li = (li + 1) % LINES.length; lineAt = t } talk = LINES[li]; setState('hello');
+    } else setState('idle');
+    dl.classList.toggle('beckon', inSetup && !overBtn);
+    const vx = (gx - bx) * k, vy = (gy - by) * k; bx += vx; by += vy;
+    buddy.style.transform = `translate(${bx}px, ${by}px) rotate(${Math.max(-14, Math.min(14, vx * 1.2))}deg)`;
+    if (talk) { say.textContent = talk; say.classList.add('on'); say.style.transform = `translate(${bx + 46}px, ${by - 8}px)` } else say.classList.remove('on');
+    if (svg) GlanceAI.look(svg, Math.max(-1, Math.min(1, (inSetup ? (br.left - bx) / 200 : vx / 12))), Math.max(-1, Math.min(1, inSetup ? (br.top - by) / 200 : vy / 12)));
+    requestAnimationFrame(loop);
+  })(0);
   function flyTo(x, y) { window.flyTo(x, y) }
 })();
 </script>
