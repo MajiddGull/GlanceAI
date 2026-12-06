@@ -3,272 +3,391 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Glance for Mac</title>
-<meta name="description" content="Select any word on your Mac, tap Option, and read what it means in this context, in about 0.2 seconds.">
+<title>Glance: meet GlanceAI, your reading buddy for Mac</title>
+<meta name="description" content="Select any text on your Mac, tap Option, and GlanceAI explains what it means right there, in plain words, in about a fifth of a second.">
+<meta property="og:title" content="Glance: meet GlanceAI, your reading buddy for Mac">
+<meta property="og:description" content="Stuck on a word? Tap ⌥. GlanceAI explains it in this context, in about 0.2 seconds.">
+<meta property="og:image" content="https://majiddgull.github.io/GlanceAI/img/scenes/10-everyone.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..700,100&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-/* Layout: one reading column for words, a wide stage for the video and the product. Left-aligned throughout. */
+/* World: a warm reading room. Paper cream, ink brown, one bright yellow light (GlanceAI). Playful, never noisy. */
 :root {
-  --bg: #fbfbfa; --surface: #ffffff; --raised: #f2f2f0; --fg: #1b1b1d; --fg2: #4f4f55; --fg3: #6b6b72;
-  --line: rgba(27,27,29,.10); --hl: #ffd84a; --hl-ink: #1b1b1d; --sel: rgba(10,102,232,.20);
-  --btn: #1b1b1d; --btn-fg: #ffffff;
-  --shadow: 0 1px 2px rgba(0,0,0,.05), 0 16px 40px rgba(0,0,0,.08);
-  --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", system-ui, sans-serif;
-  --read: ui-serif, "New York", "Iowan Old Style", Charter, Georgia, serif;
-  --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --paper: #F6F1E6; --sheet: #FFFBF2; --ink: #2B2117; --ink2: #5A4D3E; --ink3: #6A5C4A; --line: rgba(43,33,23,.12);
+  --sun: #F5D34A; --sun2: #E9B92E; --sunInk: #2B2117; --leaf: #6E8B4E; --sky: #DCE6EE;
+  --shadow: 0 2px 4px rgba(60,40,10,.06), 0 18px 48px rgba(60,40,10,.12);
+  --display: "Fraunces", "New York", Georgia, serif; --ui: "Nunito", -apple-system, system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root {
-  --bg: #121213; --surface: #1c1c1e; --raised: #242427; --fg: #ececee; --fg2: #b0b0b6; --fg3: #909096;
-  --line: rgba(236,236,238,.11); --hl: #e6bd34; --hl-ink: #141415; --sel: rgba(59,140,255,.32);
-  --btn: #ececee; --btn-fg: #141415; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 20px 48px rgba(0,0,0,.45); color-scheme: dark } }
-
+  --paper: #17130E; --sheet: #211B14; --ink: #F3EBDD; --ink2: #CBBFAD; --ink3: #B3A591; --line: rgba(243,235,221,.12);
+  --sun: #F5D34A; --sun2: #E9B92E; --sky: #2A2A30;
+  --shadow: 0 2px 4px rgba(0,0,0,.4), 0 20px 50px rgba(0,0,0,.5); color-scheme: dark } }
 * { box-sizing: border-box }
-html { -webkit-text-size-adjust: 100% }
-body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--ui); -webkit-font-smoothing: antialiased; }
-::selection { background: var(--sel) }
-a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 6px }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--ui); -webkit-font-smoothing: antialiased; overflow-x: hidden }
+::selection { background: color-mix(in srgb, var(--sun) 70%, transparent); color: var(--sunInk) }
+a { color: inherit; text-underline-offset: 3px }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--sun2); outline-offset: 3px; border-radius: 8px }
 h1, h2, h3, p { margin: 0 }
-h1, h2 { text-wrap: balance }
-.wrap { max-width: 1120px; margin: 0 auto;
-  padding-left: max(24px, env(safe-area-inset-left, 0px)); padding-right: max(24px, env(safe-area-inset-right, 0px)); }
-.key { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 .3em; border-radius: .32em;
-  font: 500 .82em/1 var(--ui); background: var(--surface); border: 1px solid var(--line); box-shadow: 0 1px 0 var(--line); vertical-align: .08em }
-mark { color: var(--hl-ink); background: linear-gradient(transparent 10%, var(--hl) 10%, var(--hl) 92%, transparent 92%); padding: 0 .08em; border-radius: .12em }
+h1, h2 { text-wrap: balance; font-family: var(--display); font-variation-settings: "SOFT" 100; letter-spacing: -0.02em }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)) }
+.key { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding: 0 .35em; border-radius: .4em; font: 800 .8em/1 var(--ui);
+  background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 2px 0 var(--line); vertical-align: .1em; color: var(--ink) }
+mark { background: linear-gradient(transparent 55%, var(--sun) 55%, var(--sun) 92%, transparent 92%); color: inherit; padding: 0 .06em }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 999px; font: 800 16.5px/1 var(--ui);
+  background: var(--ink); color: var(--paper); text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.18);
+  transition: transform .15s cubic-bezier(.22,1,.36,1), box-shadow .15s }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 rgba(0,0,0,.18) } .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0,0,0,.18) }
+.btn.sun { background: var(--sun); color: var(--sunInk); box-shadow: 0 6px 0 var(--sun2) }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line) }
+.btn svg { width: 18px; height: 18px }
 
 /* Nav */
-nav { display: flex; align-items: center; gap: 28px; height: 72px }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none }
-nav .links { margin-left: auto; display: flex; gap: 24px; font-size: 14px; color: var(--fg2) }
-nav .links a { text-decoration: none }
-nav .links a:hover { color: var(--fg) }
-.btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 10px; font: 500 15px/1 var(--ui);
-  background: var(--btn); color: var(--btn-fg); text-decoration: none; border: 0; cursor: pointer; transition: transform .12s cubic-bezier(.22,1,.36,1), opacity .12s }
-.btn:hover { opacity: .9 } .btn:active { transform: scale(.98) }
-.btn.small { height: 34px; padding: 0 14px; font-size: 14px; border-radius: 8px }
-.btn svg { width: 16px; height: 16px }
+nav.top { display: flex; align-items: center; gap: 24px; height: 76px }
+.brand { display: flex; align-items: center; gap: 10px; font: 800 20px var(--ui); text-decoration: none }
+.brand .ga { width: 40px; height: 40px }
+nav .links { margin-left: auto; display: flex; gap: 22px; font-weight: 700; font-size: 15px; color: var(--ink2) }
+nav .links a { text-decoration: none } nav .links a:hover { color: var(--ink) }
+nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; box-shadow: 0 4px 0 rgba(0,0,0,.18) }
 
 /* Hero */
-.hero { padding-block: 72px 32px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px }
-.hero h1 { font: 500 clamp(42px, 6.6vw, 76px)/1.03 var(--read); letter-spacing: -0.03em; max-width: 14ch }
-.hero .sub { font-size: 19px; line-height: 1.55; color: var(--fg2); max-width: 36rem }
-.hero .acts { display: flex; flex-wrap: wrap; align-items: center; gap: 20px }
-.hero .meta { font-size: 13px; color: var(--fg3) }
-.stage { margin: 24px 0 0 }
-.video { position: relative; aspect-ratio: 16 / 9; width: 100%; border-radius: 16px; overflow: hidden; background: var(--raised);
-  box-shadow: var(--shadow), 0 0 0 1px var(--line) }
-.video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
-.stage figcaption { margin-top: 12px; font-size: 13px; color: var(--fg3) }
-/* Hero scene: a real reading page, the real popup */
-.scene { position: relative; border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow), 0 0 0 1px var(--line); min-height: 440px }
-.scene .bar { display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 16px; border-bottom: 1px solid var(--line); background: var(--raised); font-size: 12px; color: var(--fg3) }
-.scene .bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); display: block }
-.scene .bar span { margin-left: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-.scene .read { max-width: 600px; padding: 44px 56px 56px; font: 400 19px/1.75 var(--read); color: var(--fg) }
-.scene .read p + p { margin-top: 18px }
-.scene .chap { font: 500 13px/1.4 var(--ui); color: var(--fg3); margin-bottom: 14px }
-.scene .dim { color: var(--fg3) }
-.scene .sel { background: var(--sel); border-radius: 2px; padding: 0 1px }
-.scene .hpop { position: absolute; left: min(620px, 55%); top: 150px; width: 380px; max-width: 42% }
-.scene .hpop img { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 3px rgba(0,0,0,.08)) drop-shadow(0 18px 30px rgba(0,0,0,.16)) }
-.scene .tap { position: absolute; left: 56px; bottom: 18px; font-size: 12px; color: var(--fg3) }
-@media (prefers-reduced-motion: no-preference) {
-  .scene .sel { animation: selIn .35s ease-out .3s both }
-  .scene .hpop { animation: popIn .32s cubic-bezier(.22,1,.36,1) 1s both; transform-origin: 0 20% }
-  .scene .tap { animation: fadeIn .3s ease-out 1s both }
-  @keyframes selIn { from { background: transparent } }
-  @keyframes popIn { from { opacity: 0; transform: scale(.94) translateY(6px); filter: blur(4px) } }
-  @keyframes fadeIn { from { opacity: 0 } }
-}
-@media (max-width: 820px) {
-  .scene .read { padding: 28px 24px 8px; font-size: 17px }
-  .scene .hpop { position: static; display: block; width: auto; max-width: 380px; margin: 8px 24px 52px }
-  .scene .dim { display: none }
-  .scene .tap { left: 24px }
-}
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-block: 36px 24px }
+.hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: .98; font-weight: 600 }
+.hero h1 .key { font-size: .5em; height: 1.5em; min-width: 1.6em; border-radius: .32em; vertical-align: .32em; box-shadow: 0 3px 0 var(--line) }
+.hero h1 .say { display: block; font-size: .42em; font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-bottom: 14px; font-family: var(--ui) }
+.hero p.sub { margin-top: 22px; font-size: 20px; color: var(--ink2); max-width: 32rem }
+.hero .acts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
+.hero .meta { margin-top: 16px; font-size: 14px; color: var(--ink3) }
+.hero figure { margin: 0; position: relative }
+.hero figure img { width: 100%; height: auto; display: block; border-radius: 28px; box-shadow: var(--shadow) }
+.hero .bubble { position: absolute; left: -18px; top: -14px; background: var(--sheet); border-radius: 22px 22px 22px 6px; padding: 12px 16px; font-weight: 800; box-shadow: var(--shadow); font-size: 15px; max-width: 220px }
 
-/* Demo strip: the product, drawn in code */
-.demo { margin-top: 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center }
-.demo .page { font: 400 19px/1.7 var(--read); color: var(--fg2) }
-.demo .page .s { background: var(--sel); color: var(--fg); border-radius: 2px }
-.pop { width: min(360px, 100%); background: var(--surface); border-radius: 14px; box-shadow: var(--shadow), 0 0 0 1px var(--line); padding: 14px 16px 12px; margin-top: 16px }
-.pop .t { font: 600 15px/1.3 var(--ui) }
-.pop .src { font-size: 11px; color: var(--fg3); margin-top: 2px }
-.pop .m { font: 400 15px/1.47 var(--read); margin-top: 10px; color: var(--fg) }
-.pop .d { margin-top: 10px; font-size: 12px; color: var(--fg2) }
-.pop .ms { margin-top: 12px; font: 11px var(--mono); color: var(--fg3) }
-.demo h2 { font: 500 clamp(30px, 3.6vw, 40px)/1.12 var(--read); letter-spacing: -0.02em }
-.demo p.lead { margin-top: 16px; color: var(--fg2); font-size: 17px; max-width: 34rem }
+/* Try it */
+section { padding-block: 84px }
+.kicker { font-weight: 800; color: var(--ink3); font-size: 15px; display: flex; align-items: center; gap: 10px }
+.kicker .ga { width: 34px; height: 34px }
+h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 600; margin-top: 10px; max-width: 18ch }
+.lead { margin-top: 16px; font-size: 19px; color: var(--ink2); max-width: 40rem }
+.try { margin-top: 34px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start }
+.tabs { display: grid; gap: 8px }
+.tab { text-align: left; font: 800 16px var(--ui); padding: 14px 16px; border-radius: 16px; border: 0; background: transparent; color: var(--ink2); cursor: pointer; display: flex; gap: 10px; align-items: center }
+.tab .em { font-size: 20px; width: 26px; text-align: center }
+.tab[aria-selected="true"] { background: var(--sheet); color: var(--ink); box-shadow: var(--shadow) }
+.page { position: relative; background: var(--sheet); border-radius: 28px; padding: 40px 44px 52px; box-shadow: var(--shadow); min-height: 300px }
+.page .src { font-size: 13.5px; color: var(--ink3); font-weight: 700 }
+.page .txt { margin-top: 14px; font: 400 clamp(20px, 2.2vw, 25px)/1.7 var(--display); font-variation-settings: "SOFT" 50 }
+.page .w { background: none; border: 0; padding: 0 .05em; font: inherit; color: inherit; cursor: pointer; border-radius: 4px;
+  background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--sun) 55%, transparent) 62%, color-mix(in srgb, var(--sun) 55%, transparent) 94%, transparent 94%); transition: background-color .15s }
+.page .w:hover, .page .w[aria-expanded="true"] { background-color: color-mix(in srgb, var(--sun) 35%, transparent) }
+.page .hint { margin-top: 22px; font-size: 14.5px; color: var(--ink3); display: flex; align-items: center; gap: 8px }
+.pop { position: absolute; z-index: 5; width: min(340px, calc(100% - 32px)); background: #FFF8E6; color: #2B2117; border-radius: 20px; padding: 18px 20px 14px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 24px 60px rgba(60,40,10,.25); transform-origin: top left }
+.pop .ph { display: flex; align-items: center; gap: 10px }
+.pop .ph .ga { width: 46px; height: 46px; flex: none; margin: -8px -4px -8px -8px }
+.pop .term { font: 700 21px var(--display); background: linear-gradient(transparent 58%, #F5D34A 58%, #F5D34A 92%, transparent 92%) }
+.pop .mean { margin-top: 8px; font: 400 17px/1.5 var(--display) }
+.pop .foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(43,33,23,.12); font-size: 12.5px; color: #6A5C4A; font-weight: 700; display: flex; justify-content: space-between }
+@media (prefers-reduced-motion: no-preference) { .pop.in { animation: popIn .26s cubic-bezier(.22,1.2,.36,1) both } @keyframes popIn { from { opacity: 0; transform: scale(.92) translateY(6px) } } }
+
+/* Readers */
+.readers { margin-top: 36px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px }
+.rd { margin: 0; background: var(--sheet); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); grid-column: span 2; transition: transform .25s cubic-bezier(.22,1,.36,1) }
+.rd:hover { transform: translateY(-4px) rotate(-.4deg) }
+.rd.big { grid-column: span 3 }
+.rd img { width: 100%; height: auto; display: block; aspect-ratio: 3 / 2; object-fit: cover }
+.rd figcaption { padding: 16px 18px 20px }
+.rd b { display: block; font: 600 21px/1.2 var(--display) }
+.rd span { display: block; margin-top: 4px; color: var(--ink2); font-size: 15.5px }
+
+/* How */
+.how { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
+.step { background: var(--sheet); border-radius: 26px; padding: 26px; box-shadow: var(--shadow); position: relative }
+.step .ga { width: 120px; height: 120px; display: block; margin: -6px auto 6px }
+.step .n { position: absolute; top: 18px; left: 20px; font: 800 14px var(--ui); color: var(--ink3) }
+.step h3 { font: 600 24px/1.2 var(--display); text-align: center }
+.step p { margin-top: 8px; color: var(--ink2); text-align: center; font-size: 16px }
 
 /* Features */
-.features { margin-top: 128px }
-.features h2 { font: 500 clamp(28px, 3.4vw, 36px)/1.15 var(--read); letter-spacing: -0.02em; max-width: 22ch }
-.flist { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px }
-.f { padding: 28px 0 32px; border-top: 1px solid var(--line) }
-.f h3 { font: 600 20px/1.3 var(--ui); display: flex; align-items: center; gap: 10px }
-.f h3 svg { width: 18px; height: 18px; stroke: var(--fg3); fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
-.f p { margin-top: 8px; color: var(--fg2); max-width: 44ch }
-.f .fig { margin-top: 16px; font: 13px var(--mono); color: var(--fg3); font-variant-numeric: tabular-nums }
-.f .fig b { font: 500 28px/1 var(--ui); color: var(--fg); letter-spacing: -0.02em; margin-right: 8px }
+.feats { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px }
+.feat { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; background: var(--sheet); border-radius: 24px; padding: 18px 22px 18px 12px; box-shadow: var(--shadow) }
+.feat .ga { width: 96px; height: 96px }
+.feat h3 { font: 600 21px/1.25 var(--display) }
+.feat p { margin-top: 4px; color: var(--ink2); font-size: 15.5px }
+
+/* Install */
+.install { background: var(--ink); color: var(--paper); border-radius: 40px; padding: 64px clamp(22px, 5vw, 64px); margin-top: 20px }
+.install h2 { color: var(--paper) } .install .lead { color: color-mix(in srgb, var(--paper) 78%, transparent) }
+.install .kicker { color: color-mix(in srgb, var(--paper) 70%, transparent) }
+.isteps { margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s }
+.istep { background: color-mix(in srgb, var(--paper) 7%, transparent); border: 1px solid color-mix(in srgb, var(--paper) 12%, transparent); border-radius: 24px; padding: 18px 18px 22px }
+.istep .ga { width: 104px; height: 104px; display: block; margin: 0 auto }
+.istep h3 { font: 600 20px/1.25 var(--display); margin-top: 6px }
+.istep p { margin-top: 6px; font-size: 15px; color: color-mix(in srgb, var(--paper) 75%, transparent) }
+.install .acts { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap }
+.install .btn.ghost { color: var(--paper); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--paper) 25%, transparent) }
 
 /* Pricing */
-.price { margin-top: 128px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 64px; align-items: start;
-  padding-top: 48px; border-top: 1px solid var(--line) }
-.price h2 { font: 500 clamp(28px, 3.4vw, 36px)/1.15 var(--read); letter-spacing: -0.02em }
-.price .lead { margin-top: 12px; color: var(--fg2); max-width: 36rem }
-.plan { background: var(--surface); border-radius: 16px; padding: 28px; box-shadow: var(--shadow), 0 0 0 1px var(--line) }
-.plan .name { font-size: 14px; font-weight: 600; color: var(--fg2) }
-.plan .amt { margin-top: 8px; font: 500 48px/1 var(--ui); letter-spacing: -0.02em; font-variant-numeric: tabular-nums }
-.plan .amt span { font-size: 16px; font-weight: 400; color: var(--fg3); letter-spacing: 0 }
-.plan ul { margin: 20px 0 24px; padding: 0; list-style: none; display: grid; gap: 10px; color: var(--fg2); font-size: 15px }
-.plan li { display: flex; gap: 10px }
-.plan li svg { flex: none; width: 16px; height: 16px; margin-top: 3px; stroke: var(--fg); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
-.plan .founding { display: inline-block; margin-top: 10px; font-size: 12.5px; font-weight: 600; color: var(--hl-ink);
-  background: var(--hl); padding: 3px 8px; border-radius: 5px }
-.opts { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
-.opt { display: grid; gap: 4px; padding: 14px; border-radius: 12px; text-decoration: none; color: var(--fg);
-  background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .12s, transform .12s cubic-bezier(.22,1,.36,1) }
-.opt:hover { box-shadow: inset 0 0 0 1.5px var(--fg) } .opt:active { transform: scale(.98) }
-.opt:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px }
-.opt .per { font-size: 13px; font-weight: 600; color: var(--fg2) }
-.opt .amt { font: 500 28px/1.1 var(--ui); letter-spacing: -0.02em; font-variant-numeric: tabular-nums }
-.opt .amt small { font-size: 15px; color: var(--fg3); letter-spacing: 0 }
-.opt .note { font-size: 13px; color: var(--fg3) }
-.plan .fine { margin-top: 14px; font-size: 13px; color: var(--fg3) }
+.prices { margin-top: 36px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 18px; align-items: stretch }
+.price { background: var(--sheet); border-radius: 26px; padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column }
+.price.pro { outline: 3px solid var(--sun) }
+.price .ga { width: 88px; height: 88px; margin: -12px 0 0 -10px }
+.price h3 { font: 800 15px var(--ui); color: var(--ink3) }
+.price .amt { font: 600 44px/1 var(--display); margin-top: 6px } .price .amt small { font: 700 15px var(--ui); color: var(--ink3) }
+.price p { margin-top: 10px; color: var(--ink2); font-size: 15.5px; flex: 1 }
+.price .btn { margin-top: 18px; justify-content: center }
+.fine { margin-top: 18px; font-size: 14px; color: var(--ink3); max-width: 62rem }
 
-footer { margin-top: 128px; padding-block: 32px 48px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 16px 32px;
-  font-size: 13px; color: var(--fg3) }
-footer a { text-decoration: none } footer a:hover { color: var(--fg) }
-footer .sp { margin-left: auto }
+/* Safe + FAQ */
+.safe { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+.safe div { background: var(--sheet); border-radius: 22px; padding: 22px; box-shadow: var(--shadow) }
+.safe h3 { font: 600 20px/1.3 var(--display) } .safe p { margin-top: 6px; color: var(--ink2); font-size: 15.5px }
+details { background: var(--sheet); border-radius: 18px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 12px }
+summary { font: 700 17px var(--ui); cursor: pointer; list-style: none } summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; float: right; font-weight: 800; color: var(--ink3) } details[open] summary::after { content: "–" }
+details p { margin-top: 10px; color: var(--ink2) }
 
-@media (max-width: 820px) {
-  nav .links { display: none }
-  .hero { padding-top: 40px }
-  .demo, .price { grid-template-columns: minmax(0, 1fr); gap: 32px }
-  .demo { margin-top: 72px } .features, .price { margin-top: 80px }
-  .flist { grid-template-columns: minmax(0, 1fr) }
-  footer .sp { margin-left: 0 }
+footer { margin-top: 60px; padding-block: 34px 56px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px 28px; font-size: 14.5px; color: var(--ink3); align-items: center }
+footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var(--ink) } footer .sp { margin-left: auto }
+
+/* Cursor buddy */
+#buddy { position: fixed; left: 0; top: 0; width: 46px; height: 46px; pointer-events: none; z-index: 50; will-change: transform; display: none }
+@media (hover: hover) and (pointer: fine) { #buddy { display: block } }
+@media (prefers-reduced-motion: reduce) { #buddy { display: none !important } }
+
+/* GlanceAI motion */
+@keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1) } 96% { transform: scaleY(.1) } }
+@keyframes dot { 0%, 100% { opacity: .25 } 50% { opacity: 1 } }
+@media (prefers-reduced-motion: no-preference) {
+  .glanceai .ga-float { animation: bob 2.8s ease-in-out infinite; transform-box: fill-box }
+  .glanceai .ga-eye { animation: blink 5s infinite; transform-origin: center; transform-box: fill-box }
+  .ga-dot { animation: dot 1.2s infinite } .ga-dot1 { animation-delay: .2s } .ga-dot2 { animation-delay: .4s }
 }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none } }
-@media (prefers-contrast: more) { :root { --line: rgba(127,127,127,.6); --fg2: var(--fg); --fg3: var(--fg) } }
+
+@media (max-width: 960px) {
+  .hero { grid-template-columns: minmax(0, 1fr) } .hero .bubble { left: 10px }
+  .try { grid-template-columns: minmax(0, 1fr) } .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .readers { grid-template-columns: repeat(2, minmax(0, 1fr)) } .rd, .rd.big { grid-column: span 1 }
+  .how, .safe { grid-template-columns: minmax(0, 1fr) } .feats { grid-template-columns: minmax(0, 1fr) }
+  .isteps { grid-template-columns: repeat(2, minmax(0, 1fr)) } .prices { grid-template-columns: minmax(0, 1fr) }
+}
+@media (max-width: 640px) {
+  nav .links { display: none } section { padding-block: 60px }
+  .readers { grid-template-columns: minmax(0, 1fr) } .isteps { grid-template-columns: minmax(0, 1fr) }
+  .page { padding: 28px 22px 40px } .install { border-radius: 28px } footer .sp { margin-left: 0 }
+}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="dl" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.6 8 10.8l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="ctx" viewBox="0 0 18 18"><path d="M3 4.5h12M3 9h7M3 13.5h12"/><rect x="11" y="7" width="5" height="4" rx="1"/></symbol>
-  <symbol id="bolt" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5"/><path d="M9 5v4l2.5 1.5"/></symbol>
-  <symbol id="note" viewBox="0 0 18 18"><path d="M4 2.5h7l3 3v10h-10z"/><path d="M6.5 8.5h5M6.5 11.5h5"/></symbol>
-  <symbol id="card" viewBox="0 0 18 18"><rect x="3.5" y="2.5" width="11" height="13" rx="2"/><path d="M6 6.5h6M6 12h3"/></symbol>
-  <symbol id="chk" viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></symbol>
-</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dl" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.6 8 10.8l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<div id="buddy" aria-hidden="true"></div>
 
 <div class="wrap">
-  <nav aria-label="Main">
-    <a class="brand" href="#top"><span class="key">⌥</span>Glance</a>
-    <div class="links"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="install.html">Set up</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
-    <a class="btn small" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download</a>
+  <nav class="top" aria-label="Main">
+    <a class="brand" href="#top"><span class="ga" data-ga="idle"></span>Glance</a>
+    <div class="links"><a href="#try">Try it</a><a href="#readers">Who it helps</a><a href="#pricing">Pricing</a><a href="install.html">Set up</a></div>
+    <a class="btn" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download</a>
   </nav>
 
-  <main id="top">
-    <section class="hero">
-      <h1>Understand any word without leaving the page</h1>
-      <p class="sub">Select text in Chrome, a PDF or almost any app on your Mac, then tap <span class="key">⌥</span>. Glance tells you what it means in this context, in plain English, in about a fifth of a second.</p>
+  <header class="hero" id="top">
+    <div>
+      <h1><span class="say">Hi, I'm GlanceAI.</span>Stuck on a word? Tap <span class="key">⌥</span> and I'll explain it.</h1>
+      <p class="sub">Select any text on your Mac, in Chrome, a PDF or almost any app, then tap the Option key. I'll tell you what it means <em>right here, in this sentence</em>, in plain words, in about a fifth of a second.</p>
       <div class="acts">
-        <a class="btn" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download for Mac</a>
-        <span class="meta">macOS 14 or later, Apple silicon · <a href="install.html">5-minute setup guide</a></span>
+        <a class="btn sun" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download for Mac</a>
+        <a class="btn ghost" href="#try">Try me right here</a>
       </div>
-      <figure class="stage">
-        <div class="scene" role="img" aria-label="API documentation with the word idempotent selected, and the Glance panel next to it explaining it in this context.">
-          <div class="bar"><i></i><i></i><i></i><span>api docs · Retrying requests</span></div>
-          <div class="read">
-            <p class="chap">Payments API · Retrying requests</p>
-            <p>Networks fail. If a charge request times out, your server can't tell whether the payment went through. Send every charge with a unique request key and our servers remember the result, so retrying the same request is always safe: charges made this way are <span class="sel">idempotent</span>, and a customer is never billed twice for one order.</p>
-            <p class="dim">Request keys expire after 24 hours. Retrying with an expired key is treated as a brand-new request.</p>
-          </div>
-          <picture class="hpop">
-            <source srcset="img/popup-hero-dark.png" media="(prefers-color-scheme: dark)">
-            <img src="img/popup-hero-light.png" width="380" height="223" alt="">
-          </picture>
-          <div class="tap"><span class="key">⌥</span> tapped · 0.19 s</div>
-        </div>
-        <figcaption>Select a word, tap <span class="key">⌥</span>. The meaning for this sentence appears next to your pointer, usually in about 0.2 seconds.</figcaption>
-      </figure>
-    </section>
+      <p class="meta">Free for 7 days · macOS 14+ · Apple silicon · <a href="install.html">5-minute setup, I'll walk you through it</a></p>
+    </div>
+    <figure>
+      <img src="img/scenes/10-everyone.jpg" width="1400" height="933" alt="A diverse group of readers of all ages sitting on a giant open book, smiling up at GlanceAI, a small glowing yellow helper.">
+      <p class="bubble">Researchers, students, book lovers, lawyers… I help everyone who reads hard things.</p>
+    </figure>
+  </header>
+</div>
 
-    <section class="demo" id="how" aria-labelledby="how-h">
-      <div>
-        <p class="page">When a process makes a system call, the CPU switches into <span class="s">kernel</span> mode so the operating system can touch the hardware on its behalf.</p>
-        <div class="pop" role="img" aria-label="Glance popup explaining kernel">
-          <div class="t">kernel</div>
-          <div class="src">Operating Systems: Three Easy Pieces</div>
-          <p class="m">The core of the operating system. It runs with full access to the hardware and does risky work on behalf of programs.</p>
-          <p class="d">noun, the central or most important part of something</p>
-          <p class="ms">0.21 s</p>
-        </div>
+<section id="try" aria-labelledby="try-h">
+  <div class="wrap">
+    <p class="kicker"><span class="ga" data-ga="hello"></span>Try me, no install needed</p>
+    <h2 id="try-h">Pick something to read. Click a <mark>highlighted</mark> word.</h2>
+    <p class="lead">On your Mac you'd select any word and tap <span class="key">⌥</span>. Here, just click. I read the whole sentence, so you get the meaning that fits.</p>
+    <div class="try">
+      <div class="tabs" role="tablist" aria-label="Reading samples">
+        <button class="tab" role="tab" aria-selected="true" data-t="paper">A research paper</button>
+        <button class="tab" role="tab" aria-selected="false" data-t="law">A rental contract</button>
+        <button class="tab" role="tab" aria-selected="false" data-t="novel">A classic novel</button>
+        <button class="tab" role="tab" aria-selected="false" data-t="exam">Biology notes</button>
       </div>
-      <div>
-        <h2 id="how-h">The meaning on <mark>this</mark> page, not every meaning there is</h2>
-        <p class="lead">A dictionary tells you a kernel is part of a seed. Glance reads the paragraph around your selection and the page it's on, so in an operating-systems book it tells you about the operating system, and in a farming guide it tells you about corn.</p>
-      </div>
-    </section>
+      <div class="page" id="page" role="tabpanel" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
 
-    <section class="features" aria-labelledby="feat-h">
-      <h2 id="feat-h">Built for reading hard things</h2>
-      <div class="flist">
-        <div class="f">
-          <h3><svg><use href="#ctx"/></svg>Explains in context</h3>
-          <p>Words, phrases or whole sentences. A sentence gets rewritten in plain English; a term gets its meaning here first.</p>
-        </div>
-        <div class="f">
-          <h3><svg><use href="#bolt"/></svg>Fast enough to stay in flow</h3>
-          <p>The popup is on screen as you let go of the key. The first words follow almost at once.</p>
-          <p class="fig"><b>0.2 s</b>typical time to the first words</p>
-        </div>
-        <div class="f">
-          <h3><svg><use href="#note"/></svg>Notes that write themselves</h3>
-          <p>Every lookup is saved with the sentence it came from, grouped by page or PDF. Export to Markdown, or let it land in your Obsidian vault.</p>
-        </div>
-        <div class="f">
-          <h3><svg><use href="#card"/></svg>Your reading week, on one card</h3>
-          <p>Each Sunday, a card with what you read, how many terms you decoded and the word you looked up most. Yours to post or keep.</p>
-        </div>
-      </div>
-    </section>
+<section id="readers" aria-labelledby="rd-h">
+  <div class="wrap">
+    <p class="kicker"><span class="ga" data-ga="reading"></span>Who I help</p>
+    <h2 id="rd-h">Anyone who reads things that are hard to read</h2>
+    <div class="readers">
+      <figure class="rd big"><img loading="lazy" src="img/scenes/01-researcher.jpg" width="1400" height="933" alt="A researcher surrounded by towering research papers while GlanceAI lights up one phrase with a torch."><figcaption><b>Research papers</b><span>Jargon, statistics, methods sections. I light up the phrase you're stuck on.</span></figcaption></figure>
+      <figure class="rd big"><img loading="lazy" src="img/scenes/02-exam-student.jpg" width="1400" height="933" alt="A student studying late under a mountain of textbooks, GlanceAI on his shoulder with a magnifying glass."><figcaption><b>Exam prep</b><span>Late nights, thick textbooks. I explain the formula without you losing your place.</span></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/03-book-lover.jpg" width="1400" height="933" alt="An older man reading a novel in an armchair inside a giant book, GlanceAI pointing with a tiny dictionary."><figcaption><b>Books you love</b><span>Old words in great novels, without breaking the spell.</span></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/04-lawyer.jpg" width="1400" height="933" alt="A lawyer in a maze of contract pages, GlanceAI drawing a glowing path out."><figcaption><b>Contracts and law</b><span>Clauses in plain words, so nothing slips past you.</span></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/05-doctor.jpg" width="1400" height="933" alt="A doctor on a night shift, GlanceAI lighting up a medical term on his laptop."><figcaption><b>Medicine</b><span>Journals and reports, decoded on a tired night shift.</span></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/06-second-language.jpg" width="1400" height="933" alt="A young woman watching words fly off her screen like paper birds; GlanceAI catches one."><figcaption><b>English as a second language</b><span>Read in English with someone kind beside you.</span></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/07-developer.jpg" width="1400" height="933" alt="A developer sitting on a giant keyboard while GlanceAI surfs a mouse cursor."><figcaption><b>Technical docs</b><span>New acronyms every day. I keep up so you can.</span></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/08-family.jpg" width="1400" height="933" alt="A grandmother and grandson reading an insurance form together, helped by GlanceAI."><figcaption><b>Forms and letters</b><span>Insurance, taxes, official letters, for the whole family.</span></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/09-finance.jpg" width="1400" height="933" alt="A finance professional with a pop-up skyline of charts; GlanceAI on top with a magnifying glass."><figcaption><b>Reports and finance</b><span>Annual reports and earnings calls, minus the guesswork.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
 
-    <section class="price" id="pricing" aria-labelledby="price-h">
-      <div>
-        <h2 id="price-h">Free to use, Pro to keep what you learn</h2>
-        <p class="lead">Lookups are free and unlimited with your own Groq key, and so is the weekly Wrapped card. Every new Mac gets 7 days of Pro to try the rest.</p>
-      </div>
-      <div class="plan">
-        <div class="name">Glance Pro</div>
-        <p class="founding">Founding price, locked forever, first 20 only</p>
-        <div class="opts">
-          <a class="opt" href="https://test.checkout.dodopayments.com/buy/pdt_0NtQOWLhSNI65FRpjxtBv?quantity=1&amp;redirect_url=https://majiddgull.github.io%2FGlanceAI%2Fthanks.html&amp;showDiscounts=false"><span class="per">Yearly</span><span class="amt">$40 <small>/ ₹2,499</small></span><span class="note">Save a third</span></a>
-          <a class="opt" href="https://test.checkout.dodopayments.com/buy/pdt_0NtQNYuXMGEPFxH9Sqhzk?quantity=1&amp;redirect_url=https://majiddgull.github.io%2FGlanceAI%2Fthanks.html&amp;showDiscounts=false"><span class="per">Monthly</span><span class="amt">$5 <small>/ ₹299</small></span><span class="note">Cancel any month</span></a>
-        </div>
-        <ul>
-          <li><svg><use href="#chk"/></svg>Notes for every page and PDF</li>
-          <li><svg><use href="#chk"/></svg>Jump back to the exact sentence</li>
-          <li><svg><use href="#chk"/></svg>Explain the explanation, three levels deep</li>
-          <li><svg><use href="#chk"/></svg>Markdown export and auto-save to Obsidian</li>
-        </ul>
-        <p class="fine">Prices include tax. Checkout by Dodo Payments shows rupees in India and dollars elsewhere. By buying you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. Full refund within 14 days of any charge (<a href="terms.html#refunds">refund policy</a>). Questions: maajidgull@gmail.com</p>
-      </div>
-    </section>
-  </main>
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="kicker"><span class="ga" data-ga="thinking"></span>How it works</p>
+    <h2 id="how-h">Three tiny moves. No new tab.</h2>
+    <div class="how">
+      <div class="step"><span class="n">1</span><span class="ga" data-ga="selectText"></span><h3>Select it</h3><p>Highlight a word or sentence anywhere: Chrome, Preview PDFs, Notes, Mail, most apps.</p></div>
+      <div class="step"><span class="n">2</span><span class="ga" data-ga="thinking"></span><h3>Tap <span class="key">⌥</span></h3><p>Press Option once, on its own. I read the sentence around it and think for a blink.</p></div>
+      <div class="step"><span class="n">3</span><span class="ga" data-ga="found"></span><h3>Got it</h3><p>The meaning appears next to your pointer in about 0.2 seconds. Press Esc and keep reading.</p></div>
+    </div>
+  </div>
+</section>
 
+<section aria-labelledby="ft-h">
+  <div class="wrap">
+    <p class="kicker"><span class="ga" data-ga="weekly"></span>I remember for you</p>
+    <h2 id="ft-h">Every word you look up, saved where you found it</h2>
+    <div class="feats">
+      <div class="feat"><span class="ga" data-ga="reading"></span><div><h3>Notes by source</h3><p>Each page or PDF becomes a session with the words, meanings and sentences. Search everything later.</p></div></div>
+      <div class="feat"><span class="ga" data-ga="searching"></span><div><h3>Jump back to the sentence</h3><p>One click takes you back to the exact sentence on the web page or the right page of the PDF.</p></div></div>
+      <div class="feat"><span class="ga" data-ga="celebrating"></span><div><h3>Explain it deeper</h3><p>Want more? I'll go further, with an example, and save it under the word.</p></div></div>
+      <div class="feat"><span class="ga" data-ga="weekly"></span><div><h3>Your week in words</h3><p>A little recap card every week: what you read, the topics, your trickiest word.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="install" aria-labelledby="in-h">
+    <p class="kicker"><span class="ga" data-ga="installing"></span>Setup, together</p>
+    <h2 id="in-h">I'll walk you through setup. It takes about five minutes.</h2>
+    <p class="lead">Glance isn't from the App Store yet, so macOS asks a few questions the first time. I'll be there for each one.</p>
+    <div class="isteps">
+      <div class="istep"><span class="ga" data-ga="installing"></span><h3>1. Download and drag</h3><p>Open Glance.dmg and drag me into Applications.</p></div>
+      <div class="istep"><span class="ga" data-ga="oops"></span><h3>2. "Open Anyway"</h3><p>macOS says it can't check me yet. Click Open Anyway in Privacy &amp; Security. Just once.</p></div>
+      <div class="istep"><span class="ga" data-ga="permission"></span><h3>3. Let me see your selection</h3><p>Pretty please? Turn on Accessibility so I can read the text you select, and only that.</p></div>
+      <div class="istep"><span class="ga" data-ga="celebrating"></span><h3>4. Try your first word</h3><p>Select a word, tap <span class="key">⌥</span>. That's it, we're friends now.</p></div>
+    </div>
+    <div class="acts">
+      <a class="btn sun" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download for Mac</a>
+      <a class="btn ghost" href="install.html">Read the full setup guide</a>
+    </div>
+  </section>
+</div>
+
+<section id="pricing" aria-labelledby="pr-h">
+  <div class="wrap">
+    <p class="kicker"><span class="ga" data-ga="pro"></span>Pricing</p>
+    <h2 id="pr-h">Try everything free for 7 days</h2>
+    <div class="prices">
+      <div class="price pro"><span class="ga" data-ga="pro"></span><h3>Glance Pro, yearly</h3><p class="amt">$40 <small>/ ₹2,499 a year</small></p><p>Everything: unlimited explanations, notes, jump back, explain deeper, weekly recap. About a third off monthly. Founding price, locked forever for the first 20.</p><a class="btn sun" href="https://test.checkout.dodopayments.com/buy/pdt_0NtQOWLhSNI65FRpjxtBv?quantity=1&amp;redirect_url=https://majiddgull.github.io%2FGlanceAI%2Fthanks.html&amp;showDiscounts=false">Get yearly</a></div>
+      <div class="price"><span class="ga" data-ga="hello"></span><h3>Glance Pro, monthly</h3><p class="amt">$5 <small>/ ₹299 a month</small></p><p>Everything in Pro. Cancel any month from the app.</p><a class="btn" href="https://test.checkout.dodopayments.com/buy/pdt_0NtQNYuXMGEPFxH9Sqhzk?quantity=1&amp;redirect_url=https://majiddgull.github.io%2FGlanceAI%2Fthanks.html&amp;showDiscounts=false">Get monthly</a></div>
+      <div class="price"><span class="ga" data-ga="sleeping"></span><h3>After the trial, free</h3><p class="amt">$0</p><p>Quick explanations keep working. Notes, jump back and explain deeper need Pro.</p><a class="btn ghost" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg">Download</a></div>
+    </div>
+    <p class="fine">Prices include tax. Checkout by Dodo Payments shows rupees in India and dollars elsewhere. By buying you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. Full refund within 14 days of any charge (<a href="terms.html#refunds">refund policy</a>).</p>
+  </div>
+</section>
+
+<section aria-labelledby="sf-h">
+  <div class="wrap">
+    <p class="kicker"><span class="ga" data-ga="permission"></span>Promise</p>
+    <h2 id="sf-h">I only look when you ask</h2>
+    <div class="safe">
+      <div><h3>Only your selection</h3><p>I read the text you selected and its sentence, at the moment you tap <span class="key">⌥</span>. Never your screen, never your keystrokes.</p></div>
+      <div><h3>Your notes stay home</h3><p>Everything I save lives on your Mac. No account, no analytics, no ads.</p></div>
+      <div><h3>Honest about the warning</h3><p>macOS warns because I'm made by one independent developer, not yet in Apple's paid program. <a href="install.html#safe">Here's exactly what I do.</a></p></div>
+    </div>
+    <div style="margin-top:34px;max-width:52rem">
+      <details><summary>Which apps does it work in?</summary><p>Chrome, Safari, Preview PDFs, Notes, Mail, Word and most apps where you can select text. A few apps (some games and remote desktops) don't share their text with macOS.</p></details>
+      <details><summary>Is it really 0.2 seconds?</summary><p>The panel appears instantly and the first words usually arrive in about 0.2 seconds; the full answer in about a quarter of a second on a normal connection.</p></details>
+      <details><summary>Do I need an account?</summary><p>No. You download it and it works. If you buy Pro, your licence key activates it on your Mac.</p></details>
+      <details><summary>Windows or iPhone?</summary><p>Mac first. iPhone and Windows are on the way. Tell me you want them: maajidgull@gmail.com</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
   <footer>
-    <span>Glance for Mac</span>
-    <a href="install.html">How to set up Glance</a>
-    <a href="#pricing">Pricing</a>
-    <a href="terms.html">Terms</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="terms.html#refunds">Refunds</a>
+    <a class="brand" href="#top" style="font-size:16px"><span class="ga" data-ga="idle" style="width:30px;height:30px"></span>Glance</a>
+    <a href="install.html">Set up</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="terms.html#refunds">Refunds</a>
     <span>maajidgull@gmail.com</span>
-    <span class="sp">Made for people who read difficult things</span>
+    <span class="sp">Made for people who read hard things</span>
   </footer>
 </div>
+
+<script src="js/glanceai.js"></script>
+<script>
+(function () {
+  // Draw every GlanceAI on the page.
+  let n = 0;
+  document.querySelectorAll('[data-ga]').forEach(el => { el.innerHTML = GlanceAI.svg({ state: el.dataset.ga, size: '100%', id: 'p' + (n++) }); el.querySelector('svg').setAttribute('width', '100%'); el.querySelector('svg').setAttribute('height', '100%') });
+
+  // Try it: sample readings with explanations written for these exact sentences.
+  const S = {
+    paper: { src: 'Journal of Applied Psychology · Results', parts: ['The authors report a ', ['statistically significant', 'Unlikely to be pure chance under the usual test, here a less than 5% chance. It does not mean the effect is large or important.'], ' effect (p < 0.05), though the ', ['confidence interval', 'The range where the true value probably lies. A wide range means the estimate is uncertain.'], ' is wide and the result may not ', ['replicate', 'Show the same result when other researchers repeat the study.'], '.'] },
+    law: { src: 'Residential lease · Clause 9', parts: ['The tenant shall ', ['indemnify', 'Pay the landlord back for any losses or legal costs those claims cause.'], ' the landlord against any claims arising from the tenant’s ', ['negligence', 'Carelessness: not taking reasonable care, so someone gets hurt or something gets damaged.'], ', ', ['notwithstanding', 'Even though clause 4 says something different, this rule still applies.'], ' clause 4.'] },
+    novel: { src: 'A classic novel · Chapter 3', parts: ['His manner was so ', ['supercilious', 'Acting as if he is better than everyone else; looking down on people.'], ' that even the servants regarded him with a kind of weary ', ['forbearance', 'Patient self-control: they put up with him without complaining.'], '.'] },
+    exam: { src: 'Biology notes · Photosynthesis', parts: ['During the ', ['light-dependent reactions', 'The first stage of photosynthesis. It only happens in light and makes the energy carriers the next stage needs.'], ', chlorophyll absorbs ', ['photons', 'Tiny packets of light energy.'], ', and that energy drives the synthesis of ', ['ATP', 'The cell’s energy currency: a molecule that stores energy and releases it when the cell needs it.'], '.'] },
+  };
+  const page = document.getElementById('page');
+  const tabs = [...document.querySelectorAll('.tab')];
+  let pop = null;
+  function render(key) {
+    const s = S[key];
+    page.innerHTML = '<p class="src">' + s.src + '</p><p class="txt">' + s.parts.map((p, i) => typeof p === 'string' ? p.replace(/</g, '&lt;') : `<button class="w" aria-expanded="false" data-i="${i}">${p[0]}</button>`).join('') + '</p><p class="hint"><span class="key">⌥</span> On your Mac: select any word, then tap Option.</p>';
+    page.querySelectorAll('.w').forEach(b => b.addEventListener('click', () => explain(b, s.parts[+b.dataset.i], s.src)));
+    const first = page.querySelector('.w');
+    if (first) setTimeout(() => explain(first, s.parts[+first.dataset.i], s.src, true), 400);
+  }
+  function explain(btn, [term, meaning], src, quiet) {
+    page.querySelectorAll('.w').forEach(x => x.setAttribute('aria-expanded', 'false'));
+    btn.setAttribute('aria-expanded', 'true');
+    if (pop) pop.remove();
+    pop = document.createElement('div');
+    pop.className = 'pop in'; pop.setAttribute('role', 'status');
+    pop.innerHTML = `<div class="ph"><span class="ga">${GlanceAI.svg({ state: 'found', size: 46, id: 'pop' + term.length })}</span><span class="term">${term}</span></div><p class="mean">${meaning}</p><p class="foot"><span>${src}</span><span>0.19 s</span></p>`;
+    page.appendChild(pop);
+    const pr = page.getBoundingClientRect(), br = btn.getBoundingClientRect();
+    let x = br.left - pr.left, y = br.bottom - pr.top + 10;
+    x = Math.max(16, Math.min(x, pr.width - pop.offsetWidth - 16));
+    pop.style.left = x + 'px'; pop.style.top = y + 'px';
+    if (!quiet) flyTo(br.right, br.top);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', String(x === t))); render(t.dataset.t) }));
+  render('paper');
+
+  // Cursor buddy: GlanceAI follows the pointer, looks where you move, and flies to words you click.
+  const buddy = document.getElementById('buddy');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine) {
+    buddy.innerHTML = GlanceAI.svg({ state: 'idle', size: 46, id: 'buddy' });
+    const svg = buddy.querySelector('svg');
+    let mx = innerWidth / 2, my = innerHeight / 2, bx = mx, by = my, tx = null, ty = null, tUntil = 0;
+    addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY });
+    window.flyTo = (x, y) => { tx = x; ty = y; tUntil = performance.now() + 1200 };
+    (function loop(t) {
+      const goX = tx !== null && t < tUntil ? tx - 10 : mx + 18, goY = tx !== null && t < tUntil ? ty - 40 : my + 14;
+      const k = tx !== null && t < tUntil ? .14 : .18;
+      const vx = (goX - bx) * k, vy = (goY - by) * k;
+      bx += vx; by += vy;
+      buddy.style.transform = `translate(${bx}px, ${by}px) rotate(${Math.max(-14, Math.min(14, vx * 1.2))}deg)`;
+      GlanceAI.look(svg, Math.max(-1, Math.min(1, vx / 12)), Math.max(-1, Math.min(1, vy / 12)));
+      requestAnimationFrame(loop);
+    })(0);
+  } else { window.flyTo = () => {} }
+  function flyTo(x, y) { window.flyTo(x, y) }
+})();
+</script>
 </body>
 </html>
