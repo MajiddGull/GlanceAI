@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Glance Privacy</title>
-<meta name="description" content="What Glance sends, what it keeps on your Mac, and what it never collects.">
+<title>Glance Privacy Policy</title>
+<meta name="description" content="How Glance and this website handle your data, and what you can ask for.">
 <style>
 /* Layout: one reading column; a table carries the facts. */
 :root {
@@ -34,38 +34,95 @@ th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); 
 th { font-size: 12.5px; color: var(--fg3); font-weight: 600 }
 td:first-child { color: var(--fg) }
 .small { font-size: 13px; color: var(--fg3); margin-top: 40px }
+h3 { margin: 28px 0 0; font: 600 16px/1.4 var(--ui) }
+ul { padding-left: 22px; margin: 12px 0 0 } li + li { margin-top: 6px }
+.toc { margin-top: 24px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 14.5px }
+.toc ol { margin: 6px 0 0; padding-left: 20px; columns: 2 } .toc a { color: var(--fg2) }
+.note { margin-top: 20px; padding: 14px 18px; border-radius: 10px; background: var(--raised); font-size: 15px }
+strong { color: var(--fg); font-weight: 600 }
+footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 13px; color: var(--fg3) }
+footer a { color: inherit; text-decoration: none } footer a:hover { color: var(--fg) }
+@media (max-width: 560px) { .toc ol { columns: 1 } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav><a href="index.html">Glance</a><a class="back" href="index.html">Back to Glance</a></nav>
-  <h1>Privacy</h1>
-  <p class="lead">Glance is made by one independent developer. I collect nothing about you: no analytics, no accounts, no tracking.</p>
+  <nav aria-label="Main"><a href="index.html">Glance</a><a class="back" href="index.html">Back to Glance</a></nav>
+  <h1>Privacy Policy</h1>
+  <p class="lead">Effective 6 December 2026. Glance is a Mac app made by one independent developer, Majid Gul, in India. This policy explains what data Glance and this website handle, why, and what you can ask for.</p>
+  <p class="note"><strong>In short:</strong> I don't run any servers that receive your reading. Glance has no accounts, no analytics and no tracking. Your notes stay on your Mac. Text you look up goes to Groq, using your own Groq key, to write the explanation.</p>
+  <div class="toc"><strong>Contents</strong><ol>
+    <li><a href="#who">Who is responsible</a></li><li><a href="#leaves">What leaves your Mac</a></li><li><a href="#stays">What stays on your Mac</a></li>
+    <li><a href="#site">This website</a></li><li><a href="#pay">Payments</a></li><li><a href="#why">Why the data is used</a></li>
+    <li><a href="#keep">How long it's kept</a></li><li><a href="#rights">Your rights</a></li><li><a href="#kids">Children</a></li>
+    <li><a href="#transfer">Where data goes</a></li><li><a href="#changes">Changes</a></li><li><a href="#contact">Contact</a></li></ol></div>
 
-  <h2>What leaves your Mac</h2>
+  <h2 id="who">1. Who is responsible</h2>
+  <p>Glance and this website are run by Majid Gul, an individual developer based in India (“I”, “me”). For any privacy question or request, email <strong>maajidgull@gmail.com</strong>.</p>
+
+  <h2 id="leaves">2. What leaves your Mac</h2>
+  <p>Glance only sends data when you do something that needs it:</p>
   <div class="tbl"><table>
     <thead><tr><th>What</th><th>Goes to</th><th>When</th></tr></thead>
     <tbody>
-      <tr><td>The text you selected, the sentence around it, and the page's title or address</td><td>Groq, using your own Groq API key</td><td>Each time you tap ⌥</td></tr>
-      <tr><td>The same context</td><td>The AI chat you choose (ChatGPT, Claude, Gemini or Perplexity), in your browser</td><td>Only when you click Ask</td></tr>
-      <tr><td>Your licence key and this Mac's name</td><td>Dodo Payments, to check your licence</td><td>When you activate, then about once a day</td></tr>
-      <tr><td>Payment details</td><td>Dodo Payments, the merchant of record</td><td>Only when you buy, on Dodo's checkout page</td></tr>
-    </tbody>
-  </table></div>
+      <tr><td>The text you selected, the sentence or paragraph around it, and the page title, web address or file name</td><td>Groq, through your own Groq API key</td><td>Each time you tap the trigger key or use Explain deeper</td></tr>
+      <tr><td>The words you looked up this week (only the words)</td><td>Groq, through your own key</td><td>Once a week, to name the topics on your weekly card</td></tr>
+      <tr><td>The selection and its context</td><td>The AI chat you choose (ChatGPT, Claude, Gemini or Perplexity), in your web browser</td><td>Only when you click Ask</td></tr>
+      <tr><td>Your licence key and your Mac's name</td><td>Dodo Payments, to check your licence</td><td>When you activate, then about once a day</td></tr>
+      <tr><td>A request for the update list (no personal data; your IP address is visible to the host)</td><td>GitHub, which hosts the update list</td><td>About once a day, if automatic updates are on</td></tr>
+    </tbody></table></div>
+  <p>Glance never records your keystrokes, takes screenshots, or reads anything until you tap the trigger key. It watches only for a lone tap of that key.</p>
 
-  <h2>What stays on your Mac</h2>
-  <p>Your notes, saved answers, settings and speed logs are files on your Mac. Your Groq key and licence key are kept in a private file that only your Mac account can read (~/Library/Application Support/Glance/secrets.plist). None of it is uploaded anywhere.</p>
+  <h2 id="stays">3. What stays on your Mac</h2>
+  <p>Your notes, saved answers, settings, profile name and speed logs are files on your Mac. Your Groq key and licence are kept in a private file that only your Mac user account can read. None of this is sent to me. You can export or delete it in Glance → Settings → Privacy and data, or by <a href="install.html#uninstall">uninstalling</a>.</p>
 
-  <h2>This website</h2>
-  <p>These pages use no cookies, no analytics and no tracking scripts. After a purchase, the thank-you page shows your licence key from the link Dodo sends you there; it doesn't save, log or send the key, your email or the payment ID anywhere.</p>
+  <h2 id="site">4. This website</h2>
+  <p>These pages use no cookies, no analytics and no tracking scripts. The site and the app downloads are hosted by GitHub, which, like any web host, receives your IP address and browser details when you visit or download, and handles them under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>. I don't receive those logs.</p>
+  <p>After a purchase, the thank-you page shows your licence key from the link Dodo Payments sends you to. The page doesn't save, log or send the key, your email or the payment ID anywhere; it only displays the key and can hand it to Glance on your Mac.</p>
 
-  <h2>Third parties</h2>
-  <p>Groq, the AI chat you choose and Dodo Payments each have their own privacy policies, which apply to what they receive.</p>
+  <h2 id="pay">5. Payments</h2>
+  <p>Purchases are processed by <strong>Dodo Payments</strong>, which acts as the merchant of record. Dodo collects your name, email, billing address and payment details on its own checkout page, under <a href="https://dodopayments.com/privacy-policy">Dodo's privacy policy</a>. I never see your full card details. From Dodo I receive what's needed to support you: your email, your plan, payment status and your licence key.</p>
 
-  <h2>Contact and refunds</h2>
-  <p>Questions, deletion requests or refunds: maajidgull@gmail.com</p>
+  <h2 id="why">6. Why the data is used</h2>
+  <ul>
+    <li><strong>To provide the app:</strong> sending your selection to Groq is the core of what you asked Glance to do.</li>
+    <li><strong>To sell and honour your licence:</strong> licence checks and payment records.</li>
+    <li><strong>To answer you:</strong> emails you send me.</li>
+    <li><strong>Legal duties:</strong> tax and accounting records kept by Dodo Payments.</li>
+  </ul>
+  <p>I don't sell personal data, don't use it for advertising, and don't build profiles of you.</p>
 
-  <p class="small">Last updated 5 December 2026</p>
+  <h2 id="keep">7. How long it's kept</h2>
+  <ul>
+    <li>Data on your Mac: until you delete it.</li>
+    <li>Licence and payment records: kept by Dodo Payments for as long as tax and accounting law requires.</li>
+    <li>Your emails to me: for as long as needed to help you, then deleted on request.</li>
+    <li>What Groq or your chosen AI chat receive: kept under their own policies (<a href="https://groq.com/privacy-policy/">Groq's privacy policy</a>).</li>
+  </ul>
+
+  <h2 id="rights">8. Your rights</h2>
+  <p>Depending on where you live (for example under India's Digital Personal Data Protection Act, 2023, or the EU/UK GDPR), you can ask to see, correct or delete the personal data I hold about you, withdraw consent, or complain to your data protection authority. Since almost everything stays on your Mac, most requests are about payment records or emails: write to maajidgull@gmail.com and I'll reply within 30 days.</p>
+
+  <h2 id="kids">9. Children</h2>
+  <p>Glance isn't directed at children under 13, and purchases must be made by an adult or with a parent's permission. If you believe a child has given me personal data, email me and I'll delete it.</p>
+
+  <h2 id="transfer">10. Where data goes</h2>
+  <p>Groq, GitHub, Dodo Payments and the AI chats may process data in the United States and other countries. They are responsible for protecting it under their own policies.</p>
+
+  <h2 id="changes">11. Changes</h2>
+  <p>If this policy changes, the new version will appear here with a new date. Significant changes will also be noted in the app's update notes.</p>
+
+  <h2 id="contact">12. Contact</h2>
+  <p>Majid Gul · maajidgull@gmail.com</p>
+
+  <footer>
+    <a href="index.html">Home</a>
+    <a href="install.html">Set up</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html#refunds">Refunds</a>
+    <span>maajidgull@gmail.com</span>
+  </footer>
 </div>
 </body>
 </html>
