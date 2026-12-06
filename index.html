@@ -193,7 +193,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 .istep { transition: transform .35s cubic-bezier(.22,1.2,.36,1), background-color .3s, border-color .3s }
 .istep.on { transform: translateY(-8px); background: color-mix(in srgb, var(--sun) 16%, transparent); border-color: var(--sun) }
 .install .rail { height: 4px; border-radius: 4px; margin-top: 22px; background: color-mix(in srgb, var(--paper) 12%, transparent); overflow: hidden }
-.install .rail i { display: block; height: 100%; width: 0; background: var(--sun); border-radius: 4px; transition: width .6s cubic-bezier(.22,1,.36,1) }
+.install .rail i { display: block; height: 100%; width: 100%; background: var(--sun); border-radius: 4px; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.22,1,.36,1) }
 @media (prefers-reduced-motion: no-preference) { .istep.on .ga { animation: hop .6s cubic-bezier(.22,1.4,.36,1) } @keyframes hop { 40% { transform: translateY(-12px) } } }
 #say { position: fixed; left: 0; top: 0; z-index: 51; pointer-events: none; background: var(--sun); color: var(--sunInk); font: 800 14px var(--ui); padding: 8px 12px; border-radius: 14px 14px 14px 4px;
   box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; transition: opacity .2s; white-space: nowrap }
@@ -566,7 +566,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
   // ---------- Setup: steps light up in turn ----------
   const steps = [...document.querySelectorAll('.istep')], rail = document.querySelector('.install .rail i');
   let si = 0, stepTimer = null;
-  function lightStep() { steps.forEach((s, k) => s.classList.toggle('on', k === si)); rail.style.width = ((si + 1) / steps.length * 100) + '%'; si = (si + 1) % steps.length }
+  function lightStep() { steps.forEach((s, k) => s.classList.toggle('on', k === si)); rail.style.transform = 'scaleX(' + ((si + 1) / steps.length) + ')'; si = (si + 1) % steps.length }
   const setup = document.getElementById('setup'), dl = document.getElementById('dlSetup');
   new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !stepTimer) { lightStep(); stepTimer = setInterval(lightStep, 2200) } else if (!e.isIntersecting && stepTimer) { clearInterval(stepTimer); stepTimer = null } }), { threshold: .35 }).observe(setup);
 
