@@ -7,5 +7,13 @@
     <language>en</language>
     <!-- Each release adds an <item> here with sparkle:version (CFBundleVersion) and an
          enclosure signed with: swift scripts/update-sign.swift sign build/Glance.zip -->
+    <item>
+      <title>Glance 0.9.5</title>
+      <pubDate>Sun, 06 Dec 2026 13:57:34 +0000</pubDate>
+      <sparkle:version>20261206192722</sparkle:version>
+      <sparkle:shortVersionString>0.9.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/MajiddGull/GlanceAI/releases/download/v0.9.5/Glance.zip" sparkle:edSignature="zOBRsjp6ue1GOwRQvEFePj1ztCCCTrGolZWm71S3g69o9SjJQwOxFSS4brNo6eXb9KNq/3tWQW4Jcs/Cg78cCQ==" length="3896455" type="application/octet-stream"/>
+    </item>
   </channel>
 </rss>
