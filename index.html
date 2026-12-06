@@ -92,10 +92,9 @@ h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 600; m
 @media (prefers-reduced-motion: no-preference) { .pop.in { animation: popIn .26s cubic-bezier(.22,1.2,.36,1) both } @keyframes popIn { from { opacity: 0; transform: scale(.92) translateY(6px) } } }
 
 /* Readers */
-.readers { margin-top: 36px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px }
-.rd { margin: 0; background: var(--sheet); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); grid-column: span 2; transition: transform .25s cubic-bezier(.22,1,.36,1) }
+.readers { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+.rd { margin: 0; background: var(--sheet); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); transition: transform .25s cubic-bezier(.22,1,.36,1) }
 .rd:hover { transform: translateY(-4px) rotate(-.4deg) }
-.rd.big { grid-column: span 3 }
 .rd img { width: 100%; height: auto; display: block; aspect-ratio: 3 / 2; object-fit: cover }
 .rd figcaption { padding: 16px 18px 20px }
 .rd b { display: block; font: 600 21px/1.2 var(--display) }
@@ -169,7 +168,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 @media (max-width: 960px) {
   .hero { grid-template-columns: minmax(0, 1fr) } .hero .bubble { left: 10px }
   .try { grid-template-columns: minmax(0, 1fr) } .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .readers { grid-template-columns: repeat(2, minmax(0, 1fr)) } .rd, .rd.big { grid-column: span 1 }
+  .readers { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .how, .safe { grid-template-columns: minmax(0, 1fr) } .feats { grid-template-columns: minmax(0, 1fr) }
   .isteps { grid-template-columns: repeat(2, minmax(0, 1fr)) } .prices { grid-template-columns: minmax(0, 1fr) }
 }
@@ -230,8 +229,8 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
     <p class="kicker"><span class="ga" data-ga="reading"></span>Who I help</p>
     <h2 id="rd-h">Anyone who reads things that are hard to read</h2>
     <div class="readers">
-      <figure class="rd big"><img loading="lazy" src="img/scenes/01-researcher.jpg" width="1400" height="933" alt="A researcher surrounded by towering research papers while GlanceAI lights up one phrase with a torch."><figcaption><b>Research papers</b><span>Jargon, statistics, methods sections. I light up the phrase you're stuck on.</span></figcaption></figure>
-      <figure class="rd big"><img loading="lazy" src="img/scenes/02-exam-student.jpg" width="1400" height="933" alt="A student studying late under a mountain of textbooks, GlanceAI on his shoulder with a magnifying glass."><figcaption><b>Exam prep</b><span>Late nights, thick textbooks. I explain the formula without you losing your place.</span></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/01-researcher.jpg" width="1400" height="933" alt="A researcher surrounded by towering research papers while GlanceAI lights up one phrase with a torch."><figcaption><b>Research papers</b><span>Jargon, statistics, methods sections. I light up the phrase you're stuck on.</span></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/02-exam-student.jpg" width="1400" height="933" alt="A student studying late under a mountain of textbooks, GlanceAI on his shoulder with a magnifying glass."><figcaption><b>Exam prep</b><span>Late nights, thick textbooks. I explain the formula without you losing your place.</span></figcaption></figure>
       <figure class="rd"><img loading="lazy" src="img/scenes/03-book-lover.jpg" width="1400" height="933" alt="An older man reading a novel in an armchair inside a giant book, GlanceAI pointing with a tiny dictionary."><figcaption><b>Books you love</b><span>Old words in great novels, without breaking the spell.</span></figcaption></figure>
       <figure class="rd"><img loading="lazy" src="img/scenes/04-lawyer.jpg" width="1400" height="933" alt="A lawyer in a maze of contract pages, GlanceAI drawing a glowing path out."><figcaption><b>Contracts and law</b><span>Clauses in plain words, so nothing slips past you.</span></figcaption></figure>
       <figure class="rd"><img loading="lazy" src="img/scenes/05-doctor.jpg" width="1400" height="933" alt="A doctor on a night shift, GlanceAI lighting up a medical term on his laptop."><figcaption><b>Medicine</b><span>Journals and reports, decoded on a tired night shift.</span></figcaption></figure>
