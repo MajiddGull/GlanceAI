@@ -201,7 +201,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 .btn.beckon { box-shadow: 0 6px 0 var(--sun2), 0 0 0 6px color-mix(in srgb, var(--sun) 35%, transparent) }
 
 /* Cursor buddy */
-#buddy { position: fixed; left: 0; top: 0; width: 46px; height: 46px; pointer-events: none; z-index: 50; will-change: transform; display: none }
+#buddy { position: fixed; left: 0; top: 0; width: 46px; height: 46px; pointer-events: none; z-index: 50; will-change: transform; display: none; transition: opacity .25s }
 @media (hover: hover) and (pointer: fine) { #buddy { display: block } }
 @media (prefers-reduced-motion: reduce) { #buddy { display: none !important } }
 
@@ -596,6 +596,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
     dl.classList.toggle('beckon', inSetup && !overBtn);
     const vx = (gx - bx) * k, vy = (gy - by) * k; bx += vx; by += vy;
     buddy.style.transform = `translate(${bx}px, ${by}px) rotate(${Math.max(-14, Math.min(14, vx * 1.2))}deg)`;
+    buddy.style.opacity = (document.querySelector('.gpop') && !(tx !== null && t < tUntil - 500)) ? '0' : '1';
     if (talk) { say.textContent = talk; say.classList.add('on'); say.style.transform = `translate(${bx + 46}px, ${by - 8}px)` } else say.classList.remove('on');
     if (svg) GlanceAI.look(svg, Math.max(-1, Math.min(1, (inSetup ? (br.left - bx) / 200 : vx / 12))), Math.max(-1, Math.min(1, inSetup ? (br.top - by) / 200 : vy / 12)));
     requestAnimationFrame(loop);
