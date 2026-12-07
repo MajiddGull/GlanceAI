@@ -54,15 +54,14 @@ nav .links a { text-decoration: none } nav .links a:hover { color: var(--ink) }
 nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; box-shadow: 0 4px 0 rgba(0,0,0,.18) }
 
 /* Hero */
-.banner { margin: 8px 0 0; position: relative }
-.banner img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 12%; display: block; border-radius: 28px; box-shadow: var(--shadow) }
-.banner .bubble { position: absolute; left: 22px; bottom: 22px; background: var(--sheet); border-radius: 22px 22px 22px 6px; padding: 12px 16px; font-weight: 800; box-shadow: var(--shadow); font-size: 15px; max-width: 260px }
-.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: end; padding-block: 40px 8px }
-.hero h1 { font-size: clamp(44px, 6vw, 80px); line-height: .98; font-weight: 400 }
-h2 .key, .step h3 .key { font-size: .55em; height: 1.5em; min-width: 1.6em; border-radius: .32em; vertical-align: .25em; box-shadow: 0 3px 0 var(--line) }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-block: 36px 24px }
+.hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: .98; font-weight: 400 }
+.hero figure { margin: 0; position: relative }
+.hero figure img { width: 100%; height: auto; display: block; border-radius: 28px; box-shadow: var(--shadow) }
+.hero .bubble { position: absolute; left: -18px; top: -14px; background: var(--sheet); border-radius: 22px 22px 22px 6px; padding: 12px 16px; font-weight: 800; box-shadow: var(--shadow); font-size: 15px; max-width: 220px }
 .hero h1 .key { font-size: .5em; height: 1.5em; min-width: 1.6em; border-radius: .32em; vertical-align: .32em; box-shadow: 0 3px 0 var(--line) }
 .hero h1 .say { display: block; font-size: clamp(19px, 2.2vw, 28px); font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-bottom: 14px; font-family: var(--ui) }
-.hero p.sub { margin-top: 0; font-size: 20px; color: var(--ink2); max-width: 32rem }
+.hero p.sub { margin-top: 22px; font-size: 20px; color: var(--ink2); max-width: 32rem }
 .hero .acts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
 .hero .meta { margin-top: 16px; font-size: 14px; color: var(--ink3) }
 
@@ -212,6 +211,10 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 .rb-words { display: flex; flex-wrap: wrap; gap: 10px }
 .r-bar .word { border: 1px solid color-mix(in srgb, var(--bandFg) 22%, transparent); background: transparent; color: var(--bandFg); cursor: pointer; font: 400 19px var(--display); padding: 9px 18px; border-radius: 999px }
 .r-bar .word[aria-pressed="true"] { background: var(--sun); color: var(--sunInk); border-color: var(--sun) }
+.r-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center }
+.r-head img { width: 100%; height: auto; border-radius: 24px; display: block; box-shadow: 0 30px 70px rgba(0,0,0,.35) }
+.r-loop { margin-left: auto; width: 120px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--bandFg) 18%, transparent); overflow: hidden }
+.r-loop i { display: block; height: 100%; width: 100%; background: var(--sun); transform-origin: left; transform: scaleX(0) }
 .r-bar .go { margin-left: auto; border: 0; cursor: pointer; background: var(--bandFg); color: var(--band); font: 800 16px var(--ui); padding: 12px 22px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center }
 .r-bar .go:focus-visible, .r-bar .word:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px }
 .r-src { margin-top: 26px; font: 800 13px var(--ui); color: color-mix(in srgb, var(--bandFg) 60%, transparent) }
@@ -273,8 +276,13 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 .r-score b { display: block; font: 400 clamp(34px, 4vw, 52px)/1 var(--display); color: var(--bandFg); font-variant-numeric: tabular-nums; margin-bottom: 6px }
 .r-score .me b { color: var(--sun) }
 .r-note { margin-top: 22px; font-size: 14px; color: color-mix(in srgb, var(--bandFg) 58%, transparent); max-width: 52rem }
-@media (max-width: 960px) { .lanes, .r-score { grid-template-columns: minmax(0, 1fr) } .lane.me { order: -1 } .screen { height: 250px } .lane.me .screen { height: 340px } .r-bar .go { margin-left: 0 } .r-score .me { order: -1 } }
+@media (max-width: 960px) { .lanes, .r-score { grid-template-columns: minmax(0, 1fr) } .lane.me { order: -1 } .screen { height: 250px } .lane.me .screen { height: 340px } .r-head { grid-template-columns: minmax(0, 1fr); gap: 28px } .r-loop { display: none } .r-score .me { order: -1 } }
 @media (prefers-reduced-motion: reduce) { .lane, .screen * { transition: none !important } }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center }
+.sec-head img { width: 100%; height: auto; border-radius: 24px; display: block; box-shadow: var(--shadow) }
+.shot { margin: 40px auto 0; max-width: 420px; text-align: center }
+.shot img { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: var(--shadow) }
+.shot figcaption { margin-top: 14px; font-size: 15px; color: var(--ink3) }
 .cx-words { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px }
 .cx-w { border: 0; cursor: pointer; font: 400 22px var(--display); padding: 10px 20px; border-radius: 999px; background: var(--sheet); color: var(--ink); box-shadow: var(--shadow) }
 .cx-w[aria-selected="true"] { background: var(--sun); color: var(--sunInk) }
@@ -311,14 +319,15 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 }
 
 @media (max-width: 960px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 28px } .banner img { aspect-ratio: 3 / 2 } .banner .bubble { left: 12px; bottom: 12px; font-size: 13px; max-width: 220px }
+  .hero { grid-template-columns: minmax(0, 1fr) } .hero .bubble { left: 10px }
+  .sec-head { grid-template-columns: minmax(0, 1fr); gap: 28px }
   .try { grid-template-columns: minmax(0, 1fr) } .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .readers { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .how, .safe { grid-template-columns: minmax(0, 1fr) } .feats { grid-template-columns: minmax(0, 1fr) }
   .isteps { grid-template-columns: repeat(2, minmax(0, 1fr)) } .prices { grid-template-columns: minmax(0, 1fr) }
 }
 @media (max-width: 640px) {
-  nav .links { display: none } section { padding-block: 60px } .banner .bubble { display: none }
+  nav .links { display: none } section { padding-block: 60px }
   .readers { grid-template-columns: minmax(0, 1fr) } .isteps { grid-template-columns: minmax(0, 1fr) }
   .page { padding: 28px 22px 40px } .install { border-radius: 28px } footer .sp { margin-left: 0 }
 }
@@ -331,18 +340,14 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 
 <div class="wrap">
   <nav class="top" aria-label="Main">
-    <a class="brand" href="#"><span class="ga" data-ga="idle"></span>Glance</a>
+    <a class="brand" href="#top"><span class="ga" data-ga="idle"></span>Glance</a>
     <div class="links"><a href="#compare">Why Glance</a><a href="#try">Try it</a><a href="#readers">Who it helps</a><a href="#pricing">Pricing</a><a href="install.html">Set up</a></div>
     <a class="btn" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download</a>
   </nav>
 
-  <figure class="banner" id="top">
-    <img src="img/scenes/10-everyone.jpg" width="1400" height="933" fetchpriority="high" alt="A diverse group of readers of all ages sitting on a giant open book, smiling up at GlanceAI, a small glowing yellow helper.">
-    <p class="bubble">Students, researchers, book lovers, lawyers… I help everyone who reads hard things.</p>
-  </figure>
-  <header class="hero">
-    <h1><span class="say">Hi, I'm GlanceAI.</span>Stuck on a word? Tap <span class="key">⌥</span> and I'll explain it.</h1>
+  <header class="hero" id="top">
     <div>
+      <h1><span class="say">Hi, I'm GlanceAI.</span>Stuck on a word? Tap <span class="key">⌥</span> and I'll explain it.</h1>
       <p class="sub">Select any text on your Mac, in Chrome, a PDF or almost any app, then tap the Option key. I'll tell you what it means <em>right here, in this sentence</em>, in plain words, in about a fifth of a second.</p>
       <div class="acts">
         <a class="btn sun" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download for Mac</a>
@@ -350,18 +355,27 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
       </div>
       <p class="meta">Free for 7 days · macOS 14+ · Apple silicon · <a href="install.html">5-minute setup, I'll walk you through it</a></p>
     </div>
+    <figure>
+      <img src="img/scenes/10-everyone.jpg" width="1400" height="933" fetchpriority="high" alt="A diverse group of readers of all ages sitting on a giant open book, smiling up at GlanceAI, a small glowing yellow helper.">
+      <p class="bubble">Researchers, students, book lovers, lawyers… I help everyone who reads hard things.</p>
+    </figure>
   </header>
 </div>
 
 
 <section id="compare" class="race" aria-labelledby="cmp-h">
   <div class="wrap">
-    <p class="kicker"><span class="ga" data-ga="glasses"></span>The question everyone asks</p>
-    <h2 id="cmp-h">Why Glance, if I already have AI?</h2>
-    <p class="lead">Because a search box and a chatbot can't see what you're reading. They give you the dictionary, or every meaning at once. I read your page, like a tutor sitting beside you, and tell you what it means right here. Watch the same word, looked up three ways.</p>
+    <div class="r-head">
+      <div>
+        <p class="kicker"><span class="ga" data-ga="glasses"></span>The question everyone asks</p>
+        <h2 id="cmp-h">Why Glance, if I already have AI?</h2>
+        <p class="lead">Because a search box and a chatbot can't see what you're reading. They give you the dictionary, or every meaning at once. I read your page, like a tutor sitting beside you, and tell you what it means right here. Watch the same word, looked up three ways.</p>
+      </div>
+      <img loading="lazy" src="img/scenes/11-why-glance.jpg" width="1400" height="933" alt="A student turns away from a grey storm of paper browser windows and chat bubbles toward GlanceAI, who points at the one word she was stuck on.">
+    </div>
     <div class="r-bar">
       <span class="rb-words" role="group" aria-label="Pick a word"></span>
-      <button class="go" type="button" id="raceGo"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Race again</span></button>
+      <span class="r-loop" id="raceLoop" aria-hidden="true"><i></i></span>
     </div>
     <p class="r-src" id="raceSrc"></p>
     <p class="r-text" id="raceText"></p>
@@ -391,9 +405,14 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 
 <section id="context" aria-labelledby="cx-h">
   <div class="wrap">
-    <p class="kicker"><span class="ga" data-ga="searching"></span>My superpower: context</p>
-    <h2 id="cx-h">Same word. Different page. I know the difference.</h2>
-    <p class="lead">A dictionary gives you every meaning and leaves you to guess. I read the sentence and the page you're on, then give you the one meaning that fits. Try a word that would trip up anyone.</p>
+    <div class="sec-head">
+      <div>
+        <p class="kicker"><span class="ga" data-ga="searching"></span>My superpower: context</p>
+        <h2 id="cx-h">Same word. Different page. I know the difference.</h2>
+        <p class="lead">A dictionary gives you every meaning and leaves you to guess. I read the sentence and the page you're on, then give you the one meaning that fits. Try a word that would trip up anyone.</p>
+      </div>
+      <img loading="lazy" src="img/scenes/12-same-word.jpg" width="1400" height="933" alt="GlanceAI floats between two books, one growing a cornfield and one growing a circuit-board city, holding a corn kernel in one hand and a computer chip in the other.">
+    </div>
     <div class="cx-words" role="tablist" aria-label="Tricky words"></div>
     <div class="cx-grid" id="cxGrid"></div>
     <div class="speed" aria-label="Speed, measured on a real Mac">
@@ -414,6 +433,13 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
       <div class="step"><span class="n">2</span><span class="ga" data-ga="thinking"></span><h3>Tap <span class="key">⌥</span></h3><p>Press Option once, on its own. I read the sentence around it and think for a blink.</p></div>
       <div class="step"><span class="n">3</span><span class="ga" data-ga="found"></span><h3>Got it</h3><p>The meaning appears next to your pointer in about 0.2 seconds. Press Esc and keep reading.</p></div>
     </div>
+    <figure class="shot">
+      <picture>
+        <source srcset="img/popup-sentence-dark.png" media="(prefers-color-scheme: dark)">
+        <img loading="lazy" src="img/popup-sentence-light.png" width="760" height="604" alt="The real Glance popup: GlanceAI explains kernel as the core operating system software, then says what the sentence means in plain words.">
+      </picture>
+      <figcaption>The real popup. The meaning first, then what your sentence is saying, in plain words.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -714,7 +740,8 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
     }
   };
   const lanesEl = document.getElementById('lanes'), raceText = document.getElementById('raceText'), raceSrc = document.getElementById('raceSrc');
-  const raceScore = document.getElementById('raceScore'), raceGo = document.getElementById('raceGo'), rbWords = document.querySelector('.rb-words');
+  const raceScore = document.getElementById('raceScore'), raceLoop = document.querySelector('#raceLoop i'), rbWords = document.querySelector('.rb-words');
+  let raceVisible = false, racePending = false;
   const word = t => t.match(/\[([^\]]+)\]/)[1];
   let raceWord = 'reciprocation', raceRun = 0;
   const search = '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
@@ -759,6 +786,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
   }
   function race() {
     const run = ++raceRun, c = RACE[raceWord], w = word(c.text);
+    racePending = false; raceLoop.getAnimations().forEach(a => a.cancel());
     raceRender();
     if (RM) { raceFinal(); return }
     const L = k => lanesEl.querySelector(`[data-l="${k}"]`);
@@ -806,13 +834,26 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
     words.forEach((_, i) => at(streamAt + i * 70, () => { bot.innerHTML = words.slice(0, i + 1).join(' ') }));
     const chatEnd = streamAt + words.length * 70 + 600;
     at(chatEnd, () => { stop('c', (chatEnd / 1000).toFixed(1) + ' s', 'You still pick.'); score((typed + 2700) / 1000, chatEnd / 1000) });
+    // Loop: hold the result for a moment, then race the next word. Waits while the section is off screen.
+    const HOLD = 4200;
+    at(chatEnd, () => raceLoop.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: HOLD, easing: 'linear', fill: 'forwards' }));
+    at(chatEnd + HOLD, () => {
+      const keys = Object.keys(RACE);
+      raceWord = keys[(keys.indexOf(raceWord) + 1) % keys.length];
+      if (raceVisible) race(); else racePending = true;
+    });
   }
   rbWords.innerHTML = Object.keys(RACE).map(w => `<button class="word" type="button" aria-pressed="false" data-w="${w}">${w}</button>`).join('');
   rbWords.querySelectorAll('.word').forEach(b => b.addEventListener('click', () => { raceWord = b.dataset.w; race() }));
-  raceGo.addEventListener('click', race);
   raceRender();
   if (RM) raceFinal();
-  else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); race() } }), { threshold: .35 }).observe(lanesEl);
+  else {
+    let started = false;
+    new IntersectionObserver(es => es.forEach(e => {
+      raceVisible = e.isIntersecting;
+      if (raceVisible && (!started || racePending)) { started = true; race() }
+    }), { threshold: .25 }).observe(lanesEl);
+  }
   const CX = {
     cell: [
       ['Biology textbook', 'Every living thing is made of [cells].', 'The tiny building blocks that make up living things. Your body has trillions.'],
