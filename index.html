@@ -54,17 +54,17 @@ nav .links a { text-decoration: none } nav .links a:hover { color: var(--ink) }
 nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; box-shadow: 0 4px 0 rgba(0,0,0,.18) }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-block: 36px 24px }
-.hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: .98; font-weight: 400 }
+.banner { margin: 8px 0 0; position: relative }
+.banner img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 12%; display: block; border-radius: 28px; box-shadow: var(--shadow) }
+.banner .bubble { position: absolute; left: 22px; bottom: 22px; background: var(--sheet); border-radius: 22px 22px 22px 6px; padding: 12px 16px; font-weight: 800; box-shadow: var(--shadow); font-size: 15px; max-width: 260px }
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px; align-items: end; padding-block: 40px 8px }
+.hero h1 { font-size: clamp(44px, 6vw, 80px); line-height: .98; font-weight: 400 }
 h2 .key, .step h3 .key { font-size: .55em; height: 1.5em; min-width: 1.6em; border-radius: .32em; vertical-align: .25em; box-shadow: 0 3px 0 var(--line) }
 .hero h1 .key { font-size: .5em; height: 1.5em; min-width: 1.6em; border-radius: .32em; vertical-align: .32em; box-shadow: 0 3px 0 var(--line) }
 .hero h1 .say { display: block; font-size: clamp(19px, 2.2vw, 28px); font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-bottom: 14px; font-family: var(--ui) }
-.hero p.sub { margin-top: 22px; font-size: 20px; color: var(--ink2); max-width: 32rem }
+.hero p.sub { margin-top: 0; font-size: 20px; color: var(--ink2); max-width: 32rem }
 .hero .acts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
 .hero .meta { margin-top: 16px; font-size: 14px; color: var(--ink3) }
-.hero figure { margin: 0; position: relative }
-.hero figure img { width: 100%; height: auto; display: block; border-radius: 28px; box-shadow: var(--shadow) }
-.hero .bubble { position: absolute; left: -18px; top: -14px; background: var(--sheet); border-radius: 22px 22px 22px 6px; padding: 12px 16px; font-weight: 800; box-shadow: var(--shadow); font-size: 15px; max-width: 220px }
 
 /* Try it */
 section { padding-block: 84px }
@@ -203,42 +203,78 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 
 
 .demo-note { margin-top: 14px; font-size: 14.5px; color: var(--ink3); max-width: 46rem }
-/* Compare: one word, three tools */
-.cmp-tabs { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px }
-.cmp-tabs .cx-w { font-size: 20px }
-.cmp-page { margin-top: 22px; background: var(--sheet); border-radius: 20px; padding: 22px 26px; box-shadow: var(--shadow) }
-.cmp-page .src { font: 800 13px var(--ui); color: var(--ink3) }
-.cmp-page p { margin-top: 8px; font: 400 clamp(19px, 2vw, 23px)/1.55 var(--read) }
-.cmp-grid { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 16px; align-items: stretch }
-.cmp { background: var(--sheet); border-radius: 20px; padding: 18px 20px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0 }
-.cmp h3 { font: 800 16px var(--ui) }
-.cmp .steps { font: 700 13px var(--ui); color: var(--ink3); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center }
-.cmp .steps i { font-style: normal; padding: 2px 8px; border-radius: 6px; background: var(--paper) }
-.cmp .out { font: 400 16px/1.5 var(--read); color: var(--ink2) }
-.cmp .out li b { font-weight: 600; color: var(--ink) }
-.cmp .out small { font: 700 12.5px var(--ui); color: var(--ink3); display: block; margin-bottom: 4px }
-.cmp .out ul { margin: 6px 0 0 18px }
-.cmp .out li + li { margin-top: 4px }
-.cmp.chat .out { max-height: 210px; overflow: hidden; -webkit-mask: linear-gradient(#000 70%, transparent) }
-.cmp .verdict { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line); font: 800 14px var(--ui); color: var(--ink3) }
-.cmp.me { box-shadow: 0 0 0 2px var(--sun), var(--shadow) }
-.cmp.me h3 { display: flex; align-items: center; gap: 8px }
-.cmp.me h3 .ga { width: 40px; height: 40px; margin: -10px -4px -10px -8px }
-.cmp.me .out { color: var(--ink); font-size: 17px }
-.cmp.me .out .ins { display: block; margin-top: 10px; font-size: 16px }
-.cmp.me .out .ins em { font: 800 12.5px var(--ui); font-style: normal; color: var(--ink3); margin-right: 6px }
-.cmp.me .verdict { color: var(--ink) }
-.cmp.me .verdict span { font-variant-numeric: tabular-nums; color: var(--ink3); font-weight: 700 }
-.cmp-note { margin-top: 18px; font-size: 15px; color: var(--ink3); max-width: 52rem }
-@media (max-width: 900px) { .cmp-grid { grid-template-columns: 1fr } .cmp.chat .out { max-height: 150px } }
-@media (prefers-reduced-motion: no-preference) {
-  .cmp-grid.wait .cmp { opacity: 0 }
-  .cmp-grid.play .cmp { animation: cmpIn .4s cubic-bezier(.22,1,.36,1) both }
-  .cmp-grid.play .cmp:nth-child(2) { animation-delay: .35s }
-  .cmp-grid.play .cmp.me { animation: cmpMe .45s cubic-bezier(.22,1.2,.36,1) .8s both }
-  @keyframes cmpIn { from { opacity: 0; transform: translateY(8px) } }
-  @keyframes cmpMe { from { opacity: 0; transform: scale(.94) } }
-}
+/* Race: "Why Glance, if I already have AI?" */
+.race { background: var(--band); color: var(--bandFg); padding-block: 96px 100px; position: relative; overflow: hidden }
+.race .kicker { color: color-mix(in srgb, var(--bandFg) 70%, transparent) }
+.race h2 { max-width: 16ch; font-size: clamp(40px, 5.6vw, 76px) }
+.race .lead { color: color-mix(in srgb, var(--bandFg) 78%, transparent); max-width: 44rem }
+.r-bar { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+.rb-words { display: flex; flex-wrap: wrap; gap: 10px }
+.r-bar .word { border: 1px solid color-mix(in srgb, var(--bandFg) 22%, transparent); background: transparent; color: var(--bandFg); cursor: pointer; font: 400 19px var(--display); padding: 9px 18px; border-radius: 999px }
+.r-bar .word[aria-pressed="true"] { background: var(--sun); color: var(--sunInk); border-color: var(--sun) }
+.r-bar .go { margin-left: auto; border: 0; cursor: pointer; background: var(--bandFg); color: var(--band); font: 800 16px var(--ui); padding: 12px 22px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center }
+.r-bar .go:focus-visible, .r-bar .word:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px }
+.r-src { margin-top: 26px; font: 800 13px var(--ui); color: color-mix(in srgb, var(--bandFg) 60%, transparent) }
+.r-text { margin-top: 6px; font: 400 clamp(21px, 2.4vw, 30px)/1.5 var(--read); max-width: 46rem }
+.r-text mark { background: var(--sun); color: var(--sunInk); border-radius: 4px; padding: 0 .12em }
+.lanes { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+.lane { background: var(--sheet); color: var(--ink); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; box-shadow: 0 30px 60px rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.06); transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s }
+.lane header { display: flex; align-items: center; gap: 10px }
+.lane h3 { font: 800 16px var(--ui); display: flex; align-items: center; gap: 8px }
+.lane h3 .ga { width: 34px; height: 34px; margin: -8px -4px -8px -6px }
+.lane .clock { margin-left: auto; font: 800 22px var(--ui); font-variant-numeric: tabular-nums; color: var(--ink3); letter-spacing: -.01em }
+.lane.done .clock { color: var(--ink) }
+.lane.me.done .clock { color: var(--sunInk); background: var(--sun); padding: 2px 10px; border-radius: 999px }
+.lane .steps { display: flex; flex-wrap: wrap; gap: 6px }
+.lane .steps i { font: 700 12.5px var(--ui); font-style: normal; padding: 3px 9px; border-radius: 999px; background: var(--paper); color: var(--ink3); transition: background .2s, color .2s }
+.lane .steps i.on { background: var(--ink); color: var(--sheet) }
+.lane .steps i.ok { color: var(--ink2) }
+.lane .steps i.ok::before { content: "✓ " }
+.screen { position: relative; height: 290px; border-radius: 14px; background: var(--paper); overflow: hidden; font: 400 15px/1.5 var(--read); color: var(--ink2) }
+.screen .bar { margin: 12px; height: 34px; border-radius: 999px; background: var(--sheet); display: flex; align-items: center; gap: 8px; padding: 0 14px; font: 600 14px var(--ui); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line) }
+.screen .bar svg { width: 14px; height: 14px; flex: none; color: var(--ink3) }
+.screen .caret { display: inline-block; width: 1.5px; height: 1em; background: var(--ink); vertical-align: -2px; margin-left: 1px }
+.screen .res { padding: 4px 16px 0; opacity: 0; transition: opacity .25s }
+.screen .res.in { opacity: 1 }
+.screen .res .w { font: 400 22px var(--display); color: var(--ink) }
+.screen .res small { display: block; font: 700 12px var(--ui); color: var(--ink3) }
+.screen .res .def { margin-top: 6px; color: var(--ink) }
+.screen .res .ghost { margin-top: 12px; height: 10px; border-radius: 5px; background: var(--line) }
+.screen .res .ghost + .ghost { width: 70% ; margin-top: 8px }
+.screen .load { position: absolute; left: 12px; right: 12px; top: 52px; height: 3px; border-radius: 2px; background: var(--sun); transform-origin: left; transform: scaleX(0) }
+.screen .chat { padding: 12px; display: flex; flex-direction: column; gap: 10px }
+.screen .you { align-self: flex-end; max-width: 85%; background: var(--ink); color: var(--sheet); font: 600 14px var(--ui); padding: 8px 12px; border-radius: 14px 14px 4px 14px; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s }
+.screen .you.in { opacity: 1; transform: none }
+.screen .bot { font-size: 14.5px; color: var(--ink) }
+.screen .bot b { font-weight: 600 }
+.screen .dots { display: inline-flex; gap: 4px; padding: 6px 0 } .screen .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink3); animation: dot 1s infinite } .screen .dots i:nth-child(2) { animation-delay: .15s } .screen .dots i:nth-child(3) { animation-delay: .3s }
+.screen .fade { position: absolute; inset: auto 0 0 0; height: 70px; background: linear-gradient(transparent, var(--paper)); pointer-events: none }
+.screen .page { padding: 18px 18px 0; font-size: 16.5px; color: var(--ink) }
+.screen .page mark { background: transparent; transition: background .25s; border-radius: 3px; padding: 0 .08em }
+.screen .page mark.sel { background: color-mix(in srgb, #4A90E2 38%, transparent) }
+.screen .tap { position: absolute; right: 14px; top: 14px; opacity: 0; transform: scale(.8); transition: opacity .15s, transform .15s }
+.screen .tap.in { opacity: 1; transform: scale(1) }
+.screen .tap.press .key { transform: translateY(2px); box-shadow: 0 1px 0 var(--line) }
+.screen .gpopx { position: absolute; left: 12px; right: 12px; bottom: 12px; background: var(--sheet); border-radius: 16px; padding: 12px 14px; box-shadow: 0 14px 34px rgba(60,40,10,.22); opacity: 0; transform: translateY(10px) scale(.96); transform-origin: 30% 0; transition: opacity .18s, transform .28s cubic-bezier(.22,1.3,.36,1) }
+.screen .gpopx.in { opacity: 1; transform: none }
+.screen .gpopx .hd { display: flex; align-items: center; gap: 6px; font: 400 19px var(--display); color: var(--ink) }
+.screen .gpopx .hd .ga { width: 38px; height: 38px; margin: -8px -2px -8px -8px }
+.screen .gpopx p { margin-top: 6px; font-size: 14.5px; color: var(--ink); line-height: 1.45 }
+.screen .gpopx p em { font: 800 11.5px var(--ui); font-style: normal; color: var(--ink3); margin-right: 5px }
+.lane .verdict { min-height: 44px; display: flex; align-items: center; gap: 10px; font: 800 15px var(--ui); color: var(--ink3) }
+.lane .verdict .stamp { white-space: nowrap; flex: none; opacity: 0; transform: scale(1.4) rotate(-4deg); transition: opacity .15s, transform .25s cubic-bezier(.22,1.4,.36,1); border: 2px solid currentColor; border-radius: 8px; padding: 3px 10px; color: #B4442F }
+.lane.me .verdict .stamp { color: #3F7A3A }
+.lane .verdict.in .stamp { opacity: 1; transform: rotate(-2deg) }
+.lane.me.done { transform: translateY(-6px); box-shadow: 0 0 0 3px var(--sun), 0 30px 70px rgba(0,0,0,.35) }
+.r-score { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
+.r-score:empty { display: none }
+@media (prefers-reduced-motion: no-preference) { .r-score.in div { animation: cmpIn .4s cubic-bezier(.22,1,.36,1) both } .r-score.in div:nth-child(2) { animation-delay: .08s } .r-score.in div:nth-child(3) { animation-delay: .16s } @keyframes cmpIn { from { opacity: 0; transform: translateY(8px) } } }
+.r-score div { font: 800 14px var(--ui); color: color-mix(in srgb, var(--bandFg) 70%, transparent) }
+.r-score b { display: block; font: 400 clamp(34px, 4vw, 52px)/1 var(--display); color: var(--bandFg); font-variant-numeric: tabular-nums; margin-bottom: 6px }
+.r-score .me b { color: var(--sun) }
+.r-note { margin-top: 22px; font-size: 14px; color: color-mix(in srgb, var(--bandFg) 58%, transparent); max-width: 52rem }
+@media (max-width: 960px) { .lanes, .r-score { grid-template-columns: minmax(0, 1fr) } .lane.me { order: -1 } .screen { height: 250px } .lane.me .screen { height: 340px } .r-bar .go { margin-left: 0 } .r-score .me { order: -1 } }
+@media (prefers-reduced-motion: reduce) { .lane, .screen * { transition: none !important } }
 .cx-words { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px }
 .cx-w { border: 0; cursor: pointer; font: 400 22px var(--display); padding: 10px 20px; border-radius: 999px; background: var(--sheet); color: var(--ink); box-shadow: var(--shadow) }
 .cx-w[aria-selected="true"] { background: var(--sun); color: var(--sunInk) }
@@ -275,14 +311,14 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 }
 
 @media (max-width: 960px) {
-  .hero { grid-template-columns: minmax(0, 1fr) } .hero .bubble { left: 10px }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 28px } .banner img { aspect-ratio: 3 / 2 } .banner .bubble { left: 12px; bottom: 12px; font-size: 13px; max-width: 220px }
   .try { grid-template-columns: minmax(0, 1fr) } .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .readers { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .how, .safe { grid-template-columns: minmax(0, 1fr) } .feats { grid-template-columns: minmax(0, 1fr) }
   .isteps { grid-template-columns: repeat(2, minmax(0, 1fr)) } .prices { grid-template-columns: minmax(0, 1fr) }
 }
 @media (max-width: 640px) {
-  nav .links { display: none } section { padding-block: 60px }
+  nav .links { display: none } section { padding-block: 60px } .banner .bubble { display: none }
   .readers { grid-template-columns: minmax(0, 1fr) } .isteps { grid-template-columns: minmax(0, 1fr) }
   .page { padding: 28px 22px 40px } .install { border-radius: 28px } footer .sp { margin-left: 0 }
 }
@@ -295,28 +331,45 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 
 <div class="wrap">
   <nav class="top" aria-label="Main">
-    <a class="brand" href="#top"><span class="ga" data-ga="idle"></span>Glance</a>
-    <div class="links"><a href="#try">Try it</a><a href="#compare">Why Glance</a><a href="#readers">Who it helps</a><a href="#pricing">Pricing</a><a href="install.html">Set up</a></div>
+    <a class="brand" href="#"><span class="ga" data-ga="idle"></span>Glance</a>
+    <div class="links"><a href="#compare">Why Glance</a><a href="#try">Try it</a><a href="#readers">Who it helps</a><a href="#pricing">Pricing</a><a href="install.html">Set up</a></div>
     <a class="btn" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download</a>
   </nav>
 
-  <header class="hero" id="top">
+  <figure class="banner" id="top">
+    <img src="img/scenes/10-everyone.jpg" width="1400" height="933" fetchpriority="high" alt="A diverse group of readers of all ages sitting on a giant open book, smiling up at GlanceAI, a small glowing yellow helper.">
+    <p class="bubble">Students, researchers, book lovers, lawyers… I help everyone who reads hard things.</p>
+  </figure>
+  <header class="hero">
+    <h1><span class="say">Hi, I'm GlanceAI.</span>Stuck on a word? Tap <span class="key">⌥</span> and I'll explain it.</h1>
     <div>
-      <h1><span class="say">Hi, I'm GlanceAI.</span>Stuck on a word? Tap <span class="key">⌥</span> and I'll explain it.</h1>
       <p class="sub">Select any text on your Mac, in Chrome, a PDF or almost any app, then tap the Option key. I'll tell you what it means <em>right here, in this sentence</em>, in plain words, in about a fifth of a second.</p>
       <div class="acts">
         <a class="btn sun" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download for Mac</a>
-        <a class="btn ghost" href="#try">Try me right here</a>
+        <a class="btn ghost" href="#compare">Why not just ask AI?</a>
       </div>
       <p class="meta">Free for 7 days · macOS 14+ · Apple silicon · <a href="install.html">5-minute setup, I'll walk you through it</a></p>
     </div>
-    <figure>
-      <img src="img/scenes/10-everyone.jpg" width="1400" height="933" alt="A diverse group of readers of all ages sitting on a giant open book, smiling up at GlanceAI, a small glowing yellow helper.">
-      <p class="bubble">Researchers, students, book lovers, lawyers… I help everyone who reads hard things.</p>
-    </figure>
   </header>
 </div>
 
+
+<section id="compare" class="race" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <p class="kicker"><span class="ga" data-ga="glasses"></span>The question everyone asks</p>
+    <h2 id="cmp-h">Why Glance, if I already have AI?</h2>
+    <p class="lead">Because a search box and a chatbot can't see what you're reading. They give you the dictionary, or every meaning at once. I read your page, like a tutor sitting beside you, and tell you what it means right here. Watch the same word, looked up three ways.</p>
+    <div class="r-bar">
+      <span class="rb-words" role="group" aria-label="Pick a word"></span>
+      <button class="go" type="button" id="raceGo"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="currentColor"/></svg><span>Race again</span></button>
+    </div>
+    <p class="r-src" id="raceSrc"></p>
+    <p class="r-text" id="raceText"></p>
+    <div class="lanes" id="lanes" aria-live="polite"></div>
+    <div class="r-score" id="raceScore" aria-hidden="true"></div>
+    <p class="r-note">My answers are real, from the live Glance server. The search and chatbot lanes play the usual steps at a quick, typical pace, to show the kind of answer you get when the page isn't in front of them.</p>
+  </div>
+</section>
 
 <section id="try" aria-labelledby="try-h">
   <div class="wrap">
@@ -333,18 +386,6 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
       <div class="page" id="page" role="tabpanel" aria-live="polite"></div>
       <p class="demo-note">These demo answers are written ahead of time for this page, so it works without the app. On your Mac, I write a fresh answer for anything you select, using the sentence and page around it.</p>
     </div>
-  </div>
-</section>
-
-<section id="compare" aria-labelledby="cmp-h">
-  <div class="wrap">
-    <p class="kicker"><span class="ga" data-ga="reading"></span>Why not just search it?</p>
-    <h2 id="cmp-h">A search gives you the dictionary. I give you your page.</h2>
-    <p class="lead">A search engine or a chatbot doesn't know what you're reading, so it guesses or lists every meaning. I read the sentence and the book around it, like a tutor sitting beside you, and explain what it means right here.</p>
-    <div class="cmp-tabs" role="tablist" aria-label="Example words"></div>
-    <div class="cmp-page" id="cmpPage" aria-live="polite"></div>
-    <div class="cmp-grid" id="cmpGrid"></div>
-    <p class="cmp-note">My answers here are real, from the live Glance server. The search and chatbot columns show the kind of answer you get without the page in front of them.</p>
   </div>
 </section>
 
@@ -645,54 +686,133 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 
 
   // ---------- Context: the same word, different pages ----------
-  // Compare: one word, three tools. Glance answers are real server outputs.
-  const CMP = {
+  // Race: one word, three ways to look it up. Glance answers are real server outputs.
+  const RACE = {
     reciprocation: {
       src: 'Influence: The Psychology of Persuasion (PDF)',
-      text: 'One of the reasons [reciprocation] can be used so effectively as a device for gaining another\u2019s compliance is its power.',
-      dict: ['re·cip·ro·ca·tion · noun', 'The practice of exchanging things with others for mutual benefit, especially trade privileges between countries.', '+ in engineering: back-and-forth motion, like a piston'],
-      chat: ['Reciprocation can mean different things depending on the context:', ['<b>Social psychology:</b> returning a favor or kindness.', '<b>Trade and diplomacy:</b> countries granting each other equal privileges.', '<b>Mechanics:</b> back-and-forth (reciprocating) motion, as in an engine.', '<b>Biology:</b> mutual exchange between organisms.'], 'If you share the passage, I can tell you which one applies.'],
+      text: 'One of the reasons [reciprocation] can be used so effectively as a device for gaining another’s compliance is its power.',
+      dict: ['re·cip·ro·ca·tion', 'noun', 'The practice of exchanging things with others for mutual benefit, especially trade privileges between countries.'],
+      chat: 'Reciprocation can mean different things depending on the context. <b>In social psychology</b>, it’s returning a favor or kindness. <b>In trade and diplomacy</b>, it’s countries granting each other equal privileges. <b>In mechanics</b>, it’s back-and-forth motion, as in an engine. <b>In biology</b>, it’s a mutual exchange between organisms. If you share the passage, I can tell you which one applies.',
       me: ['Reciprocation is the social rule that makes people feel obligated to return favors or gifts they have received.', 'Giving someone a small favor first makes them feel they must say yes to your bigger request later.'],
-      t: 'About 0.3 s', dictV: 'Trade between countries? Not in this book.'
+      bad: 'Trade between countries?'
     },
     moment: {
       src: 'ENGR 2010 Statics, Lecture 4 (PDF)',
-      text: 'The [moment] of a force about point A equals the magnitude of the force times the perpendicular distance from A to the force\u2019s line of action.',
-      dict: ['mo·ment · noun', 'A very brief period of time.', '+ 3 more meanings'],
-      chat: ['\u201cMoment\u201d has several meanings:', ['<b>Time:</b> a very short period, as in \u201cwait a moment.\u201d', '<b>Importance:</b> \u201ca decision of great moment.\u201d', '<b>Physics:</b> the turning effect of a force (torque).', '<b>Statistics:</b> a measure of a distribution\u2019s shape, like the mean or variance.'], 'Let me know the context and I can explain further.'],
+      text: 'The [moment] of a force about point A equals the magnitude of the force times the perpendicular distance from A to the force’s line of action.',
+      dict: ['mo·ment', 'noun', 'A very brief period of time.'],
+      chat: '“Moment” has several meanings. <b>Time:</b> a very short period, as in “wait a moment.” <b>Importance:</b> “a decision of great moment.” <b>Physics:</b> the turning effect of a force, also called torque. <b>Statistics:</b> a measure of a distribution’s shape, like the mean or variance. Let me know the context and I can explain further.',
       me: ['A measure of how much a force tries to twist an object around a specific point.', 'The twisting effect a force creates around point A depends on its strength and distance.'],
-      t: 'About 0.3 s', dictV: 'A short time? Not in a statics lecture.'
+      bad: 'A short time?'
     },
     consideration: {
       src: 'Services Agreement, clause 12 (PDF)',
-      text: 'No amendment shall be binding without new [consideration].',
-      dict: ['con·sid·er·a·tion · noun', 'Careful thought, typically over a period of time.', '+ 2 more meanings'],
-      chat: ['\u201cConsideration\u201d can mean:', ['<b>Careful thought:</b> \u201cafter much consideration.\u201d', '<b>Thoughtfulness:</b> care for other people\u2019s feelings.', '<b>Law:</b> something of value exchanged to make a contract binding.', '<b>Payment:</b> a fee or reward for a service.'], 'Which sense do you mean? Share the sentence and I\u2019ll narrow it down.'],
+      text: 'This Agreement may be amended only in writing, and no amendment shall be binding without new [consideration].',
+      dict: ['con·sid·er·a·tion', 'noun', 'Careful thought, typically over a period of time.'],
+      chat: '“Consideration” can mean a few things. <b>Careful thought:</b> “after much consideration.” <b>Thoughtfulness:</b> care for other people’s feelings. <b>In law:</b> something of value exchanged to make a contract binding. <b>Payment:</b> a fee or reward for a service. Which sense do you mean? Share the sentence and I’ll narrow it down.',
       me: ['Something of value exchanged between both sides to make the contract change legally enforceable.', 'A contract change only counts if both sides give something new in return.'],
-      t: 'About 0.3 s', dictV: 'Careful thought? Not in a contract.'
+      bad: 'Careful thought?'
     }
   };
-  const cmpTabs = document.querySelector('.cmp-tabs'), cmpGrid = document.getElementById('cmpGrid'), cmpPage = document.getElementById('cmpPage');
-  function cmpRender(w, play) {
-    const c = CMP[w];
-    cmpTabs.querySelectorAll('.cx-w').forEach(b => b.setAttribute('aria-selected', String(b.dataset.w === w)));
-    cmpPage.innerHTML = `<span class="src">${esc(c.src)}</span><p>${esc(c.text).replace(/\[([^\]]+)\]/, '<mark>$1</mark>')}</p>`;
-    cmpGrid.innerHTML =
-      `<div class="cmp"><h3>Web search</h3><p class="steps"><i>New tab</i><i>Type it</i><i>Scroll</i></p>` +
-      `<div class="out"><small>${esc(c.dict[0])}</small>${esc(c.dict[1])}<small style="margin-top:8px">${esc(c.dict[2])}</small></div>` +
-      `<p class="verdict">${esc(c.dictV)}</p></div>` +
-      `<div class="cmp chat"><h3>Chatbot, no context</h3><p class="steps"><i>Copy</i><i>Switch apps</i><i>Paste</i><i>Ask</i></p>` +
-      `<div class="out">${esc(c.chat[0])}<ul>${c.chat[1].map(x => `<li>${x}</li>`).join('')}</ul><p style="margin-top:8px">${esc(c.chat[2])}</p></div>` +
-      `<p class="verdict">Every meaning. You still have to pick.</p></div>` +
-      `<div class="cmp me"><h3><span class="ga">${GlanceAI.svg({ state: 'found', size: 40, id: 'cmp' + w })}</span>Glance</h3><p class="steps"><i>Select</i><i>Tap \u2325</i></p>` +
-      `<div class="out">${esc(c.me[0])}<span class="ins"><em>In this sentence</em>${esc(c.me[1])}</span></div>` +
-      `<p class="verdict">The meaning in your book. <span>${c.t}, same page.</span></p></div>`;
-    if (play && !RM) { cmpGrid.classList.remove('wait', 'play'); void cmpGrid.offsetWidth; cmpGrid.classList.add('play') }
+  const lanesEl = document.getElementById('lanes'), raceText = document.getElementById('raceText'), raceSrc = document.getElementById('raceSrc');
+  const raceScore = document.getElementById('raceScore'), raceGo = document.getElementById('raceGo'), rbWords = document.querySelector('.rb-words');
+  const word = t => t.match(/\[([^\]]+)\]/)[1];
+  let raceWord = 'reciprocation', raceRun = 0;
+  const search = '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  function raceRender() {
+    const c = RACE[raceWord], w = word(c.text);
+    rbWords.querySelectorAll('.word').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.w === raceWord)));
+    raceSrc.textContent = c.src;
+    raceText.innerHTML = esc(c.text).replace(/\[([^\]]+)\]/, '<mark>$1</mark>');
+    lanesEl.innerHTML =
+      `<article class="lane" data-l="s"><header><h3>Web search</h3><span class="clock">0.0 s</span></header>` +
+      `<p class="steps"><i>New tab</i><i>Type</i><i>Results</i><i>Read</i></p>` +
+      `<div class="screen"><div class="bar">${search}<span class="q"></span><span class="caret"></span></div><div class="load"></div>` +
+      `<div class="res"><span class="w">${esc(c.dict[0])}</span><small>${c.dict[1]}</small><p class="def">${esc(c.dict[2])}</p><div class="ghost"></div><div class="ghost"></div></div></div>` +
+      `<p class="verdict"><span class="stamp">Wrong meaning</span><span class="why"></span></p></article>` +
+      `<article class="lane" data-l="c"><header><h3>Chatbot</h3><span class="clock">0.0 s</span></header>` +
+      `<p class="steps"><i>Copy</i><i>Switch apps</i><i>Paste</i><i>Read</i></p>` +
+      `<div class="screen"><div class="chat"><p class="you">what does ${esc(w)} mean?</p><div class="bot"></div></div><div class="fade"></div></div>` +
+      `<p class="verdict"><span class="stamp">Every meaning</span><span class="why"></span></p></article>` +
+      `<article class="lane me" data-l="g"><header><h3><span class="ga">${GlanceAI.svg({ state: 'idle', size: 34, id: 'rl' })}</span>Glance</h3><span class="clock">0.0 s</span></header>` +
+      `<p class="steps"><i>Select</i><i>Tap ⌥</i></p>` +
+      `<div class="screen"><p class="page">${esc(c.text).replace(/\[([^\]]+)\]/, '<mark>$1</mark>')}</p><span class="tap"><span class="key">⌥</span></span>` +
+      `<div class="gpopx"><div class="hd"><span class="ga">${GlanceAI.svg({ state: 'thinking', size: 38, id: 'rp' })}</span>${esc(w)}</div><p class="m"></p></div></div>` +
+      `<p class="verdict"><span class="stamp">Right meaning</span><span class="why"></span></p></article>`;
+    raceScore.classList.remove('in'); raceScore.innerHTML = '';
   }
-  cmpTabs.innerHTML = Object.keys(CMP).map(w => `<button class="cx-w" role="tab" data-w="${w}">${w}</button>`).join('');
-  cmpTabs.querySelectorAll('.cx-w').forEach(b => b.addEventListener('click', () => cmpRender(b.dataset.w, true)));
-  cmpRender('reciprocation', false);
-  if (!RM) { cmpGrid.classList.add('wait'); new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); cmpGrid.classList.remove('wait'); cmpGrid.classList.add('play') } }), { threshold: .2 }).observe(cmpGrid) }
+  function raceFinal() {   // reduced motion: show the finished race without animating
+    const c = RACE[raceWord];
+    const L = k => lanesEl.querySelector(`[data-l="${k}"]`);
+    ['s', 'c', 'g'].forEach(k => { L(k).classList.add('done'); L(k).querySelectorAll('.steps i').forEach(i => i.classList.add('ok')); L(k).querySelector('.verdict').classList.add('in') });
+    L('s').querySelector('.q').textContent = word(c.text) + ' meaning'; L('s').querySelector('.res').classList.add('in');
+    L('c').querySelector('.you').classList.add('in'); L('c').querySelector('.bot').innerHTML = c.chat;
+    L('g').querySelector('mark').classList.add('sel'); L('g').querySelector('.gpopx').classList.add('in');
+    L('g').querySelector('.gpopx .ga').innerHTML = GlanceAI.svg({ state: 'found', size: 38, id: 'rpf' });
+    L('g').querySelector('.m').innerHTML = `${esc(c.me[0])}<br><br><em>In this sentence</em>${esc(c.me[1])}`;
+    L('s').querySelector('.clock').textContent = '~6 s'; L('c').querySelector('.clock').textContent = '~9 s'; L('g').querySelector('.clock').textContent = '0.3 s';
+    L('s').querySelector('.why').textContent = c.bad; L('c').querySelector('.why').textContent = 'You still pick.'; L('g').querySelector('.why').textContent = 'Same page.';
+    score(6, 9);
+  }
+  function score(sT, cT) {
+    raceScore.innerHTML = `<div><b>${sT.toFixed(1)} s</b>and the wrong meaning</div><div><b>${cT.toFixed(1)} s</b>and a list to choose from</div><div class="me"><b>0.3 s</b>the meaning in your sentence</div>`;
+    raceScore.classList.add('in');
+  }
+  function race() {
+    const run = ++raceRun, c = RACE[raceWord], w = word(c.text);
+    raceRender();
+    if (RM) { raceFinal(); return }
+    const L = k => lanesEl.querySelector(`[data-l="${k}"]`);
+    const at = (ms, f) => setTimeout(() => { if (run === raceRun) f() }, ms);
+    const step = (k, n) => L(k).querySelectorAll('.steps i').forEach((i, j) => { i.classList.toggle('ok', j < n); i.classList.toggle('on', j === n) });
+    const t0 = performance.now(), live = { s: true, c: true, g: true };
+    const tick = () => { if (run !== raceRun) return;
+      const t = (performance.now() - t0) / 1000;
+      ['s', 'c', 'g'].forEach(k => { if (live[k]) L(k).querySelector('.clock').textContent = t.toFixed(1) + ' s' });
+      if (live.s || live.c || live.g) requestAnimationFrame(tick) };
+    requestAnimationFrame(tick);
+    const stop = (k, label, why) => { live[k] = false; const el = L(k); el.classList.add('done'); el.querySelector('.clock').textContent = label;
+      step(k, 99); el.querySelector('.why').textContent = why; el.querySelector('.verdict').classList.add('in') };
+
+    // Glance: select, tap ⌥, answer. Finishes while the others are still on step one.
+    const g = L('g');
+    step('g', 0); g.querySelector('mark').classList.add('sel');
+    at(120, () => { step('g', 1); g.querySelector('.tap').classList.add('in', 'press') });
+    at(240, () => { g.querySelector('.tap').classList.remove('press'); g.querySelector('.gpopx').classList.add('in') });
+    at(330, () => {
+      g.querySelector('.gpopx .ga').innerHTML = GlanceAI.svg({ state: 'found', size: 38, id: 'rpf' });
+      g.querySelector('.m').innerHTML = `${esc(c.me[0])}<br><br><em>In this sentence</em>${esc(c.me[1])}`;
+      stop('g', '0.3 s', 'Same page.');
+      g.querySelector('h3 .ga').innerHTML = GlanceAI.svg({ state: 'celebrating', size: 34, id: 'rlc' });
+    });
+    at(2200, () => { g.querySelector('h3 .ga').innerHTML = GlanceAI.svg({ state: 'reading', size: 34, id: 'rlr' }) });
+
+    // Web search: new tab, type the query, load, read the top result.
+    const sl = L('s'), q = sl.querySelector('.q'), query = w + ' meaning';
+    step('s', 0);
+    for (let i = 1; i <= query.length; i++) at(700 + i * 85, () => { if (i === 1) step('s', 1); q.textContent = query.slice(0, i) });
+    const typed = 700 + query.length * 85;
+    at(typed + 250, () => { step('s', 2); const ld = sl.querySelector('.load'); ld.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)', opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-out', fill: 'forwards' }) });
+    at(typed + 1200, () => { step('s', 3); sl.querySelector('.res').classList.add('in'); sl.querySelector('.caret').style.visibility = 'hidden' });
+    at(typed + 2700, () => stop('s', ((typed + 2700) / 1000).toFixed(1) + ' s', c.bad));
+
+    // Chatbot: copy, switch apps, paste the question, then a long answer streams in.
+    const cl = L('c'), bot = cl.querySelector('.bot');
+    step('c', 0);
+    at(900, () => step('c', 1));
+    at(1900, () => { step('c', 2); cl.querySelector('.you').classList.add('in') });
+    at(2500, () => { step('c', 3); bot.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>' });
+    const words = c.chat.split(' ');
+    const streamAt = 3700;
+    words.forEach((_, i) => at(streamAt + i * 70, () => { bot.innerHTML = words.slice(0, i + 1).join(' ') }));
+    const chatEnd = streamAt + words.length * 70 + 600;
+    at(chatEnd, () => { stop('c', (chatEnd / 1000).toFixed(1) + ' s', 'You still pick.'); score((typed + 2700) / 1000, chatEnd / 1000) });
+  }
+  rbWords.innerHTML = Object.keys(RACE).map(w => `<button class="word" type="button" aria-pressed="false" data-w="${w}">${w}</button>`).join('');
+  rbWords.querySelectorAll('.word').forEach(b => b.addEventListener('click', () => { raceWord = b.dataset.w; race() }));
+  raceGo.addEventListener('click', race);
+  raceRender();
+  if (RM) raceFinal();
+  else new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); race() } }), { threshold: .35 }).observe(lanesEl);
   const CX = {
     cell: [
       ['Biology textbook', 'Every living thing is made of [cells].', 'The tiny building blocks that make up living things. Your body has trillions.'],
