@@ -203,6 +203,42 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 
 
 .demo-note { margin-top: 14px; font-size: 14.5px; color: var(--ink3); max-width: 46rem }
+/* Compare: one word, three tools */
+.cmp-tabs { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px }
+.cmp-tabs .cx-w { font-size: 20px }
+.cmp-page { margin-top: 22px; background: var(--sheet); border-radius: 20px; padding: 22px 26px; box-shadow: var(--shadow) }
+.cmp-page .src { font: 800 13px var(--ui); color: var(--ink3) }
+.cmp-page p { margin-top: 8px; font: 400 clamp(19px, 2vw, 23px)/1.55 var(--read) }
+.cmp-grid { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 16px; align-items: stretch }
+.cmp { background: var(--sheet); border-radius: 20px; padding: 18px 20px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px; min-width: 0 }
+.cmp h3 { font: 800 16px var(--ui) }
+.cmp .steps { font: 700 13px var(--ui); color: var(--ink3); display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center }
+.cmp .steps i { font-style: normal; padding: 2px 8px; border-radius: 6px; background: var(--paper) }
+.cmp .out { font: 400 16px/1.5 var(--read); color: var(--ink2) }
+.cmp .out li b { font-weight: 600; color: var(--ink) }
+.cmp .out small { font: 700 12.5px var(--ui); color: var(--ink3); display: block; margin-bottom: 4px }
+.cmp .out ul { margin: 6px 0 0 18px }
+.cmp .out li + li { margin-top: 4px }
+.cmp.chat .out { max-height: 210px; overflow: hidden; -webkit-mask: linear-gradient(#000 70%, transparent) }
+.cmp .verdict { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line); font: 800 14px var(--ui); color: var(--ink3) }
+.cmp.me { box-shadow: 0 0 0 2px var(--sun), var(--shadow) }
+.cmp.me h3 { display: flex; align-items: center; gap: 8px }
+.cmp.me h3 .ga { width: 40px; height: 40px; margin: -10px -4px -10px -8px }
+.cmp.me .out { color: var(--ink); font-size: 17px }
+.cmp.me .out .ins { display: block; margin-top: 10px; font-size: 16px }
+.cmp.me .out .ins em { font: 800 12.5px var(--ui); font-style: normal; color: var(--ink3); margin-right: 6px }
+.cmp.me .verdict { color: var(--ink) }
+.cmp.me .verdict span { font-variant-numeric: tabular-nums; color: var(--ink3); font-weight: 700 }
+.cmp-note { margin-top: 18px; font-size: 15px; color: var(--ink3); max-width: 52rem }
+@media (max-width: 900px) { .cmp-grid { grid-template-columns: 1fr } .cmp.chat .out { max-height: 150px } }
+@media (prefers-reduced-motion: no-preference) {
+  .cmp-grid.wait .cmp { opacity: 0 }
+  .cmp-grid.play .cmp { animation: cmpIn .4s cubic-bezier(.22,1,.36,1) both }
+  .cmp-grid.play .cmp:nth-child(2) { animation-delay: .35s }
+  .cmp-grid.play .cmp.me { animation: cmpMe .45s cubic-bezier(.22,1.2,.36,1) .8s both }
+  @keyframes cmpIn { from { opacity: 0; transform: translateY(8px) } }
+  @keyframes cmpMe { from { opacity: 0; transform: scale(.94) } }
+}
 .cx-words { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px }
 .cx-w { border: 0; cursor: pointer; font: 400 22px var(--display); padding: 10px 20px; border-radius: 999px; background: var(--sheet); color: var(--ink); box-shadow: var(--shadow) }
 .cx-w[aria-selected="true"] { background: var(--sun); color: var(--sunInk) }
@@ -260,7 +296,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 <div class="wrap">
   <nav class="top" aria-label="Main">
     <a class="brand" href="#top"><span class="ga" data-ga="idle"></span>Glance</a>
-    <div class="links"><a href="#try">Try it</a><a href="#context">Context</a><a href="#readers">Who it helps</a><a href="#pricing">Pricing</a><a href="install.html">Set up</a></div>
+    <div class="links"><a href="#try">Try it</a><a href="#compare">Why Glance</a><a href="#readers">Who it helps</a><a href="#pricing">Pricing</a><a href="install.html">Set up</a></div>
     <a class="btn" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download</a>
   </nav>
 
@@ -297,6 +333,18 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
       <div class="page" id="page" role="tabpanel" aria-live="polite"></div>
       <p class="demo-note">These demo answers are written ahead of time for this page, so it works without the app. On your Mac, I write a fresh answer for anything you select, using the sentence and page around it.</p>
     </div>
+  </div>
+</section>
+
+<section id="compare" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <p class="kicker"><span class="ga" data-ga="reading"></span>Why not just search it?</p>
+    <h2 id="cmp-h">A search gives you the dictionary. I give you your page.</h2>
+    <p class="lead">A search engine or a chatbot doesn't know what you're reading, so it guesses or lists every meaning. I read the sentence and the book around it, like a tutor sitting beside you, and explain what it means right here.</p>
+    <div class="cmp-tabs" role="tablist" aria-label="Example words"></div>
+    <div class="cmp-page" id="cmpPage" aria-live="polite"></div>
+    <div class="cmp-grid" id="cmpGrid"></div>
+    <p class="cmp-note">My answers here are real, from the live Glance server. The search and chatbot columns show the kind of answer you get without the page in front of them.</p>
   </div>
 </section>
 
@@ -597,6 +645,54 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 
 
   // ---------- Context: the same word, different pages ----------
+  // Compare: one word, three tools. Glance answers are real server outputs.
+  const CMP = {
+    reciprocation: {
+      src: 'Influence: The Psychology of Persuasion (PDF)',
+      text: 'One of the reasons [reciprocation] can be used so effectively as a device for gaining another\u2019s compliance is its power.',
+      dict: ['re·cip·ro·ca·tion · noun', 'The practice of exchanging things with others for mutual benefit, especially trade privileges between countries.', '+ in engineering: back-and-forth motion, like a piston'],
+      chat: ['Reciprocation can mean different things depending on the context:', ['<b>Social psychology:</b> returning a favor or kindness.', '<b>Trade and diplomacy:</b> countries granting each other equal privileges.', '<b>Mechanics:</b> back-and-forth (reciprocating) motion, as in an engine.', '<b>Biology:</b> mutual exchange between organisms.'], 'If you share the passage, I can tell you which one applies.'],
+      me: ['Reciprocation is the social rule that makes people feel obligated to return favors or gifts they have received.', 'Giving someone a small favor first makes them feel they must say yes to your bigger request later.'],
+      t: 'About 0.3 s', dictV: 'Trade between countries? Not in this book.'
+    },
+    moment: {
+      src: 'ENGR 2010 Statics, Lecture 4 (PDF)',
+      text: 'The [moment] of a force about point A equals the magnitude of the force times the perpendicular distance from A to the force\u2019s line of action.',
+      dict: ['mo·ment · noun', 'A very brief period of time.', '+ 3 more meanings'],
+      chat: ['\u201cMoment\u201d has several meanings:', ['<b>Time:</b> a very short period, as in \u201cwait a moment.\u201d', '<b>Importance:</b> \u201ca decision of great moment.\u201d', '<b>Physics:</b> the turning effect of a force (torque).', '<b>Statistics:</b> a measure of a distribution\u2019s shape, like the mean or variance.'], 'Let me know the context and I can explain further.'],
+      me: ['A measure of how much a force tries to twist an object around a specific point.', 'The twisting effect a force creates around point A depends on its strength and distance.'],
+      t: 'About 0.3 s', dictV: 'A short time? Not in a statics lecture.'
+    },
+    consideration: {
+      src: 'Services Agreement, clause 12 (PDF)',
+      text: 'No amendment shall be binding without new [consideration].',
+      dict: ['con·sid·er·a·tion · noun', 'Careful thought, typically over a period of time.', '+ 2 more meanings'],
+      chat: ['\u201cConsideration\u201d can mean:', ['<b>Careful thought:</b> \u201cafter much consideration.\u201d', '<b>Thoughtfulness:</b> care for other people\u2019s feelings.', '<b>Law:</b> something of value exchanged to make a contract binding.', '<b>Payment:</b> a fee or reward for a service.'], 'Which sense do you mean? Share the sentence and I\u2019ll narrow it down.'],
+      me: ['Something of value exchanged between both sides to make the contract change legally enforceable.', 'A contract change only counts if both sides give something new in return.'],
+      t: 'About 0.3 s', dictV: 'Careful thought? Not in a contract.'
+    }
+  };
+  const cmpTabs = document.querySelector('.cmp-tabs'), cmpGrid = document.getElementById('cmpGrid'), cmpPage = document.getElementById('cmpPage');
+  function cmpRender(w, play) {
+    const c = CMP[w];
+    cmpTabs.querySelectorAll('.cx-w').forEach(b => b.setAttribute('aria-selected', String(b.dataset.w === w)));
+    cmpPage.innerHTML = `<span class="src">${esc(c.src)}</span><p>${esc(c.text).replace(/\[([^\]]+)\]/, '<mark>$1</mark>')}</p>`;
+    cmpGrid.innerHTML =
+      `<div class="cmp"><h3>Web search</h3><p class="steps"><i>New tab</i><i>Type it</i><i>Scroll</i></p>` +
+      `<div class="out"><small>${esc(c.dict[0])}</small>${esc(c.dict[1])}<small style="margin-top:8px">${esc(c.dict[2])}</small></div>` +
+      `<p class="verdict">${esc(c.dictV)}</p></div>` +
+      `<div class="cmp chat"><h3>Chatbot, no context</h3><p class="steps"><i>Copy</i><i>Switch apps</i><i>Paste</i><i>Ask</i></p>` +
+      `<div class="out">${esc(c.chat[0])}<ul>${c.chat[1].map(x => `<li>${x}</li>`).join('')}</ul><p style="margin-top:8px">${esc(c.chat[2])}</p></div>` +
+      `<p class="verdict">Every meaning. You still have to pick.</p></div>` +
+      `<div class="cmp me"><h3><span class="ga">${GlanceAI.svg({ state: 'found', size: 40, id: 'cmp' + w })}</span>Glance</h3><p class="steps"><i>Select</i><i>Tap \u2325</i></p>` +
+      `<div class="out">${esc(c.me[0])}<span class="ins"><em>In this sentence</em>${esc(c.me[1])}</span></div>` +
+      `<p class="verdict">The meaning in your book. <span>${c.t}, same page.</span></p></div>`;
+    if (play && !RM) { cmpGrid.classList.remove('wait', 'play'); void cmpGrid.offsetWidth; cmpGrid.classList.add('play') }
+  }
+  cmpTabs.innerHTML = Object.keys(CMP).map(w => `<button class="cx-w" role="tab" data-w="${w}">${w}</button>`).join('');
+  cmpTabs.querySelectorAll('.cx-w').forEach(b => b.addEventListener('click', () => cmpRender(b.dataset.w, true)));
+  cmpRender('reciprocation', false);
+  if (!RM) { cmpGrid.classList.add('wait'); new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.disconnect(); cmpGrid.classList.remove('wait'); cmpGrid.classList.add('play') } }), { threshold: .2 }).observe(cmpGrid) }
   const CX = {
     cell: [
       ['Biology textbook', 'Every living thing is made of [cells].', 'The tiny building blocks that make up living things. Your body has trillions.'],
