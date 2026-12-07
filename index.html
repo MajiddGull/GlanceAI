@@ -207,11 +207,13 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 .race .kicker { color: color-mix(in srgb, var(--bandFg) 70%, transparent) }
 .race h2 { max-width: 16ch; font-size: clamp(40px, 5.6vw, 76px) }
 .race .lead { color: color-mix(in srgb, var(--bandFg) 78%, transparent); max-width: 44rem }
-.r-bar { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+.r-bar { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
 .rb-words { display: flex; flex-wrap: wrap; gap: 10px }
 .r-bar .word { border: 1px solid color-mix(in srgb, var(--bandFg) 22%, transparent); background: transparent; color: var(--bandFg); cursor: pointer; font: 400 19px var(--display); padding: 9px 18px; border-radius: 999px }
 .r-bar .word[aria-pressed="true"] { background: var(--sun); color: var(--sunInk); border-color: var(--sun) }
-.r-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center }
+.r-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center }
+.r-after { margin-top: 56px }
+.r-after .lead { margin-top: 0; font-size: clamp(20px, 2vw, 26px); line-height: 1.5; color: var(--bandFg) }
 .r-head img { width: 100%; height: auto; border-radius: 24px; display: block; box-shadow: 0 30px 70px rgba(0,0,0,.35) }
 .r-loop { margin-left: auto; width: 120px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--bandFg) 18%, transparent); overflow: hidden }
 .r-loop i { display: block; height: 100%; width: 100%; background: var(--sun); transform-origin: left; transform: scaleX(0) }
@@ -365,14 +367,8 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 
 <section id="compare" class="race" aria-labelledby="cmp-h">
   <div class="wrap">
-    <div class="r-head">
-      <div>
-        <p class="kicker"><span class="ga" data-ga="glasses"></span>The question everyone asks</p>
-        <h2 id="cmp-h">Why Glance, if I already have AI?</h2>
-        <p class="lead">Because a search box and a chatbot can't see what you're reading. They give you the dictionary, or every meaning at once. I read your page, like a tutor sitting beside you, and tell you what it means right here. Watch the same word, looked up three ways.</p>
-      </div>
-      <img loading="lazy" src="img/scenes/11-why-glance.jpg" width="1400" height="933" alt="A student turns away from a grey storm of paper browser windows and chat bubbles toward GlanceAI, who points at the one word she was stuck on.">
-    </div>
+    <p class="kicker"><span class="ga" data-ga="glasses"></span>The question everyone asks</p>
+    <h2 id="cmp-h">Why Glance, if I already have AI?</h2>
     <div class="r-bar">
       <span class="rb-words" role="group" aria-label="Pick a word"></span>
       <span class="r-loop" id="raceLoop" aria-hidden="true"><i></i></span>
@@ -381,6 +377,10 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
     <p class="r-text" id="raceText"></p>
     <div class="lanes" id="lanes" aria-live="polite"></div>
     <div class="r-score" id="raceScore" aria-hidden="true"></div>
+    <div class="r-head r-after">
+      <img loading="lazy" src="img/scenes/11-why-glance.jpg" width="1400" height="933" alt="A student turns away from a grey storm of paper browser windows and chat bubbles toward GlanceAI, who points at the one word she was stuck on.">
+      <p class="lead">Because a search box and a chatbot can't see what you're reading. They give you the dictionary, or every meaning at once. I read your page, like a tutor sitting beside you, and tell you what it means right here.</p>
+    </div>
     <p class="r-note">My answers are real, from the live Glance server. The search and chatbot lanes play the usual steps at a quick, typical pace, to show the kind of answer you get when the page isn't in front of them.</p>
   </div>
 </section>
