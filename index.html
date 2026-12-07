@@ -225,8 +225,8 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 .lanes { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
 .lane { background: var(--sheet); color: var(--ink); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; box-shadow: 0 30px 60px rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.06); transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s }
 .lane header { display: flex; align-items: center; gap: 10px }
-.lane h3 { font: 800 16px var(--ui); display: flex; align-items: center; gap: 8px }
-.lane h3 .ga { width: 34px; height: 34px; margin: -8px -4px -8px -6px }
+.lane h3 { font: 400 clamp(21px, 1.9vw, 26px) var(--display); display: flex; align-items: center; gap: 8px }
+.lane h3 .ga { width: 38px; height: 38px; margin: -8px -4px -8px -6px }
 .lane .clock { margin-left: auto; font: 800 22px var(--ui); font-variant-numeric: tabular-nums; color: var(--ink3); letter-spacing: -.01em }
 .lane.done .clock { color: var(--ink) }
 .lane.me.done .clock { color: var(--sunInk); background: var(--sun); padding: 2px 10px; border-radius: 999px }
@@ -285,6 +285,20 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 .shot { margin: 40px auto 0; max-width: 420px; text-align: center }
 .shot img { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: var(--shadow) }
 .shot figcaption { margin-top: 14px; font-size: 15px; color: var(--ink3) }
+.r-top { display: flex; align-items: center; justify-content: space-between; gap: 24px }
+.r-winner { width: clamp(120px, 15vw, 210px); height: auto; flex: none; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); margin-right: 2% }
+@media (prefers-reduced-motion: no-preference) { .r-winner { animation: bob 3s ease-in-out infinite } }
+/* Flow: stay on the page */
+.flow { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center }
+.flow img { width: 100%; height: auto; display: block; border-radius: 28px; box-shadow: var(--shadow) }
+.flow .rows { margin-top: 28px; display: grid; gap: 16px }
+.flow .row b { display: block; font: 800 14px var(--ui); color: var(--ink3); margin-bottom: 8px }
+.flow .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.flow .chips i { font: 700 15px var(--ui); font-style: normal; padding: 7px 13px; border-radius: 999px; background: var(--sheet); color: var(--ink3); box-shadow: inset 0 0 0 1px var(--line) }
+.flow .chips .g { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap }
+.flow .chips .arr { padding: 0; background: none; box-shadow: none; color: var(--ink3); opacity: .6 }
+.flow .chips.me i { background: var(--sun); color: var(--sunInk); box-shadow: none; font-size: 17px; padding: 9px 18px }
+.flow .chips.me span { font: 700 15px var(--ui); color: var(--ink2) }
 .cx-words { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px }
 .cx-w { border: 0; cursor: pointer; font: 400 22px var(--display); padding: 10px 20px; border-radius: 999px; background: var(--sheet); color: var(--ink); box-shadow: var(--shadow) }
 .cx-w[aria-selected="true"] { background: var(--sun); color: var(--sunInk) }
@@ -322,7 +336,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 
 @media (max-width: 960px) {
   .hero { grid-template-columns: minmax(0, 1fr) } .hero .bubble { left: 10px }
-  .sec-head { grid-template-columns: minmax(0, 1fr); gap: 28px }
+  .sec-head, .flow { grid-template-columns: minmax(0, 1fr); gap: 28px }
   .try { grid-template-columns: minmax(0, 1fr) } .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .readers { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .how, .safe { grid-template-columns: minmax(0, 1fr) } .feats { grid-template-columns: minmax(0, 1fr) }
@@ -367,8 +381,13 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 
 <section id="compare" class="race" aria-labelledby="cmp-h">
   <div class="wrap">
-    <p class="kicker"><span class="ga" data-ga="glasses"></span>The question everyone asks</p>
-    <h2 id="cmp-h">Why Glance, if I already have AI?</h2>
+    <div class="r-top">
+      <div>
+        <p class="kicker"><span class="ga" data-ga="glasses"></span>The question everyone asks</p>
+        <h2 id="cmp-h">Why Glance, if I already have AI?</h2>
+      </div>
+      <img class="r-winner" src="img/glanceai-winner.png" width="520" height="484" alt="GlanceAI holding a stopwatch and wearing a winner's ribbon.">
+    </div>
     <div class="r-bar">
       <span class="rb-words" role="group" aria-label="Pick a word"></span>
       <span class="r-loop" id="raceLoop" aria-hidden="true"><i></i></span>
@@ -382,6 +401,21 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
       <p class="lead">Because a search box and a chatbot can't see what you're reading. They give you the dictionary, or every meaning at once. I read your page, like a tutor sitting beside you, and tell you what it means right here.</p>
     </div>
     <p class="r-note">My answers are real, from the live Glance server. The search and chatbot lanes play the usual steps at a quick, typical pace, to show the kind of answer you get when the page isn't in front of them.</p>
+  </div>
+</section>
+
+<section id="flow" aria-labelledby="fl-h">
+  <div class="wrap flow">
+    <img loading="lazy" src="img/scenes/13-flow.jpg" width="1400" height="933" alt="A student reads inside a warm glowing bubble and taps one glowing key; GlanceAI pops up with the answer while grey browser tabs and chat bubbles wait outside, unable to get in.">
+    <div>
+      <p class="kicker"><span class="ga" data-ga="reading"></span>Stay in the flow</p>
+      <h2 id="fl-h">Don't leave your page to look up a word.</h2>
+      <p class="lead">Every lookup in a new tab pulls you out of what you were reading, and finding your place again takes a moment too. With me, you stay in your seat and in your thought. Tap one key, read the meaning, keep going.</p>
+      <div class="rows">
+        <div class="row"><b>Without Glance</b><p class="chips"><i>Copy</i><span class="g"><i class="arr">→</i><i>New tab</i></span><span class="g"><i class="arr">→</i><i>Type</i></span><span class="g"><i class="arr">→</i><i>Scroll</i></span><span class="g"><i class="arr">→</i><i>Find your place again</i></span></p></div>
+        <div class="row"><b>With Glance</b><p class="chips me"><i>Tap ⌥</i><span>and the meaning is right there</span></p></div>
+      </div>
+    </div>
   </div>
 </section>
 
