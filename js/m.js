@@ -1,10 +1,16 @@
 // Cookie-free visit counter. Sends only: the page path, the referring site's domain, an outreach
 // tag from ?ref= (letters, numbers, - and _), whether a download or buy button was clicked,
 // and whether the launch video was played.
-// No cookies, no storage, no IP kept. Not loaded on the thank-you page.
+// No cookies and no IP kept. Nothing is stored on visitors' devices, except the owner's opt-out switch below.
+// Not loaded on the thank-you page.
 (function () {
   try {
     var E = 'https://glance-api.readwithglance.workers.dev/m';
+    // Owner switch: open the site once with ?me=1 on your own device and it stops counting itself (?me=0 undoes it).
+    var me = new URLSearchParams(location.search).get('me');
+    try { if (me === '1') localStorage.setItem('glance-me', '1'); if (me === '0') localStorage.removeItem('glance-me'); } catch (e) {}
+    var mine = false; try { mine = localStorage.getItem('glance-me') === '1'; } catch (e) {}
+    if (mine) { document.querySelectorAll('a[href$="workers.dev/dl"]').forEach(function (a) { a.href += '?me=1'; }); if (me && history.replaceState) history.replaceState(null, '', location.pathname + location.hash); return; }
     var q = new URLSearchParams(location.search).get('ref') || '';
     var src = /^[a-z0-9_-]{1,24}$/i.test(q) ? q.toLowerCase() : '';
     if (q && history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
