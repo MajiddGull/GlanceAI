@@ -89,6 +89,8 @@ nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; box-shadow: 0 4px 0
 .hdemo .ph b { font: 400 20px var(--display); background: linear-gradient(transparent 58%, #F5D34A 58%, #F5D34A 92%, transparent 92%) }
 .hdemo .m { margin-top: 8px; font: 400 16.5px/1.5 var(--read) }
 .hdemo .s { margin-top: 8px; font: 400 15.5px/1.5 var(--read); color: #4A3D2E } .hdemo .s b { font: 700 12.5px var(--ui); color: #6A5C4A; margin-right: 8px }
+.hvid { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow); background: var(--sheet) }
+.lvid { display: block; width: 100%; max-width: 1000px; margin: 28px auto 0; aspect-ratio: 16 / 9; border-radius: 22px; box-shadow: var(--shadow); background: #1f1b16 }
 .hsteps { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: center; counter-reset: h }
 .hsteps li { counter-increment: h; font: 800 14px var(--ui); color: var(--ink2); background: var(--sheet); padding: 8px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); display: inline-flex; align-items: center; gap: 6px }
 .hsteps li::before { content: counter(h); font-size: 12px; color: var(--ink3) }
@@ -322,20 +324,20 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
       <p class="meta">Free to download · Every feature free for 7 days · For Macs with M1 or newer · <a href="install.html" style="white-space:nowrap">5-minute setup</a></p>
       <p class="heads">New app from an independent developer, not in the App Store yet. The first time you open it, your Mac will ask you to confirm. Takes 30 seconds: <a href="install.html#s3">show me how</a>.</p>
     </div>
-    <figure class="hdemo" role="img" aria-label="Glance in action: in a PDF of the book Influence, the word reciprocation is selected, the Option key is tapped, and a card explains it: the social rule that makes people feel they must return favors.">
-      <div class="win">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Influence.pdf · page 18</span></div>
-        <p class="txt">One of the reasons <span class="sel">reciprocation</span> can be used so effectively as a device for gaining another’s compliance is its power.</p>
-        <div class="hpop">
-          <div class="ph"><span class="ga" data-ga="found"></span><b>reciprocation</b></div>
-          <p class="m">The social rule that makes people feel they must return favors.</p>
-          <p class="s"><b>In this sentence</b>a small favor first makes people say yes to a bigger request later.</p>
-        </div>
-      </div>
+    <figure class="hdemo" role="img" aria-label="Glance in action on a Mac: on a Wikipedia page, the word Kernels is selected, the Option key is tapped, and a card explains what it means in that sentence.">
+      <video class="hvid" src="img/hero-loop.mp4" poster="img/hero-loop-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
       <ol class="hsteps" aria-hidden="true"><li class="h1">Select a word</li><li class="h2">Tap <span class="key">⌥</span> Option</li><li class="h3">Read the meaning</li></ol>
     </figure>
   </header>
 </div>
+
+<section id="watch" aria-labelledby="watch-h">
+  <div class="wrap">
+    <p class="kicker"><span class="ga" data-ga="reading"></span>The 45-second version</p>
+    <h2 id="watch-h">Watch Glance explain a word, start to finish</h2>
+    <video class="lvid" controls preload="none" playsinline poster="img/launch-poster.jpg" src="img/launch.mp4"></video>
+  </div>
+</section>
 
 <section id="try" aria-labelledby="try-h">
   <div class="wrap">
@@ -786,6 +788,7 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
   }
 })();
 </script>
+<script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.hvid').forEach(v => { v.removeAttribute('autoplay'); v.pause() })</script>
 <script src="js/m.js" defer></script>
 </body>
 </html>

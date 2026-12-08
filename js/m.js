@@ -1,5 +1,6 @@
 // Cookie-free visit counter. Sends only: the page path, the referring site's domain, an outreach
-// tag from ?ref= (letters, numbers, - and _), and whether a download or buy button was clicked.
+// tag from ?ref= (letters, numbers, - and _), whether a download or buy button was clicked,
+// and whether the launch video was played.
 // No cookies, no storage, no IP kept. Not loaded on the thank-you page.
 (function () {
   try {
@@ -15,6 +16,8 @@
       else fetch(E, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' });
     };
     send('view');
+    var played = false;
+    document.addEventListener('play', function (e) { if (!played && e.target.classList && e.target.classList.contains('lvid')) { played = true; send('play'); } }, true);
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
