@@ -90,6 +90,11 @@ nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; box-shadow: 0 4px 0
 .hdemo .m { margin-top: 8px; font: 400 16.5px/1.5 var(--read) }
 .hdemo .s { margin-top: 8px; font: 400 15.5px/1.5 var(--read); color: #4A3D2E } .hdemo .s b { font: 700 12.5px var(--ui); color: #6A5C4A; margin-right: 8px }
 .hvid { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow); background: var(--sheet) }
+.hv { position: relative }
+.hsound { position: absolute; left: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 10px; border: 0; cursor: pointer; padding: 12px 18px 12px 14px; border-radius: 999px;
+  background: #1f1b16; color: #fbf6ea; font: 800 16px var(--ui); box-shadow: 0 10px 24px rgba(31,27,22,.3) }
+.hsound svg { width: 20px; height: 20px; color: #f5d34a } .hsound span { font-weight: 700; color: #b9ad97; font-variant-numeric: tabular-nums }
+.hsound:hover { background: #000 } .hsound:focus-visible { outline: 3px solid #f5d34a; outline-offset: 3px }
 .lvid { display: block; width: 100%; max-width: 1000px; margin: 28px auto 0; aspect-ratio: 16 / 9; border-radius: 22px; box-shadow: var(--shadow); background: #1f1b16 }
 .hsteps { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: center; counter-reset: h }
 .hsteps li { counter-increment: h; font: 800 14px var(--ui); color: var(--ink2); background: var(--sheet); padding: 8px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); display: inline-flex; align-items: center; gap: 6px }
@@ -325,7 +330,8 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
       <p class="heads">New app from an independent developer, not in the App Store yet. The first time you open it, your Mac will ask you to confirm. Takes 30 seconds: <a href="install.html#s3">show me how</a>.</p>
     </div>
     <figure class="hdemo" role="img" aria-label="Glance in action on a Mac: on a Wikipedia page, the word Kernels is selected, the Option key is tapped, and a card explains what it means in that sentence.">
-      <video class="hvid" src="img/hero-loop.mp4" poster="img/hero-loop-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="hv"><video class="hvid" src="img/hero-loop.mp4" poster="img/hero-loop-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <button class="hsound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch with sound<span>0:46</span></button></div>
       <ol class="hsteps" aria-hidden="true"><li class="h1">Select a word</li><li class="h2">Tap <span class="key">⌥</span> Option</li><li class="h3">Read the meaning</li></ol>
     </figure>
   </header>
@@ -787,6 +793,14 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
     bar.querySelector('.x').addEventListener('click', () => { bar.hidden = true; bar.dataset.dismissed = '1' });
   }
 })();
+</script>
+<script>
+document.querySelectorAll('.hsound').forEach(b => b.addEventListener('click', () => {
+  const v = b.parentNode.querySelector('video');
+  v.loop = false; v.muted = false; v.controls = true; v.removeAttribute('aria-hidden'); v.classList.add('lvid');
+  v.poster = 'img/launch-poster.jpg'; v.src = 'img/launch.mp4'; v.currentTime = 0; v.play(); b.remove();
+  v.addEventListener('ended', () => { v.controls = true });
+}));
 </script>
 <script>if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.hvid').forEach(v => { v.removeAttribute('autoplay'); v.pause() })</script>
 <script src="js/m.js" defer></script>
