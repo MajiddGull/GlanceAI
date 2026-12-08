@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
   <channel>
     <title>Glance updates</title>
-    <link>https://majiddgull.github.io/GlanceAI/appcast.xml</link>
+    <link>https://readwithglance.app/appcast.xml</link>
     <description>New versions of Glance for Mac.</description>
     <language>en</language>
     <!-- Each release adds an <item> here with sparkle:version (CFBundleVersion) and an
