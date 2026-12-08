@@ -16,6 +16,7 @@
       else fetch(E, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' });
     };
     send('view');
+    if (src) document.querySelectorAll('a[href$="workers.dev/dl"]').forEach(function (a) { a.href += '?s=' + src; });
     var played = false;
     document.addEventListener('play', function (e) { if (!played && e.target.classList && e.target.classList.contains('lvid')) { played = true; send('play'); } }, true);
     document.addEventListener('click', function (e) {
