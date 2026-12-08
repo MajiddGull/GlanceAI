@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Glance: meet GlanceAI, your reading buddy for Mac</title>
-<meta name="description" content="Select any text on your Mac, tap Option, and GlanceAI explains what it means right there, in plain words, in about a fifth of a second.">
-<meta property="og:title" content="Glance: meet GlanceAI, your reading buddy for Mac">
-<meta property="og:description" content="Stuck on a word? Tap ⌥. GlanceAI explains it in this context, in about 0.2 seconds.">
+<title>Glance: stuck on a word? Tap Option. A small Mac app for readers</title>
+<meta name="description" content="Glance is a small Mac app. Select a word you don't understand, tap the Option key, and a card explains what it means in that sentence, in plain words. Free to download.">
+<meta property="og:title" content="Glance: stuck on a word? Tap Option.">
+<meta property="og:description" content="Select a word on your Mac, tap Option, and Glance explains what it means in that sentence, in plain words. Free to download.">
 <meta property="og:image" content="https://majiddgull.github.io/GlanceAI/img/scenes/10-everyone.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,500&family=Nunito:wght@400;600;700;800&display=swap">
@@ -35,6 +35,12 @@ h1, h2 { text-wrap: balance; font-family: var(--display); font-weight: 400; lett
 .wrap { max-width: 1180px; margin: 0 auto; padding-left: max(22px, env(safe-area-inset-left, 0px)); padding-right: max(22px, env(safe-area-inset-right, 0px)) }
 .key { display: inline-grid; place-items: center; min-width: 1.7em; height: 1.7em; padding: 0 .35em; border-radius: .4em; font: 800 .8em/1 var(--ui);
   background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 2px 0 var(--line); vertical-align: .1em; color: var(--ink) }
+/* A real Mac Option key: ⌥ top right, "option" bottom left */
+.opt { display: inline-flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; width: 4.6em; height: 3.7em; padding: .5em .65em .55em;
+  border-radius: .75em; background: var(--sheet); border: 1px solid var(--line); box-shadow: 0 .22em 0 var(--line), 0 .4em 1em rgba(60,40,10,.08);
+  font: 700 .24em/1 var(--ui); letter-spacing: 0; color: var(--ink); vertical-align: .55em; margin: 0 .1em }
+.opt .g { align-self: flex-end; font-size: 1.25em }
+.opt .w { align-self: flex-start; font-size: 1em }
 mark { background: linear-gradient(transparent 55%, var(--sun) 55%, var(--sun) 92%, transparent 92%); color: inherit; padding: 0 .06em }
 @media (prefers-color-scheme: dark) { mark { background: linear-gradient(transparent 55%, rgba(245,211,74,.42) 55%, rgba(245,211,74,.42) 92%, transparent 92%) } }
 .btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 999px; font: 800 16.5px/1 var(--ui);
@@ -44,124 +50,88 @@ mark { background: linear-gradient(transparent 55%, var(--sun) 55%, var(--sun) 9
 .btn.sun { background: var(--sun); color: var(--sunInk); box-shadow: 0 6px 0 var(--sun2) }
 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line) }
 .btn svg { width: 18px; height: 18px }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none } .btn:hover, .btn:active { transform: none } }
+/* Phones and tablets: the download button sends the link instead */
+.mob { margin-top: 12px; font-size: 14.5px; color: var(--ink2); max-width: 34rem; flex-basis: 100% }
+.mob a { font-weight: 800; color: var(--ink) }
 
 /* Nav */
 nav.top { display: flex; align-items: center; gap: 24px; height: 76px }
 .brand { display: flex; align-items: center; gap: 10px; font: 800 20px var(--ui); text-decoration: none }
+nav.top .brand { margin-right: auto }
 .brand .ga { width: 40px; height: 40px }
-nav .links { margin-left: auto; display: flex; gap: 22px; font-weight: 700; font-size: 15px; color: var(--ink2) }
+nav .links { display: flex; gap: 22px; font-weight: 700; font-size: 15px; color: var(--ink2) }
 nav .links a { text-decoration: none } nav .links a:hover { color: var(--ink) }
 nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; box-shadow: 0 4px 0 rgba(0,0,0,.18) }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; align-items: center; padding-block: 36px 24px }
-.hero h1 { font-size: clamp(44px, 6.4vw, 84px); line-height: .98; font-weight: 400 }
-.hero figure { margin: 0; position: relative }
-.hero figure img { width: 100%; height: auto; display: block; border-radius: 28px; box-shadow: var(--shadow) }
-.hero .bubble { position: absolute; left: -18px; top: -14px; background: var(--sheet); border-radius: 22px 22px 22px 6px; padding: 12px 16px; font-weight: 800; box-shadow: var(--shadow); font-size: 15px; max-width: 220px }
-.hero h1 .key { font-size: .5em; height: 1.5em; min-width: 1.6em; border-radius: .32em; vertical-align: .32em; box-shadow: 0 3px 0 var(--line) }
-.hero h1 .say { display: block; font-size: clamp(19px, 2.2vw, 28px); font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-bottom: 14px; font-family: var(--ui) }
-.hero p.sub { margin-top: 22px; font-size: 20px; color: var(--ink2); max-width: 32rem }
-.hero .acts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
-.hero .meta { margin-top: 16px; font-size: 14px; color: var(--ink3) }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 44px; align-items: center; padding-block: 30px 24px }
+.hero h1 { font-size: clamp(42px, 5.8vw, 78px); line-height: 1.02; font-weight: 400 }
+.hero h1 .say { display: block; font-size: clamp(19px, 2.2vw, 26px); font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-bottom: 14px; font-family: var(--ui) }
+.hero p.sub { margin-top: 22px; font-size: 19.5px; color: var(--ink2); max-width: 32rem }
+.hero .acts { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
+.hero .meta { margin-top: 16px; font-size: 14.5px; color: var(--ink3); font-weight: 600 }
+.hero .heads { margin-top: 10px; max-width: 33rem; font-size: 14px; line-height: 1.55; color: var(--ink3) }
+.hero .heads a { color: var(--ink2); font-weight: 800 }
 
-/* Try it */
+/* Hero product demo: the finished state is the default; motion only replays it */
+.hdemo { margin: 0; position: relative }
+.hdemo .win { position: relative; background: var(--sheet); border-radius: 22px; box-shadow: var(--shadow); padding: 0 34px 30px; overflow: hidden }
+.hdemo .bar { display: flex; align-items: center; gap: 7px; height: 44px; margin: 0 -34px 24px; padding: 0 16px; border-bottom: 1px solid var(--line) }
+.hdemo .bar i { width: 12px; height: 12px; border-radius: 50%; background: var(--line) }
+.hdemo .bar span { margin-left: 10px; font: 700 13px var(--ui); color: var(--ink3) }
+.hdemo .txt { font: 400 clamp(19px, 1.9vw, 24px)/1.7 var(--read) }
+.hdemo .sel { border-radius: 4px; background: linear-gradient(color-mix(in srgb, #3D7BE0 32%, transparent), color-mix(in srgb, #3D7BE0 32%, transparent)) no-repeat left / 100% 100% }
+.hdemo .hpop { position: relative; margin: 16px 0 0 9%; max-width: 420px; background: #FFF8E6; color: #2B2117; border-radius: 18px; padding: 16px 20px 18px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 24px 60px rgba(0,0,0,.22) }
+.hdemo .hpop::before { content: ""; position: absolute; top: -7px; left: 34px; width: 14px; height: 14px; background: #FFF8E6; transform: rotate(45deg); border-radius: 3px }
+.hdemo .ph { display: flex; align-items: center; gap: 8px } .hdemo .ph .ga { width: 42px; height: 42px; margin: -8px -2px -8px -8px }
+.hdemo .ph b { font: 400 20px var(--display); background: linear-gradient(transparent 58%, #F5D34A 58%, #F5D34A 92%, transparent 92%) }
+.hdemo .m { margin-top: 8px; font: 400 16.5px/1.5 var(--read) }
+.hdemo .s { margin-top: 8px; font: 400 15.5px/1.5 var(--read); color: #4A3D2E } .hdemo .s b { font: 700 12.5px var(--ui); color: #6A5C4A; margin-right: 8px }
+.hsteps { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: center; counter-reset: h }
+.hsteps li { counter-increment: h; font: 800 14px var(--ui); color: var(--ink2); background: var(--sheet); padding: 8px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); display: inline-flex; align-items: center; gap: 6px }
+.hsteps li::before { content: counter(h); font-size: 12px; color: var(--ink3) }
+.hsteps .key { font-size: 12px }
+.hsteps .h3 { background: var(--sun); color: var(--sunInk) }
+@media (prefers-reduced-motion: no-preference) {
+  /* 7 s loop that starts on the finished state: card up ~6 s, quick replay of select → tap → card */
+  .hdemo .sel { animation: hSel 7s infinite }
+  .hdemo .hpop { animation: hPop 7s infinite; transform-origin: 40px 0 }
+  .hsteps .h1 { animation: hS1 7s infinite } .hsteps .h2 { animation: hS2 7s infinite } .hsteps .h3 { animation: hS3 7s infinite }
+  @keyframes hSel { 0%, 86% { background-size: 100% 100% } 89%, 91% { background-size: 0% 100% } 95%, 100% { background-size: 100% 100% } }
+  @keyframes hPop { 0%, 86% { opacity: 1; transform: none } 88%, 97% { opacity: 0; transform: translateY(8px) scale(.96) } 100% { opacity: 1; transform: none } }
+  @keyframes hS1 { 0%, 90%, 96%, 100% { background: var(--sheet); color: var(--ink2) } 91%, 95% { background: var(--sun); color: var(--sunInk) } }
+  @keyframes hS2 { 0%, 95%, 100% { background: var(--sheet); color: var(--ink2) } 96%, 99% { background: var(--sun); color: var(--sunInk) } }
+  @keyframes hS3 { 0%, 86% { background: var(--sun); color: var(--sunInk) } 88%, 99% { background: var(--sheet); color: var(--ink2) } 100% { background: var(--sun); color: var(--sunInk) } }
+}
+
+/* Sections */
 section { padding-block: 84px }
 .kicker { font-weight: 800; color: var(--ink3); font-size: 15px; display: flex; align-items: center; gap: 10px }
 .kicker .ga { width: 34px; height: 34px }
 h2 { font-size: clamp(34px, 4.4vw, 56px); line-height: 1.04; font-weight: 400; margin-top: 10px; max-width: 18ch }
 .lead { margin-top: 16px; font-size: 19px; color: var(--ink2); max-width: 40rem }
+
+/* Try it */
+#try { padding-top: 64px }
 .try { margin-top: 34px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start }
 .tabs { display: grid; gap: 8px }
 .tab { text-align: left; font: 800 16px var(--ui); padding: 14px 16px; border-radius: 16px; border: 0; background: transparent; color: var(--ink2); cursor: pointer; display: flex; gap: 10px; align-items: center }
-.tab .em { font-size: 20px; width: 26px; text-align: center }
 .tab[aria-selected="true"] { background: var(--sheet); color: var(--ink); box-shadow: var(--shadow) }
 .page { position: relative; background: var(--sheet); border-radius: 28px; padding: 40px 44px 52px; box-shadow: var(--shadow); min-height: 300px }
 .page .src { font-size: 13.5px; color: var(--ink3); font-weight: 700 }
-.page .txt { margin-top: 14px; font: 400 clamp(20px, 2.2vw, 24px)/1.75 var(--read) }
-.page .w { background: none; border: 0; padding: 0 .05em; font: inherit; color: inherit; cursor: pointer; border-radius: 4px;
-  background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--sun) 55%, transparent) 62%, color-mix(in srgb, var(--sun) 55%, transparent) 94%, transparent 94%); transition: background-color .15s }
-.page .w:hover, .page .w[aria-expanded="true"] { background-color: color-mix(in srgb, var(--sun) 35%, transparent) }
+.page .txt { margin-top: 14px; font: 400 clamp(20px, 2.2vw, 24px)/1.75 var(--read); user-select: text; -webkit-user-select: text }
 .page .hint { margin-top: 22px; font-size: 14.5px; color: var(--ink3); display: flex; align-items: center; gap: 8px }
-.pop { position: absolute; z-index: 5; width: min(340px, calc(100% - 32px)); background: #FFF8E6; color: #2B2117; border-radius: 20px; padding: 18px 20px 14px;
-  box-shadow: 0 2px 6px rgba(0,0,0,.08), 0 24px 60px rgba(60,40,10,.25); transform-origin: top left }
-.pop .ph { display: flex; align-items: center; gap: 10px }
-.pop .ph .ga { width: 46px; height: 46px; flex: none; margin: -8px -4px -8px -8px }
-.pop .term { font: 400 21px var(--display); background: linear-gradient(transparent 58%, #F5D34A 58%, #F5D34A 92%, transparent 92%) }
-.pop .mean { margin-top: 8px; font: 400 16.5px/1.55 var(--read) }
-.pop .foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(43,33,23,.12); font-size: 12.5px; color: #6A5C4A; font-weight: 700; display: flex; justify-content: space-between }
-@media (prefers-reduced-motion: no-preference) { .pop.in { animation: popIn .26s cubic-bezier(.22,1.2,.36,1) both } @keyframes popIn { from { opacity: 0; transform: scale(.92) translateY(6px) } } }
-
-/* Readers */
-.readers { margin-top: 36px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
-.rd { margin: 0; background: var(--sheet); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); transition: transform .25s cubic-bezier(.22,1,.36,1) }
-.rd:hover { transform: translateY(-4px) rotate(-.4deg) }
-.rd img { width: 100%; height: auto; display: block; aspect-ratio: 3 / 2; object-fit: cover }
-.rd figcaption { padding: 16px 18px 20px }
-.rd b { display: block; font: 400 21px/1.2 var(--display) }
-.rd span { display: block; margin-top: 4px; color: var(--ink2); font-size: 15.5px }
-
-/* How */
-.how { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px }
-.step { background: var(--sheet); border-radius: 26px; padding: 26px; box-shadow: var(--shadow); position: relative }
-.step .ga { width: 120px; height: 120px; display: block; margin: -6px auto 6px }
-.step .n { position: absolute; top: 18px; left: 20px; font: 800 14px var(--ui); color: var(--ink3) }
-.step h3 { font: 400 24px/1.2 var(--display); text-align: center }
-.step p { margin-top: 8px; color: var(--ink2); text-align: center; font-size: 16px }
-
-/* Features */
-.feats { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px }
-.feat { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; background: var(--sheet); border-radius: 24px; padding: 18px 22px 18px 12px; box-shadow: var(--shadow) }
-.feat .ga { width: 96px; height: 96px }
-.feat h3 { font: 400 21px/1.25 var(--display) }
-.feat p { margin-top: 4px; color: var(--ink2); font-size: 15.5px }
-
-/* Install */
-.install { background: var(--band); color: var(--bandFg); border-radius: 40px; padding: 64px clamp(22px, 5vw, 64px); margin-top: 20px }
-.install h2 { color: var(--bandFg) } .install .lead { color: color-mix(in srgb, var(--bandFg) 78%, transparent) }
-.install .kicker { color: color-mix(in srgb, var(--bandFg) 70%, transparent) }
-.isteps { margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s }
-.istep { background: color-mix(in srgb, var(--bandFg) 7%, transparent); border: 1px solid color-mix(in srgb, var(--bandFg) 12%, transparent); border-radius: 24px; padding: 18px 18px 22px }
-.istep .ga { width: 104px; height: 104px; display: block; margin: 0 auto }
-.istep h3 { font: 400 20px/1.25 var(--display); margin-top: 6px }
-.istep p { margin-top: 6px; font-size: 15px; color: color-mix(in srgb, var(--bandFg) 78%, transparent) }
-.install .acts { margin-top: 32px; display: flex; gap: 14px; flex-wrap: wrap }
-.install .btn.ghost { color: var(--bandFg); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--bandFg) 25%, transparent) }
-
-/* Pricing */
-.prices { margin-top: 36px; display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 18px; align-items: stretch }
-.price { background: var(--sheet); border-radius: 26px; padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column }
-.price.pro { outline: 3px solid var(--sun) }
-.price .ga { width: 88px; height: 88px; margin: -12px 0 0 -10px }
-.price h3 { font: 800 15px var(--ui); color: var(--ink3) }
-.price .amt { font: 400 44px/1 var(--display); margin-top: 6px } .price .amt small { font: 700 15px var(--ui); color: var(--ink3) }
-.price p { margin-top: 10px; color: var(--ink2); font-size: 15.5px; flex: 1 }
-.price .btn { margin-top: 18px; justify-content: center }
-.fine { margin-top: 18px; font-size: 14px; color: var(--ink3); max-width: 62rem }
-
-/* Safe + FAQ */
-.safe { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
-.safe div { background: var(--sheet); border-radius: 22px; padding: 22px; box-shadow: var(--shadow) }
-.safe h3 { font: 400 20px/1.3 var(--display) } .safe p { margin-top: 6px; color: var(--ink2); font-size: 15.5px }
-details { background: var(--sheet); border-radius: 18px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 12px }
-summary { font: 700 17px var(--ui); cursor: pointer; list-style: none } summary::-webkit-details-marker { display: none }
-summary::after { content: "+"; float: right; font-weight: 800; color: var(--ink3) } details[open] summary::after { content: "–" }
-details p { margin-top: 10px; color: var(--ink2) }
-
-footer { margin-top: 60px; padding-block: 34px 56px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px 28px; font-size: 14.5px; color: var(--ink3); align-items: center }
-footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var(--ink) } footer .sp { margin-left: auto }
-
-
-/* Real-popup replica (matches the Mac app) */
-.page .txt { user-select: text; -webkit-user-select: text }
 .page .tw { background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--sun) 55%, transparent) 62%, color-mix(in srgb, var(--sun) 55%, transparent) 94%, transparent 94%); cursor: pointer; border-radius: 3px }
 .page .tw:hover { background-color: color-mix(in srgb, var(--sun) 30%, transparent) }
+.demo-note { grid-column: 2; margin-top: -10px; font-size: 14.5px; color: var(--ink3); max-width: 46rem }
 .chip { position: absolute; z-index: 6; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px 0 6px; border-radius: 999px; border: 0; cursor: pointer;
   background: var(--ink); color: var(--paper); font: 800 13.5px var(--ui); box-shadow: 0 6px 18px rgba(0,0,0,.2) }
 .chip .ga { width: 28px; height: 28px } .chip .key { background: transparent; color: var(--paper); border-color: color-mix(in srgb, var(--paper) 35%, transparent); box-shadow: none }
 .gpop { position: absolute; z-index: 7; width: min(380px, calc(100% - 24px)); border-radius: 20px; padding: 16px 20px 10px; color: #1B1B1D;
   background: rgba(255,249,236,.94); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
-  border: 1px solid rgba(255,255,255,.7); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 22px 60px rgba(60,40,10,.25); transform-origin: top left }
+  border: 1px solid rgba(255,255,255,.7); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 22px 60px rgba(0,0,0,.22); transform-origin: top left }
 @media (prefers-color-scheme: dark) { .gpop { background: rgba(43,36,27,.92); color: #F3EBDD; border-color: rgba(255,255,255,.08) } }
 .gpop .gh { display: flex; align-items: center; gap: 10px }
 .gpop .gh .ga { width: 44px; height: 44px; flex: none; margin: -6px -2px -6px -8px }
@@ -169,160 +139,140 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 @media (prefers-color-scheme: dark) { .gpop .hw { background: linear-gradient(transparent 58%, rgba(245,211,74,.55) 58%, rgba(245,211,74,.55) 90%, transparent 90%) } }
 .gpop .body { margin-top: 10px; font: 400 17px/1.5 var(--read); min-height: 3em }
 .gpop .sk { display: block; height: 10px; border-radius: 6px; margin-top: 10px; background: linear-gradient(90deg, rgba(120,100,70,.14), rgba(120,100,70,.26), rgba(120,100,70,.14)); background-size: 200% 100% }
-@media (prefers-reduced-motion: no-preference) { .gpop .sk { animation: shim 1s linear infinite } @keyframes shim { to { background-position: -200% 0 } } .gpop.in { animation: popIn .22s cubic-bezier(.22,1.2,.36,1) both } }
+@keyframes popIn { from { opacity: 0; transform: scale(.92) translateY(6px) } }
+@media (prefers-reduced-motion: no-preference) { .gpop .sk { animation: shim 1s linear infinite } @keyframes shim { to { background-position: -200% 0 } } .gpop.in { animation: popIn .22s cubic-bezier(.22,1,.36,1) both } }
 .gpop .dict { margin-top: 8px; font-size: 13px; opacity: .7; display: flex; gap: 6px; align-items: center }
 .gpop .foot { margin-top: 12px; padding-top: 9px; border-top: 1px solid rgba(120,100,70,.18); display: flex; align-items: center; gap: 10px; font-size: 12.5px }
 .gpop .foot .src { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .75; font-weight: 700 }
-.gpop .foot .ask { font-weight: 800; border: 0; background: transparent; color: inherit; font-size: 12.5px; cursor: pointer; padding: 4px 6px; border-radius: 8px }
-.gpop .foot .ask:hover, .gpop .foot .cp:hover { background: rgba(120,100,70,.12) }
 .gpop .foot .cp { border: 0; background: transparent; color: inherit; cursor: pointer; padding: 4px 6px; border-radius: 8px; font-size: 12.5px; font-weight: 700 }
+.gpop .foot .cp:hover { background: rgba(120,100,70,.12) }
 .gpop .foot .t { opacity: .6; font-variant-numeric: tabular-nums }
 .gpop .close { position: absolute; top: 8px; right: 10px; border: 0; background: transparent; color: inherit; opacity: .5; cursor: pointer; font-size: 18px; line-height: 1; padding: 4px }
 
-/* Reader cards: a word from their world */
-.rd { position: relative; cursor: pointer; outline: none }
-.rd .ex { position: absolute; left: 12px; right: 12px; top: 12px; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 16px;
-  background: rgba(255,249,236,.95); color: #1B1B1D; box-shadow: 0 10px 30px rgba(0,0,0,.2); opacity: 0; transform: translateY(-8px) scale(.97); transition: opacity .2s, transform .25s cubic-bezier(.22,1.2,.36,1) }
-.rd .ex .ga { width: 46px; height: 46px; flex: none; margin: -6px -4px -6px -6px }
-.rd .ex b { font: 600 18px "New York", "Literata", Georgia, serif; background: linear-gradient(transparent 58%, #F5D34A 58%, #F5D34A 90%, transparent 90%); display: inline; margin: 0 }
-.rd .ex span { display: block; margin-top: 3px; font: 400 15px/1.45 var(--read); color: #3A3128 }
-.rd:hover .ex, .rd:focus-visible .ex, .rd.on .ex { opacity: 1; transform: none }
-.rd:focus-visible { box-shadow: 0 0 0 3px var(--sun2), var(--shadow) }
-
-/* Setup: steps light up in turn; the buddy guides to Download */
-.istep { transition: transform .35s cubic-bezier(.22,1.2,.36,1), background-color .3s, border-color .3s }
-.istep.on { transform: translateY(-8px); background: color-mix(in srgb, var(--sun) 16%, transparent); border-color: var(--sun) }
-.install .rail { height: 4px; border-radius: 4px; margin-top: 22px; background: color-mix(in srgb, var(--bandFg) 12%, transparent); overflow: hidden }
-.install .rail i { display: block; height: 100%; width: 100%; background: var(--sun); border-radius: 4px; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.22,1,.36,1) }
-@media (prefers-reduced-motion: no-preference) { .istep.on .ga { animation: hop .6s cubic-bezier(.22,1.4,.36,1) } @keyframes hop { 40% { transform: translateY(-12px) } } }
-#say { position: fixed; left: 0; top: 0; z-index: 51; pointer-events: none; background: var(--sun); color: var(--sunInk); font: 800 14px var(--ui); padding: 8px 12px; border-radius: 14px 14px 14px 4px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; transition: opacity .2s; white-space: nowrap }
-#say.on { opacity: 1 }
-.btn.beckon { box-shadow: 0 6px 0 var(--sun2), 0 0 0 6px color-mix(in srgb, var(--sun) 35%, transparent) }
-
-
-.demo-note { margin-top: 14px; font-size: 14.5px; color: var(--ink3); max-width: 46rem }
-/* Race: "Why Glance, if I already have AI?" */
-.race { background: var(--band); color: var(--bandFg); padding-block: 96px 100px; position: relative; overflow: hidden }
-.race .kicker { color: color-mix(in srgb, var(--bandFg) 70%, transparent) }
-.race h2 { max-width: 16ch; font-size: clamp(40px, 5.6vw, 76px) }
-.race .lead { color: color-mix(in srgb, var(--bandFg) 78%, transparent); max-width: 44rem }
-.r-bar { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
-.rb-words { display: flex; flex-wrap: wrap; gap: 10px }
-.r-bar .word { border: 1px solid color-mix(in srgb, var(--bandFg) 22%, transparent); background: transparent; color: var(--bandFg); cursor: pointer; font: 400 19px var(--display); padding: 9px 18px; border-radius: 999px }
-.r-bar .word[aria-pressed="true"] { background: var(--sun); color: var(--sunInk); border-color: var(--sun) }
-.r-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center }
-.r-after { margin-top: 56px }
-.r-after .lead { margin-top: 0; font-size: clamp(20px, 2vw, 26px); line-height: 1.5; color: var(--bandFg) }
-.r-head img { width: 100%; height: auto; border-radius: 24px; display: block; box-shadow: 0 30px 70px rgba(0,0,0,.35) }
-.r-loop { margin-left: auto; width: 120px; height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--bandFg) 18%, transparent); overflow: hidden }
-.r-loop i { display: block; height: 100%; width: 100%; background: var(--sun); transform-origin: left; transform: scaleX(0) }
-.r-bar .go { margin-left: auto; border: 0; cursor: pointer; background: var(--bandFg); color: var(--band); font: 800 16px var(--ui); padding: 12px 22px; border-radius: 999px; display: inline-flex; gap: 8px; align-items: center }
-.r-bar .go:focus-visible, .r-bar .word:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px }
-.r-src { margin-top: 26px; font: 800 13px var(--ui); color: color-mix(in srgb, var(--bandFg) 60%, transparent) }
-.r-text { margin-top: 6px; font: 400 clamp(21px, 2.4vw, 30px)/1.5 var(--read); max-width: 46rem }
-.r-text mark { background: var(--sun); color: var(--sunInk); border-radius: 4px; padding: 0 .12em }
-.lanes { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
-.lane { background: var(--sheet); color: var(--ink); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; box-shadow: 0 30px 60px rgba(0,0,0,.25); border: 1px solid rgba(255,255,255,.06); transition: transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s }
-.lane header { display: flex; align-items: center; gap: 10px }
-.lane h3 { font: 400 clamp(21px, 1.9vw, 26px) var(--display); display: flex; align-items: center; gap: 8px }
-.lane h3 .ga { width: 38px; height: 38px; margin: -8px -4px -8px -6px }
-.lane .clock { margin-left: auto; font: 800 22px var(--ui); font-variant-numeric: tabular-nums; color: var(--ink3); letter-spacing: -.01em }
-.lane.done .clock { color: var(--ink) }
-.lane.me.done .clock { color: var(--sunInk); background: var(--sun); padding: 2px 10px; border-radius: 999px }
-.lane .steps { display: flex; flex-wrap: wrap; gap: 6px }
-.lane .steps i { font: 700 12.5px var(--ui); font-style: normal; padding: 3px 9px; border-radius: 999px; background: var(--paper); color: var(--ink3); transition: background .2s, color .2s }
-.lane .steps i.on { background: var(--ink); color: var(--sheet) }
-.lane .steps i.ok { color: var(--ink2) }
-.lane .steps i.ok::before { content: "✓ " }
-.screen { position: relative; height: 290px; border-radius: 14px; background: var(--paper); overflow: hidden; font: 400 15px/1.5 var(--read); color: var(--ink2) }
-.screen .bar { margin: 12px; height: 34px; border-radius: 999px; background: var(--sheet); display: flex; align-items: center; gap: 8px; padding: 0 14px; font: 600 14px var(--ui); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line) }
-.screen .bar svg { width: 14px; height: 14px; flex: none; color: var(--ink3) }
-.screen .caret { display: inline-block; width: 1.5px; height: 1em; background: var(--ink); vertical-align: -2px; margin-left: 1px }
-.screen .res { padding: 4px 16px 0; opacity: 0; transition: opacity .25s }
-.screen .res.in { opacity: 1 }
-.screen .res .w { font: 400 22px var(--display); color: var(--ink) }
-.screen .res small { display: block; font: 700 12px var(--ui); color: var(--ink3) }
-.screen .res .def { margin-top: 6px; color: var(--ink) }
-.screen .res .ghost { margin-top: 12px; height: 10px; border-radius: 5px; background: var(--line) }
-.screen .res .ghost + .ghost { width: 70% ; margin-top: 8px }
-.screen .load { position: absolute; left: 12px; right: 12px; top: 52px; height: 3px; border-radius: 2px; background: var(--sun); transform-origin: left; transform: scaleX(0) }
-.screen .chat { padding: 12px; display: flex; flex-direction: column; gap: 10px }
-.screen .you { align-self: flex-end; max-width: 85%; background: var(--ink); color: var(--sheet); font: 600 14px var(--ui); padding: 8px 12px; border-radius: 14px 14px 4px 14px; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s }
-.screen .you.in { opacity: 1; transform: none }
-.screen .bot { font-size: 14.5px; color: var(--ink) }
-.screen .bot b { font-weight: 600 }
-.screen .dots { display: inline-flex; gap: 4px; padding: 6px 0 } .screen .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink3); animation: dot 1s infinite } .screen .dots i:nth-child(2) { animation-delay: .15s } .screen .dots i:nth-child(3) { animation-delay: .3s }
-.screen .fade { position: absolute; inset: auto 0 0 0; height: 70px; background: linear-gradient(transparent, var(--paper)); pointer-events: none }
-.screen .page { padding: 18px 18px 0; font-size: 16.5px; color: var(--ink) }
-.screen .page mark { background: transparent; transition: background .25s; border-radius: 3px; padding: 0 .08em }
-.screen .page mark.sel { background: color-mix(in srgb, #4A90E2 38%, transparent) }
-.screen .tap { position: absolute; right: 14px; top: 14px; opacity: 0; transform: scale(.8); transition: opacity .15s, transform .15s }
-.screen .tap.in { opacity: 1; transform: scale(1) }
-.screen .tap.press .key { transform: translateY(2px); box-shadow: 0 1px 0 var(--line) }
-.screen .gpopx { position: absolute; left: 12px; right: 12px; bottom: 12px; background: var(--sheet); border-radius: 16px; padding: 12px 14px; box-shadow: 0 14px 34px rgba(60,40,10,.22); opacity: 0; transform: translateY(10px) scale(.96); transform-origin: 30% 0; transition: opacity .18s, transform .28s cubic-bezier(.22,1.3,.36,1) }
-.screen .gpopx.in { opacity: 1; transform: none }
-.screen .gpopx .hd { display: flex; align-items: center; gap: 6px; font: 400 19px var(--display); color: var(--ink) }
-.screen .gpopx .hd .ga { width: 38px; height: 38px; margin: -8px -2px -8px -8px }
-.screen .gpopx p { margin-top: 6px; font-size: 14.5px; color: var(--ink); line-height: 1.45 }
-.screen .gpopx p em { font: 800 11.5px var(--ui); font-style: normal; color: var(--ink3); margin-right: 5px }
-.lane .verdict { min-height: 44px; display: flex; align-items: center; gap: 10px; font: 800 15px var(--ui); color: var(--ink3) }
-.lane .verdict .stamp { white-space: nowrap; flex: none; opacity: 0; transform: scale(1.4) rotate(-4deg); transition: opacity .15s, transform .25s cubic-bezier(.22,1.4,.36,1); border: 2px solid currentColor; border-radius: 8px; padding: 3px 10px; color: #B4442F }
-.lane.me .verdict .stamp { color: #3F7A3A }
-.lane .verdict.in .stamp { opacity: 1; transform: rotate(-2deg) }
-.lane.me.done { transform: translateY(-6px); box-shadow: 0 0 0 3px var(--sun), 0 30px 70px rgba(0,0,0,.35) }
-.r-score { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px }
-.r-score:empty { display: none }
-@media (prefers-reduced-motion: no-preference) { .r-score.in div { animation: cmpIn .4s cubic-bezier(.22,1,.36,1) both } .r-score.in div:nth-child(2) { animation-delay: .08s } .r-score.in div:nth-child(3) { animation-delay: .16s } @keyframes cmpIn { from { opacity: 0; transform: translateY(8px) } } }
-.r-score div { font: 800 14px var(--ui); color: color-mix(in srgb, var(--bandFg) 70%, transparent) }
-.r-score b { display: block; font: 400 clamp(34px, 4vw, 52px)/1 var(--display); color: var(--bandFg); font-variant-numeric: tabular-nums; margin-bottom: 6px }
-.r-score .me b { color: var(--sun) }
-.r-note { margin-top: 22px; font-size: 14px; color: color-mix(in srgb, var(--bandFg) 58%, transparent); max-width: 52rem }
-@media (max-width: 960px) { .lanes, .r-score { grid-template-columns: minmax(0, 1fr) } .lane.me { order: -1 } .screen { height: 250px } .lane.me .screen { height: 340px } .r-head { grid-template-columns: minmax(0, 1fr); gap: 28px } .r-loop { display: none } .r-score .me { order: -1 } }
-@media (prefers-reduced-motion: reduce) { .lane, .screen * { transition: none !important } }
+/* Why not Google / ChatGPT */
 .sec-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center }
 .sec-head img { width: 100%; height: auto; border-radius: 24px; display: block; box-shadow: var(--shadow) }
-.shot { margin: 40px auto 0; max-width: 420px; text-align: center }
-.shot img { width: 100%; height: auto; display: block; border-radius: 22px; box-shadow: var(--shadow) }
-.shot figcaption { margin-top: 14px; font-size: 15px; color: var(--ink3) }
-.r-top { display: flex; align-items: center; justify-content: space-between; gap: 24px }
-.r-winner { width: clamp(120px, 15vw, 210px); height: auto; flex: none; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); margin-right: 2% }
-@media (prefers-reduced-motion: no-preference) { .r-winner { animation: bob 3s ease-in-out infinite } }
-/* Flow: stay on the page */
-.flow { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: center }
-.flow img { width: 100%; height: auto; display: block; border-radius: 28px; box-shadow: var(--shadow) }
-.flow .rows { margin-top: 28px; display: grid; gap: 16px }
-.flow .row b { display: block; font: 800 14px var(--ui); color: var(--ink3); margin-bottom: 8px }
-.flow .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
-.flow .chips i { font: 700 15px var(--ui); font-style: normal; padding: 7px 13px; border-radius: 999px; background: var(--sheet); color: var(--ink3); box-shadow: inset 0 0 0 1px var(--line) }
-.flow .chips .g { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap }
-.flow .chips .arr { padding: 0; background: none; box-shadow: none; color: var(--ink3); opacity: .6 }
-.flow .chips.me i { background: var(--sun); color: var(--sunInk); box-shadow: none; font-size: 17px; padding: 9px 18px }
-.flow .chips.me span { font: 700 15px var(--ui); color: var(--ink2) }
-.cx-words { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px }
-.cx-w { border: 0; cursor: pointer; font: 400 22px var(--display); padding: 10px 20px; border-radius: 999px; background: var(--sheet); color: var(--ink); box-shadow: var(--shadow) }
-.cx-w[aria-selected="true"] { background: var(--sun); color: var(--sunInk) }
-.cx-grid { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px }
-.cx { text-align: left; border: 0; cursor: pointer; background: var(--sheet); color: var(--ink); border-radius: 24px; padding: 20px 20px 18px; box-shadow: var(--shadow); font: inherit; display: flex; flex-direction: column; gap: 10px; min-height: 210px }
+.cx-grid { margin-top: 34px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+.cx { background: var(--sheet); color: var(--ink); border-radius: 24px; padding: 20px 20px 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 10px }
 .cx .where { font: 800 13px var(--ui); color: var(--ink3) }
 .cx .sent { font: 400 19px/1.5 var(--read) }
 .cx .sent mark { padding: 0 .1em }
-.cx .ans { margin-top: auto; display: flex; gap: 10px; align-items: flex-start; padding-top: 12px; border-top: 1px dashed var(--line); min-height: 64px }
+.cx .ans { margin-top: auto; display: flex; gap: 10px; align-items: flex-start; padding-top: 12px; border-top: 1px dashed var(--line) }
 .cx .ans .ga { width: 44px; height: 44px; flex: none; margin: -6px -4px 0 -6px }
-.cx .ans p { font: 400 16px/1.45 var(--read); color: var(--ink2) }
-.cx .ans p.wait { font: 800 14px var(--ui); color: var(--ink3) }
-.cx .ans .t { display: block; margin-top: 4px; font: 700 12.5px var(--ui); color: var(--ink3); font-variant-numeric: tabular-nums }
-.cx.done .ans p { color: var(--ink) }
-.speed { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; background: var(--band); color: var(--bandFg); border-radius: 28px; padding: 26px 28px }
-.speed b { display: block; font: 400 clamp(36px, 5vw, 60px)/1 var(--display); color: var(--sun); font-variant-numeric: tabular-nums }
-.speed span { display: block; margin-top: 6px; font-weight: 800; color: color-mix(in srgb, var(--bandFg) 80%, transparent) }
-.speed p { grid-column: 1 / -1; font-size: 14px; color: color-mix(in srgb, var(--bandFg) 72%, transparent) }
-@media (max-width: 640px) { .speed { grid-template-columns: minmax(0, 1fr) } }
+.cx .ans p { font: 400 16px/1.45 var(--read); color: var(--ink) }
+.rows { margin-top: 36px; display: grid; gap: 16px }
+.row b { display: block; font: 800 14px var(--ui); color: var(--ink3); margin-bottom: 8px }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+.chips i { font: 700 15px var(--ui); font-style: normal; padding: 7px 13px; border-radius: 999px; background: var(--sheet); color: var(--ink3); box-shadow: inset 0 0 0 1px var(--line) }
+.chips .g { display: inline-flex; gap: 8px; align-items: center; white-space: nowrap }
+.chips .arr { padding: 0; background: none; box-shadow: none; color: var(--ink3); opacity: .6 }
+.chips.me i { background: var(--sun); color: var(--sunInk); box-shadow: none; font-size: 17px; padding: 9px 18px }
+.chips.me span { font: 700 15px var(--ui); color: var(--ink2) }
+.fast { margin-top: 22px; font-size: 15.5px; color: var(--ink2); font-weight: 700 }
+
+/* Who it's for */
+.readers { margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px }
+.rd { margin: 0; background: var(--sheet); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow) }
+.rd img { width: 100%; height: auto; display: block; aspect-ratio: 3 / 2; object-fit: cover }
+.rd figcaption { padding: 16px 18px 20px }
+.rd b { display: block; font: 400 21px/1.2 var(--display) }
+.rd span { display: block; margin-top: 4px; color: var(--ink2); font-size: 15.5px }
+.rd .eg { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font: 400 15px/1.45 var(--read); color: var(--ink2) }
+.rd .eg mark { font-weight: 500; color: var(--ink) }
+
+/* Pricing */
+.prices { margin-top: 36px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr) minmax(0, 1fr); gap: 20px; align-items: stretch }
+.price { background: var(--sheet); border-radius: 26px; padding: 26px; box-shadow: var(--shadow); display: flex; flex-direction: column }
+.price.pro { outline: 3px solid var(--sun) }
+.price .ga { width: 72px; height: 72px; margin: -10px 0 0 -8px }
+.price h3 { font: 800 15px var(--ui); color: var(--ink3) }
+.price .amt { font: 400 44px/1 var(--display); margin-top: 6px } .price .amt small { font: 700 15px var(--ui); color: var(--ink3) }
+.price .or { margin-top: 6px; font-weight: 700; color: var(--ink2) }
+.price p.d { margin-top: 10px; color: var(--ink2); font-size: 15.5px }
+.price ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; font-size: 15.5px; flex: 1 }
+.price li { position: relative; padding-left: 26px }
+.price li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 7px; border-left: 2.5px solid var(--leaf); border-bottom: 2.5px solid var(--leaf); transform: rotate(-45deg) }
+.price .fill { flex: 1 }
+.price .btns { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px }
+.price .btn { justify-content: center; height: 48px; padding: 0 20px; font-size: 15.5px }
+.price .early { margin-top: 12px; font-size: 13.5px; color: var(--ink3); font-weight: 700 }
+.pshot { margin: 0; align-self: center }
+.pshot img { width: 100%; height: auto; display: block; border-radius: 20px; box-shadow: var(--shadow) }
+.pshot figcaption { margin-top: 10px; font-size: 13.5px; color: var(--ink3); text-align: center }
+.trial { margin-top: 24px; font-size: 17px; font-weight: 800 }
+.fine { margin-top: 8px; font-size: 14px; color: var(--ink3); max-width: 62rem }
+.fine small { font-size: 12.5px }
+
+/* Setup band */
+.install { background: var(--band); color: var(--bandFg); border-radius: 40px; padding: 64px clamp(22px, 5vw, 64px); margin-top: 20px }
+.install h2 { color: var(--bandFg) } .install .lead { color: color-mix(in srgb, var(--bandFg) 78%, transparent) }
+.install .kicker { color: color-mix(in srgb, var(--bandFg) 70%, transparent) }
+.isteps { margin-top: 36px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px }
+.istep { background: color-mix(in srgb, var(--bandFg) 7%, transparent); border: 1px solid color-mix(in srgb, var(--bandFg) 12%, transparent); border-radius: 24px; padding: 18px 18px 22px;
+  transition: transform .35s cubic-bezier(.22,1,.36,1), background-color .3s, border-color .3s }
+.istep .ga { width: 96px; height: 96px; display: block; margin: 0 auto }
+.istep h3 { font: 400 20px/1.25 var(--display); margin-top: 6px }
+.istep p { margin-top: 6px; font-size: 15px; color: color-mix(in srgb, var(--bandFg) 80%, transparent) }
+.istep.on { transform: translateY(-8px); background: color-mix(in srgb, var(--sun) 16%, transparent); border-color: var(--sun) }
+.install .rail { height: 4px; border-radius: 4px; margin-top: 22px; background: color-mix(in srgb, var(--bandFg) 12%, transparent); overflow: hidden }
+.install .rail i { display: block; height: 100%; width: 100%; background: var(--sun); border-radius: 4px; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.22,1,.36,1) }
+.priv { margin-top: 28px; display: grid; gap: 6px; font-size: 15.5px; color: color-mix(in srgb, var(--bandFg) 85%, transparent) }
+.priv p { display: flex; gap: 10px; align-items: baseline } .priv p::before { content: "●"; color: var(--sun); font-size: 10px }
+.install .acts { margin-top: 30px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center }
+.install .btn.ghost { color: var(--bandFg); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--bandFg) 25%, transparent) }
+.install .mob, .install .mob a { color: var(--bandFg) }
+@media (prefers-reduced-motion: no-preference) { .istep.on .ga { animation: hop .6s cubic-bezier(.22,1.4,.36,1) } @keyframes hop { 40% { transform: translateY(-12px) } } }
+@media (prefers-reduced-motion: reduce) { .istep, .install .rail i { transition: none } }
+
+/* FAQ */
+.faq { margin-top: 30px; max-width: 52rem }
+details { background: var(--sheet); border-radius: 18px; padding: 18px 22px; box-shadow: var(--shadow); margin-top: 12px }
+summary { font: 700 17px var(--ui); cursor: pointer; list-style: none } summary::-webkit-details-marker { display: none }
+summary::after { content: "+"; float: right; font-weight: 800; color: var(--ink3) } details[open] summary::after { content: "–" }
+details p { margin-top: 10px; color: var(--ink2) }
+
+/* Final */
+.final { padding-top: 40px }
+.fin { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center }
+.fin img { width: 100%; height: auto; display: block; border-radius: 28px; box-shadow: var(--shadow) }
+.fin .acts { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
+
+footer { margin-top: 60px; padding-block: 34px 56px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 14px 28px; font-size: 14.5px; color: var(--ink3); align-items: center }
+footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var(--ink) } footer .sp { margin-left: auto }
+
+/* After-download dialog + the "stuck?" bar */
+dialog.after { border: 0; padding: 0; border-radius: 24px; background: var(--sheet); color: var(--ink); box-shadow: var(--shadow);
+  width: min(580px, calc(100vw - 32px)); max-height: calc(100vh - 32px) }
+dialog.after::backdrop { background: rgba(23,19,14,.45) }
+dialog.after .in { padding: 30px 30px 26px }
+dialog.after h2 { font: 400 27px/1.15 var(--display); margin: 0 0 8px; outline: none; max-width: none }
+dialog.after .why { margin: 0 0 16px; color: var(--ink2); font-size: 15.5px; line-height: 1.55 }
+dialog.after .why q { color: var(--ink); font-weight: 700 }
+dialog.after ol { margin: 0 0 12px; padding-left: 22px; font-size: 15.5px; line-height: 1.55 }
+dialog.after li { margin: 0 0 6px }
+dialog.after li::marker { font-weight: 800 }
+dialog.after .tip { margin: 0 0 6px; font-size: 14px; color: var(--ink2) }
+dialog.after .pics { display: grid; grid-template-columns: 1fr 1.5fr; gap: 12px; align-items: center; margin: 16px 0 20px }
+dialog.after .pics img { width: 100%; height: auto; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line), 0 2px 8px rgba(0,0,0,.08) }
+dialog.after .acts { display: flex; gap: 10px; flex-wrap: wrap }
+dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
+@media (max-width: 520px) { dialog.after .pics { grid-template-columns: 1fr } dialog.after .pics img:first-child { max-width: 200px } dialog.after .in { padding: 24px 20px 20px } }
+#stuck { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 6px;
+  background: var(--ink); color: var(--paper); border-radius: 999px; padding: 6px 6px 6px 18px; font: 700 14.5px var(--ui); box-shadow: 0 10px 30px rgba(0,0,0,.25); max-width: calc(100vw - 24px) }
+#stuck[hidden] { display: none }
+#stuck button { border: 0; cursor: pointer; font: 800 14.5px var(--ui); border-radius: 999px; height: 36px }
+#stuck .open { background: var(--sun); color: var(--sunInk); padding: 0 14px; white-space: nowrap }
+#stuck .x { background: transparent; color: var(--paper); width: 36px; font-size: 18px; opacity: .75 }
 
 /* Cursor buddy */
 #buddy { position: fixed; left: 0; top: 0; width: 46px; height: 46px; pointer-events: none; z-index: 50; will-change: transform; display: none; transition: opacity .25s }
+#say { position: fixed; left: 0; top: 0; z-index: 51; pointer-events: none; background: var(--sun); color: var(--sunInk); font: 800 14px var(--ui); padding: 8px 12px; border-radius: 14px 14px 14px 4px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25); opacity: 0; transition: opacity .2s; white-space: nowrap }
+#say.on { opacity: 1 }
 @media (hover: hover) and (pointer: fine) { #buddy { display: block } }
-@media (prefers-reduced-motion: reduce) { #buddy { display: none !important } }
+@media (prefers-reduced-motion: reduce) { #buddy, #say { display: none !important } }
+@media (max-width: 600px) { #buddy, #say { display: none !important } }
+.btn.beckon { box-shadow: 0 6px 0 var(--sun2), 0 0 0 6px color-mix(in srgb, var(--sun) 35%, transparent) }
 
 /* GlanceAI motion */
 @keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-5px) } }
@@ -334,18 +284,19 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
   .ga-dot { animation: dot 1.2s infinite } .ga-dot1 { animation-delay: .2s } .ga-dot2 { animation-delay: .4s }
 }
 
+@media (max-width: 1080px) { .readers { grid-template-columns: repeat(2, minmax(0, 1fr)) } .cx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
 @media (max-width: 960px) {
-  .hero { grid-template-columns: minmax(0, 1fr) } .hero .bubble { left: 10px }
-  .sec-head, .flow { grid-template-columns: minmax(0, 1fr); gap: 28px }
-  .try { grid-template-columns: minmax(0, 1fr) } .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .readers { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-  .how, .safe { grid-template-columns: minmax(0, 1fr) } .feats { grid-template-columns: minmax(0, 1fr) }
-  .isteps { grid-template-columns: repeat(2, minmax(0, 1fr)) } .prices { grid-template-columns: minmax(0, 1fr) }
+  .hero { grid-template-columns: minmax(0, 1fr) }
+  .sec-head, .fin { grid-template-columns: minmax(0, 1fr); gap: 28px }
+  .try { grid-template-columns: minmax(0, 1fr) } .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) } .demo-note { grid-column: 1; margin-top: 0 }
+  .isteps { grid-template-columns: repeat(2, minmax(0, 1fr)) } .prices { grid-template-columns: minmax(0, 1fr) } .pshot { max-width: 460px }
 }
 @media (max-width: 640px) {
   nav .links { display: none } section { padding-block: 60px }
-  .readers { grid-template-columns: minmax(0, 1fr) } .isteps { grid-template-columns: minmax(0, 1fr) }
+  .readers, .cx-grid, .isteps { grid-template-columns: minmax(0, 1fr) }
   .page { padding: 28px 22px 40px } .install { border-radius: 28px } footer .sp { margin-left: 0 }
+  .hdemo .win { padding: 0 18px 20px } .hdemo .bar { margin: 0 -18px 18px } .hdemo .hpop { margin-left: 0 }
+  .hero .acts .btn { width: 100%; justify-content: center }
 }
 </style>
 </head>
@@ -357,73 +308,40 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 <div class="wrap">
   <nav class="top" aria-label="Main">
     <a class="brand" href="#top"><span class="ga" data-ga="idle"></span>Glance</a>
-    <div class="links"><a href="#compare">Why Glance</a><a href="#try">Try it</a><a href="#readers">Who it helps</a><a href="#pricing">Pricing</a><a href="install.html">Set up</a></div>
-    <a class="btn" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download</a>
+    <div class="links"><a href="#try">Try it</a><a href="#compare">Why Glance</a><a href="#pricing">Pricing</a><a href="#setup">Set up</a><a href="#faq">FAQ</a></div>
+    <a class="btn" data-short="Get the link" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download</a>
   </nav>
 
   <header class="hero" id="top">
     <div>
-      <h1><span class="say">Hi, I'm GlanceAI.</span>Stuck on a word? Tap <span class="key">⌥</span> and I'll explain it.</h1>
-      <p class="sub">Select any text on your Mac, in Chrome, a PDF or almost any app, then tap the Option key. I'll tell you what it means <em>right here, in this sentence</em>, in plain words, in about a fifth of a second.</p>
+      <h1><span class="say">Hi, I'm GlanceAI.</span>Stuck on a word? Tap <kbd class="opt" aria-label="Option"><span class="g" aria-hidden="true">⌥</span><span class="w" aria-hidden="true">option</span></kbd> and I'll explain&nbsp;it.</h1>
+      <p class="sub">A small Mac app. Select a word you don't understand, tap the Option key, and a card explains what it means <em>in that sentence</em>, in plain words. No new tab, no copy-paste.</p>
       <div class="acts">
         <a class="btn sun" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download for Mac</a>
-        <a class="btn ghost" href="#compare">Why not just ask AI?</a>
       </div>
-      <p class="meta">Free for 7 days · macOS 14+ · Apple silicon · <a href="install.html">5-minute setup, I'll walk you through it</a></p>
+      <p class="meta">Free to download · Every feature free for 7 days · For Macs with M1 or newer · <a href="install.html" style="white-space:nowrap">5-minute setup</a></p>
+      <p class="heads">New app from an independent developer, not in the App Store yet. The first time you open it, your Mac will ask you to confirm. Takes 30 seconds: <a href="install.html#s3">show me how</a>.</p>
     </div>
-    <figure>
-      <img src="img/scenes/10-everyone.jpg" width="1400" height="933" fetchpriority="high" alt="A diverse group of readers of all ages sitting on a giant open book, smiling up at GlanceAI, a small glowing yellow helper.">
-      <p class="bubble">Researchers, students, book lovers, lawyers… I help everyone who reads hard things.</p>
+    <figure class="hdemo" role="img" aria-label="Glance in action: in a PDF of the book Influence, the word reciprocation is selected, the Option key is tapped, and a card explains it: the social rule that makes people feel they must return favors.">
+      <div class="win">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Influence.pdf · page 18</span></div>
+        <p class="txt">One of the reasons <span class="sel">reciprocation</span> can be used so effectively as a device for gaining another’s compliance is its power.</p>
+        <div class="hpop">
+          <div class="ph"><span class="ga" data-ga="found"></span><b>reciprocation</b></div>
+          <p class="m">The social rule that makes people feel they must return favors.</p>
+          <p class="s"><b>In this sentence</b>a small favor first makes people say yes to a bigger request later.</p>
+        </div>
+      </div>
+      <ol class="hsteps" aria-hidden="true"><li class="h1">Select a word</li><li class="h2">Tap <span class="key">⌥</span> Option</li><li class="h3">Read the meaning</li></ol>
     </figure>
   </header>
 </div>
 
-
-<section id="compare" class="race" aria-labelledby="cmp-h">
-  <div class="wrap">
-    <div class="r-top">
-      <div>
-        <p class="kicker"><span class="ga" data-ga="glasses"></span>The question everyone asks</p>
-        <h2 id="cmp-h">Why Glance, if I already have AI?</h2>
-      </div>
-      <img class="r-winner" src="img/glanceai-winner.png" width="520" height="484" alt="GlanceAI holding a stopwatch and wearing a winner's ribbon.">
-    </div>
-    <div class="r-bar">
-      <span class="rb-words" role="group" aria-label="Pick a word"></span>
-      <span class="r-loop" id="raceLoop" aria-hidden="true"><i></i></span>
-    </div>
-    <p class="r-src" id="raceSrc"></p>
-    <p class="r-text" id="raceText"></p>
-    <div class="lanes" id="lanes" aria-live="polite"></div>
-    <div class="r-score" id="raceScore" aria-hidden="true"></div>
-    <div class="r-head r-after">
-      <img loading="lazy" src="img/scenes/11-why-glance.jpg" width="1400" height="933" alt="A student turns away from a grey storm of paper browser windows and chat bubbles toward GlanceAI, who points at the one word she was stuck on.">
-      <p class="lead">Because a search box and a chatbot can't see what you're reading. They give you the dictionary, or every meaning at once. I read your page, like a tutor sitting beside you, and tell you what it means right here.</p>
-    </div>
-    <p class="r-note">My answers are real, from the live Glance server. The search and chatbot lanes play the usual steps at a quick, typical pace, to show the kind of answer you get when the page isn't in front of them.</p>
-  </div>
-</section>
-
-<section id="flow" aria-labelledby="fl-h">
-  <div class="wrap flow">
-    <img loading="lazy" src="img/scenes/13-flow.jpg" width="1400" height="933" alt="A student reads inside a warm glowing bubble and taps one glowing key; GlanceAI pops up with the answer while grey browser tabs and chat bubbles wait outside, unable to get in.">
-    <div>
-      <p class="kicker"><span class="ga" data-ga="reading"></span>Stay in the flow</p>
-      <h2 id="fl-h">Don't leave your page to look up a word.</h2>
-      <p class="lead">Every lookup in a new tab pulls you out of what you were reading, and finding your place again takes a moment too. With me, you stay in your seat and in your thought. Tap one key, read the meaning, keep going.</p>
-      <div class="rows">
-        <div class="row"><b>Without Glance</b><p class="chips"><i>Copy</i><span class="g"><i class="arr">→</i><i>New tab</i></span><span class="g"><i class="arr">→</i><i>Type</i></span><span class="g"><i class="arr">→</i><i>Scroll</i></span><span class="g"><i class="arr">→</i><i>Find your place again</i></span></p></div>
-        <div class="row"><b>With Glance</b><p class="chips me"><i>Tap ⌥</i><span>and the meaning is right there</span></p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="try" aria-labelledby="try-h">
   <div class="wrap">
     <p class="kicker"><span class="ga" data-ga="hello"></span>Try me, no install needed</p>
-    <h2 id="try-h">Select any word. Tap <span class="key">⌥</span>. Meet me.</h2>
-    <p class="lead">Just like on your Mac: highlight any word or phrase below, then tap the Option key. No keyboard? Tap the little button that appears. Yellow words are the tricky ones.</p>
+    <h2 id="try-h">Select any word. Tap <span class="key">⌥</span>. See what happens.</h2>
+    <p class="lead">Just like on your Mac: highlight a word below, then tap the Option key. No keyboard? Tap the little button that appears, or a yellow word.</p>
     <div class="try">
       <div class="tabs" role="tablist" aria-label="Reading samples">
         <button class="tab" role="tab" aria-selected="true" data-t="exam">Biology notes</button>
@@ -432,98 +350,44 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
         <button class="tab" role="tab" aria-selected="false" data-t="paper">Research paper</button>
       </div>
       <div class="page" id="page" role="tabpanel" aria-live="polite"></div>
-      <p class="demo-note">These demo answers are written ahead of time for this page, so it works without the app. On your Mac, I write a fresh answer for anything you select, using the sentence and page around it.</p>
+      <p class="demo-note">These demo answers were written in advance. On your Mac, every answer is written fresh for your page.</p>
     </div>
   </div>
 </section>
 
-<section id="context" aria-labelledby="cx-h">
+<section id="compare" aria-labelledby="cx-h">
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="kicker"><span class="ga" data-ga="searching"></span>My superpower: context</p>
-        <h2 id="cx-h">Same word. Different page. I know the difference.</h2>
-        <p class="lead">A dictionary gives you every meaning and leaves you to guess. I read the sentence and the page you're on, then give you the one meaning that fits. Try a word that would trip up anyone.</p>
+        <p class="kicker"><span class="ga" data-ga="searching"></span>Why Glance</p>
+        <h2 id="cx-h">Why not just Google it or ask ChatGPT?</h2>
+        <p class="lead">They can't see your page, so they give you every meaning. Glance reads the sentence you're in and gives you the one that fits.</p>
       </div>
       <img loading="lazy" src="img/scenes/12-same-word.jpg" width="1400" height="933" alt="GlanceAI floats between two books, one growing a cornfield and one growing a circuit-board city, holding a corn kernel in one hand and a computer chip in the other.">
     </div>
-    <div class="cx-words" role="tablist" aria-label="Tricky words"></div>
-    <div class="cx-grid" id="cxGrid"></div>
-    <div class="speed" aria-label="Speed, measured on a real Mac">
-      <div><b data-to="0.011">0.011 s</b><span>the panel opens</span></div>
-      <div><b data-to="0.196">0.196 s</b><span>first words appear</span></div>
-      <div><b data-to="0.243">0.243 s</b><span>full answer, done</span></div>
-      <p>Measured on a MacBook (median of 99 real lookups). Faster than you can open a new tab, and you never lose your place.</p>
+    <div class="cx-grid" aria-label="The word cell on four different pages">
+      <div class="cx"><span class="where">Biology textbook</span><span class="sent">Every living thing is made of <mark>cells</mark>.</span><span class="ans"><span class="ga" data-ga="found"></span><p>The tiny building blocks that make up living things. Your body has trillions.</p></span></div>
+      <div class="cx"><span class="where">A crime novel</span><span class="sent">The prisoner paced his <mark>cell</mark> all night.</span><span class="ans"><span class="ga" data-ga="found"></span><p>A small locked room in a prison.</p></span></div>
+      <div class="cx"><span class="where">A spreadsheet guide</span><span class="sent">Type the price into <mark>cell</mark> B2.</span><span class="ans"><span class="ga" data-ga="found"></span><p>One box in a spreadsheet, where a row and a column meet.</p></span></div>
+      <div class="cx"><span class="where">A text message</span><span class="sent">Sorry, my <mark>cell</mark> died during the call.</span><span class="ans"><span class="ga" data-ga="found"></span><p>His mobile phone. The battery ran out.</p></span></div>
     </div>
+    <div class="rows">
+      <div class="row"><b>Without Glance</b><p class="chips"><i>Copy</i><span class="g"><i class="arr">→</i><i>New tab</i></span><span class="g"><i class="arr">→</i><i>Type</i></span><span class="g"><i class="arr">→</i><i>Scroll</i></span><span class="g"><i class="arr">→</i><i>Find your place again</i></span></p></div>
+      <div class="row"><b>With Glance</b><p class="chips me"><i>Tap ⌥</i><span>and the meaning is right there</span></p></div>
+    </div>
+    <p class="fast">The answer appears in about a quarter of a second.</p>
   </div>
 </section>
-
-<section id="how" aria-labelledby="how-h">
-  <div class="wrap">
-    <p class="kicker"><span class="ga" data-ga="thinking"></span>How it works</p>
-    <h2 id="how-h">Select it, tap ⌥, read the meaning</h2>
-    <div class="how">
-      <div class="step"><span class="n">1</span><span class="ga" data-ga="selectText"></span><h3>Select it</h3><p>Highlight a word or sentence anywhere: Chrome, Preview PDFs, Notes, Mail, most apps.</p></div>
-      <div class="step"><span class="n">2</span><span class="ga" data-ga="thinking"></span><h3>Tap <span class="key">⌥</span></h3><p>Press Option once, on its own. I read the sentence around it and think for a blink.</p></div>
-      <div class="step"><span class="n">3</span><span class="ga" data-ga="found"></span><h3>Got it</h3><p>The meaning appears next to your pointer in about 0.2 seconds. Press Esc and keep reading.</p></div>
-    </div>
-    <figure class="shot">
-      <picture>
-        <source srcset="img/popup-sentence-dark.png" media="(prefers-color-scheme: dark)">
-        <img loading="lazy" src="img/popup-sentence-light.png" width="760" height="604" alt="The real Glance popup: GlanceAI explains kernel as the core operating system software, then says what the sentence means in plain words.">
-      </picture>
-      <figcaption>The real popup. The meaning first, then what your sentence is saying, in plain words.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<div class="wrap">
-  <section class="install" id="setup" aria-labelledby="in-h">
-    <p class="kicker"><span class="ga" data-ga="installing"></span>Setup, together</p>
-    <h2 id="in-h">I'll walk you through setup. It takes about five minutes.</h2>
-    <p class="lead">You won't need an account or an API key. macOS asks a couple of questions the first time because I'm not from the App Store yet, and I'll be there for each one.</p>
-    <div class="isteps">
-      <div class="istep"><span class="ga" data-ga="installing"></span><h3>1. Download and drag</h3><p>Open Glance.dmg and drag me into Applications.</p></div>
-      <div class="istep"><span class="ga" data-ga="oops"></span><h3>2. "Open Anyway"</h3><p>macOS says it can't check me yet. Click Open Anyway in Privacy &amp; Security; you only do this once.</p></div>
-      <div class="istep"><span class="ga" data-ga="reading"></span><h3>3. Hand me my reading glasses</h3><p>One switch in Accessibility lets me see the text you select, only when you tap ⌥.</p></div>
-      <div class="istep"><span class="ga" data-ga="celebrating"></span><h3>4. Try your first word</h3><p>Select a word, tap <span class="key">⌥</span>. That's it, we're friends now.</p></div>
-    </div>
-    <div class="rail" aria-hidden="true"><i></i></div>
-    <div class="acts">
-      <a class="btn sun" id="dlSetup" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download for Mac</a>
-      <a class="btn ghost" href="install.html">Read the full setup guide</a>
-    </div>
-  </section>
-</div>
 
 <section id="readers" aria-labelledby="rd-h">
   <div class="wrap">
-    <p class="kicker"><span class="ga" data-ga="reading"></span>Who I help</p>
+    <p class="kicker"><span class="ga" data-ga="reading"></span>Who it's for</p>
     <h2 id="rd-h">Anyone who reads things that are hard to read</h2>
-    <p class="lead">Hover or tap a reader to see a word I explained for them.</p>
     <div class="readers">
-      <figure class="rd" tabindex="0" data-word="p-value" data-mean="How likely the result is just luck. Smaller number = more likely it’s real."><img loading="lazy" src="img/scenes/01-researcher.jpg" width="1400" height="933" alt="A researcher surrounded by towering research papers while GlanceAI lights up one phrase with a torch."><figcaption><b>Research papers</b><span>Jargon, statistics, methods sections. I light up the phrase you're stuck on.</span></figcaption></figure>
-      <figure class="rd" tabindex="0" data-word="mitochondria" data-mean="The cell’s power station. It turns food into energy."><img loading="lazy" src="img/scenes/02-exam-student.jpg" width="1400" height="933" alt="A student studying late under a mountain of textbooks, GlanceAI on his shoulder with a magnifying glass."><figcaption><b>Exam prep</b><span>Late nights, thick textbooks. I explain the formula without you losing your place.</span></figcaption></figure>
-      <figure class="rd" tabindex="0" data-word="ephemeral" data-mean="Lasting a very short time, like a soap bubble."><img loading="lazy" src="img/scenes/03-book-lover.jpg" width="1400" height="933" alt="An older man reading a novel in an armchair inside a giant book, GlanceAI pointing with a tiny dictionary."><figcaption><b>Books you love</b><span>Old words in great novels, without breaking the spell.</span></figcaption></figure>
-      <figure class="rd" tabindex="0" data-word="force majeure" data-mean="A huge event nobody could control, like a flood, that lets you off the contract."><img loading="lazy" src="img/scenes/04-lawyer.jpg" width="1400" height="933" alt="A lawyer in a maze of contract pages, GlanceAI drawing a glowing path out."><figcaption><b>Contracts and law</b><span>Clauses in plain words, so nothing slips past you.</span></figcaption></figure>
-      <figure class="rd" tabindex="0" data-word="idiopathic" data-mean="It means doctors don’t know the cause yet."><img loading="lazy" src="img/scenes/05-doctor.jpg" width="1400" height="933" alt="A doctor on a night shift, GlanceAI lighting up a medical term on his laptop."><figcaption><b>Medicine</b><span>Journals and reports, decoded on a tired night shift.</span></figcaption></figure>
-      <figure class="rd" tabindex="0" data-word="break the ice" data-mean="Say something friendly so everyone relaxes."><img loading="lazy" src="img/scenes/06-second-language.jpg" width="1400" height="933" alt="A young woman watching words fly off her screen like paper birds; GlanceAI catches one."><figcaption><b>English as a second language</b><span>Read in English with someone kind beside you.</span></figcaption></figure>
-      <figure class="rd" tabindex="0" data-word="idempotent" data-mean="Doing it twice gives the same result as doing it once."><img loading="lazy" src="img/scenes/07-developer.jpg" width="1400" height="933" alt="A developer sitting on a giant keyboard while GlanceAI surfs a mouse cursor."><figcaption><b>Technical docs</b><span>New acronyms every day. I keep up so you can.</span></figcaption></figure>
-      <figure class="rd" tabindex="0" data-word="deductible" data-mean="The part of the bill you pay yourself before insurance pays the rest."><img loading="lazy" src="img/scenes/08-family.jpg" width="1400" height="933" alt="A grandmother and grandson reading an insurance form together, helped by GlanceAI."><figcaption><b>Forms and letters</b><span>Insurance, taxes, official letters, for the whole family.</span></figcaption></figure>
-      <figure class="rd" tabindex="0" data-word="EBITDA" data-mean="Profit before interest, taxes and some accounting costs. Roughly: how much the business really earns."><img loading="lazy" src="img/scenes/09-finance.jpg" width="1400" height="933" alt="A finance professional with a pop-up skyline of charts; GlanceAI on top with a magnifying glass."><figcaption><b>Reports and finance</b><span>Annual reports and earnings calls, minus the guesswork.</span></figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section aria-labelledby="ft-h">
-  <div class="wrap">
-    <p class="kicker"><span class="ga" data-ga="weekly"></span>I remember for you</p>
-    <h2 id="ft-h">Every word you look up, saved where you found it</h2>
-    <div class="feats">
-      <div class="feat"><span class="ga" data-ga="reading"></span><div><h3>Notes by source</h3><p>Each page or PDF becomes a session with the words, meanings and sentences. Search everything later.</p></div></div>
-      <div class="feat"><span class="ga" data-ga="searching"></span><div><h3>Jump back to the sentence</h3><p>One click takes you back to the exact sentence on the web page or the right page of the PDF.</p></div></div>
-      <div class="feat"><span class="ga" data-ga="celebrating"></span><div><h3>Explain it deeper</h3><p>Want more? I'll go further, with an example, and save it under the word.</p></div></div>
-      <div class="feat"><span class="ga" data-ga="weekly"></span><div><h3>Your week in words</h3><p>A little recap card every week: what you read, the topics, your trickiest word.</p></div></div>
+      <figure class="rd"><img loading="lazy" src="img/scenes/02-exam-student.jpg" width="1400" height="933" alt="A student studying late under a mountain of textbooks, GlanceAI on his shoulder with a magnifying glass."><figcaption><b>Students and exam prep</b><span>Late nights, thick textbooks. Get the term without losing your place.</span><p class="eg"><mark>mitochondria</mark>: the cell’s power station. It turns food into energy.</p></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/01-researcher.jpg" width="1400" height="933" alt="A researcher surrounded by towering research papers while GlanceAI lights up one phrase with a torch."><figcaption><b>Research papers</b><span>Jargon, statistics and methods sections, in plain words.</span><p class="eg"><mark>p-value</mark>: how likely the result is just luck. Smaller means more likely it’s real.</p></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/06-second-language.jpg" width="1400" height="933" alt="A young woman watching words fly off her screen like paper birds; GlanceAI catches one."><figcaption><b>Reading in a second language</b><span>Idioms and tricky phrases, explained kindly.</span><p class="eg"><mark>break the ice</mark>: say something friendly so everyone relaxes.</p></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/08-family.jpg" width="1400" height="933" alt="A grandmother and grandson reading an insurance form together, helped by GlanceAI."><figcaption><b>Contracts and official letters</b><span>Leases, insurance and tax letters. Know what you’re agreeing to.</span><p class="eg"><mark>deductible</mark>: the part of the bill you pay yourself before insurance pays the rest.</p></figcaption></figure>
     </div>
   </div>
 </section>
@@ -531,31 +395,111 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
 <section id="pricing" aria-labelledby="pr-h">
   <div class="wrap">
     <p class="kicker"><span class="ga" data-ga="pro"></span>Pricing</p>
-    <h2 id="pr-h">Try everything free for 7 days</h2>
-    <p class="lead">Glance is in public beta. Paid plans open very soon; until then, Pro is free for early readers: email me and I'll send you a licence.</p>
+    <h2 id="pr-h">Explaining stays free. Pro helps you remember.</h2>
     <div class="prices">
-      <div class="price pro"><span class="ga" data-ga="pro"></span><h3>Glance Pro, yearly</h3><p class="amt">$40 <small>/ ₹2,499 a year</small></p><p>Everything: unlimited explanations, notes, jump back, explain deeper, weekly recap. About a third off monthly. Founding price, locked forever for the first 20.</p><a class="btn sun" href="mailto:maajidgull@gmail.com?subject=Glance%20beta%20licence">Email me for a free beta licence</a></div>
-      <div class="price"><span class="ga" data-ga="hello"></span><h3>Glance Pro, monthly</h3><p class="amt">$5 <small>/ ₹299 a month</small></p><p>Everything in Pro. Cancel any month from the app.</p><a class="btn" href="mailto:maajidgull@gmail.com?subject=Glance%20beta%20licence">Email me for a free beta licence</a></div>
-      <div class="price"><span class="ga" data-ga="sleeping"></span><h3>After the trial, free</h3><p class="amt">$0</p><p>Quick explanations keep working. Notes, jump back and explain deeper need Pro.</p><a class="btn ghost" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg">Download</a></div>
+      <div class="price">
+        <span class="ga" data-ga="hello"></span><h3>Free</h3>
+        <p class="amt">$0 <small>forever</small></p>
+        <p class="d">Unlimited explanations. No account.</p>
+        <div class="fill"></div>
+        <div class="btns"><a class="btn ghost" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download free</a></div>
+      </div>
+      <div class="price pro">
+        <span class="ga" data-ga="pro"></span><h3>Glance Pro</h3>
+        <p class="amt">$5 <small>a month</small></p>
+        <p class="or">or $40 a year (about a third off)</p>
+        <ul>
+          <li>Save every word you look up, sorted by what you were reading</li>
+          <li>Jump back to the exact sentence later</li>
+          <li>Ask for a deeper explanation with an example</li>
+          <li>A weekly recap of the words you learned</li>
+        </ul>
+        <div class="btns">
+          <a class="btn sun" href="https://checkout.dodopayments.com/buy/pdt_0NtQqKVfIt24KbxbUsySQ?quantity=1&redirect_url=https://majiddgull.github.io%2FGlanceAI%2Fthanks.html&showDiscounts=false">Get Pro yearly · $40</a>
+          <a class="btn" href="https://checkout.dodopayments.com/buy/pdt_0NtQqKcrmEMufJTSB6bkd?quantity=1&redirect_url=https://majiddgull.github.io%2FGlanceAI%2Fthanks.html&showDiscounts=false">Monthly · $5</a>
+        </div>
+        <p class="early">Early-supporter price: stays $40 a year for as long as you keep Pro.</p>
+      </div>
+      <figure class="pshot">
+        <img loading="lazy" src="img/pro-notes-light.png" width="780" height="720" alt="Glance's notes window: words looked up in the PDF Influence, each with its meaning and sentence, and buttons to open page 18 or explain deeper.">
+        <figcaption>Pro keeps your words by what you were reading.</figcaption>
+      </figure>
     </div>
-    <p class="fine">Prices include tax. Checkout by Dodo Payments shows rupees in India and dollars elsewhere. By buying you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. Full refund within 14 days of any charge (<a href="terms.html#refunds">refund policy</a>).</p>
+    <p class="trial">Every Pro feature is free for your first 7 days. No card needed.</p>
+    <p class="fine">Secure checkout. Full refund within 14 days, no questions asked (<a href="terms.html#refunds">refund policy</a>). Prices include tax. By buying you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. <small>In India, checkout shows ₹299 a month or ₹2,499 a year.</small></p>
   </div>
 </section>
 
-<section aria-labelledby="sf-h">
-  <div class="wrap">
-    <p class="kicker"><span class="ga" data-ga="permission"></span>Promise</p>
-    <h2 id="sf-h">I only look when you ask</h2>
-    <div class="safe">
-      <div><h3>Only your selection</h3><p>I read the text you selected and its sentence, at the moment you tap <span class="key">⌥</span>. Never your screen, never your keystrokes.</p></div>
-      <div><h3>Your notes stay home</h3><p>Everything I save lives on your Mac. My server passes your selection to the AI and keeps none of it. No account, no analytics, no ads.</p></div>
-      <div><h3>Honest about the warning</h3><p>macOS warns because I'm made by one independent developer, not yet in Apple's paid program. <a href="install.html#safe">Here's exactly what I do.</a></p></div>
+<div class="wrap">
+  <section class="install" id="setup" aria-labelledby="in-h">
+    <p class="kicker"><span class="ga" data-ga="installing"></span>Setup</p>
+    <h2 id="in-h">Set up in 4 steps, about five minutes</h2>
+    <p class="lead">No account, no sign-up.</p>
+    <div class="isteps">
+      <div class="istep"><span class="ga" data-ga="installing"></span><h3>1. Download and drag</h3><p>Open Glance.dmg and drag Glance into Applications. Then open it from Applications.</p></div>
+      <div class="istep"><span class="ga" data-ga="oops"></span><h3>2. Open Anyway</h3><p>Your Mac will say Apple couldn't verify Glance: click Done, not Move to Trash, then Open Anyway in System Settings → Privacy &amp; Security. Only once.</p></div>
+      <div class="istep"><span class="ga" data-ga="permission"></span><h3>3. Turn on one permission</h3><p>macOS asks you to allow Glance under Accessibility. Its wording says Glance wants to “control this computer”. That's Apple's standard wording for this switch. Glance only uses it to read the word you selected when you tap Option.</p></div>
+      <div class="istep"><span class="ga" data-ga="celebrating"></span><h3>4. Try your first word</h3><p>Select a word, tap <span class="key">⌥</span>. That's it.</p></div>
     </div>
-    <div style="margin-top:34px;max-width:52rem">
+    <div class="rail" aria-hidden="true"><i></i></div>
+    <div class="priv">
+      <p>Only the words you select are read, only when you tap Option.</p>
+      <p>Only the words you select are sent to write the explanation. Nothing is stored.</p>
+      <p>Notes stay on your Mac. No account, no ads, no tracking.</p>
+    </div>
+    <div class="acts">
+      <a class="btn sun" id="dlSetup" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download for Mac</a>
+      <a class="btn ghost" href="install.html">Read the full setup guide</a>
+    </div>
+  </section>
+</div>
+
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <p class="kicker"><span class="ga" data-ga="thinking"></span>Questions</p>
+    <h2 id="faq-h">Good questions</h2>
+    <div class="faq">
+      <details><summary>Why does my Mac say Apple couldn't verify Glance?</summary><p><b>What to do:</b> click <b>Done</b> (not Move to Trash), open <b>System Settings → Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> and confirm with your password or Touch ID. You only do this once. <a href="install.html#s3">Step-by-step with pictures</a>.</p><p><b>Why:</b> the full message says Apple could not verify “Glance” is free of malware that may harm your Mac or compromise your privacy. That's Apple's standard sentence for every app it hasn't checked itself. Glance is a new app from me, an independent developer, and it isn't in the App Store yet, so Apple hasn't checked it. It doesn't mean anything harmful was found. <a href="install.html#safe">Here's exactly what Glance does</a>.</p></details>
+      <details><summary>Where is the Option key?</summary><p>On a Mac keyboard it is next to the space bar, marked ⌥ or “option”. On some keyboards it says alt. Tap it once on its own; holding it with other keys won't trigger Glance.</p></details>
+      <details><summary>What happens after the 7 days?</summary><p>Glance keeps working for free: select a word, tap Option, read the meaning, with no limit. Saving your words, jumping back to the sentence, deeper explanations and the weekly recap need Pro.</p></details>
       <details><summary>Which apps does it work in?</summary><p>Chrome, Safari, Preview PDFs, Notes, Mail, Word and most apps where you can select text. A few apps (some games and remote desktops) don't share their text with macOS.</p></details>
-      <details><summary>Is it really 0.2 seconds?</summary><p>The panel appears instantly and the first words usually arrive in about 0.2 seconds; the full answer in about a quarter of a second on a normal connection.</p></details>
-      <details><summary>Do I need an account?</summary><p>No. You download it and it works. If you buy Pro, your licence key activates it on your Mac.</p></details>
-      <details><summary>Windows or iPhone?</summary><p>Mac first. iPhone and Windows are on the way. Tell me you want them: maajidgull@gmail.com</p></details>
+      <details><summary>Do I need an account?</summary><p>No. If you buy Pro, you'll get a key by email to unlock it.</p></details>
+      <details><summary>Windows or iPhone?</summary><p>Mac only for now. iPhone and Windows are on my list. Tell me you want them: readwithglance@gmail.com</p></details>
+    </div>
+  </div>
+</section>
+
+<dialog class="after" id="after" aria-labelledby="after-h">
+  <div class="in">
+    <h2 id="after-h" tabindex="-1" autofocus>Your download has started</h2>
+    <p class="why">One heads-up from me, the developer. The first time you open Glance, your Mac will say: <q>Apple could not verify “Glance” is free of malware that may harm your Mac or compromise your privacy.</q> Apple shows that exact sentence for every app it hasn't checked, and Glance isn't in the App Store yet. Here's how to open it:</p>
+    <ol>
+      <li>Open Glance.dmg and drag Glance onto the <b>Applications</b> folder. Then open Applications (in Finder's sidebar) and double-click Glance there.</li>
+      <li>When the warning appears, click <b>Done</b>, not Move to Trash.</li>
+      <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. macOS asks for your password or Touch ID and shows the warning one last time. This time click <b>Open Anyway</b>.</li>
+    </ol>
+    <p class="tip">Don't see Open Anyway? Double-click Glance in Applications again, click Done, then go straight back to Privacy &amp; Security.</p>
+    <p class="tip">Needs a Mac with an M1 chip or newer.</p>
+    <p class="tip">Made by Majid Gul. Questions or stuck? Message me on X at <a href="https://x.com/MajidGulll" rel="noopener">@MajidGulll</a> or email <a href="mailto:readwithglance@gmail.com">readwithglance@gmail.com</a>.</p>
+    <div class="pics">
+      <img src="img/gatekeeper.png" width="260" height="268" alt="The warning: “Glance” Not Opened, with Move to Trash and Done buttons. Click Done.">
+      <img src="img/open-anyway.png" width="480" height="180" alt="Privacy and Security in System Settings, with the Open Anyway button for Glance.">
+    </div>
+    <div class="acts">
+      <button class="btn sun" type="button" id="afterOk">Got it</button>
+      <a class="btn ghost" href="install.html#s3" target="_blank" rel="noopener">Full setup guide</a>
+    </div>
+  </div>
+</dialog>
+<div id="stuck" role="region" aria-label="Setup help" hidden><span>Stuck on the Apple warning?</span><button class="open" type="button">See the 3 steps</button><button class="x" type="button" aria-label="Dismiss">×</button></div>
+
+<section class="final" aria-labelledby="fin-h">
+  <div class="wrap fin">
+    <img loading="lazy" src="img/scenes/10-everyone.jpg" width="1400" height="933" alt="Readers of all ages sitting on a giant open book, smiling up at GlanceAI, a small glowing yellow helper.">
+    <div>
+      <h2 id="fin-h">Read anything. Understand it the first time.</h2>
+      <p class="lead">Free to download. Unlimited explanations. Mac only.</p>
+      <div class="acts"><a class="btn sun" href="https://github.com/MajiddGull/GlanceAI/releases/latest/download/Glance.dmg"><svg><use href="#dl"/></svg>Download for Mac, free</a></div>
     </div>
   </div>
 </section>
@@ -564,18 +508,50 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
   <footer>
     <a class="brand" href="#top" style="font-size:16px"><span class="ga" data-ga="idle" style="width:30px;height:30px"></span>Glance</a>
     <a href="install.html">Set up</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="terms.html#refunds">Refunds</a>
-    <span>maajidgull@gmail.com</span>
-    <span class="sp">Made for people who read hard things</span>
+    <a href="mailto:readwithglance@gmail.com">readwithglance@gmail.com</a>
+    <span class="sp">Made by Majid Gul · <a href="https://x.com/MajidGulll" rel="noopener">@MajidGulll</a></span>
   </footer>
 </div>
 
 <script src="js/glanceai.js"></script>
+<script>
+// Phones and tablets can't install a Mac app: turn every Glance.dmg button into "send me the link".
+// Nothing is logged, stored or sent. The page address only goes to the visitor's own share sheet, clipboard or mail app.
+(function () {
+  var ua = navigator.userAgent;
+  var MOBILE = /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  window.GLANCE_MOBILE = MOBILE;
+  if (!MOBILE) return;
+  document.documentElement.classList.add('is-mobile');
+  var url = location.origin + location.pathname;
+  var mail = 'mailto:?subject=' + encodeURIComponent('Glance for my Mac') + '&body=' + encodeURIComponent('Download Glance on my Mac: ' + url);
+  document.querySelectorAll('a[href$="Glance.dmg"]').forEach(function (a) {
+    var label = a.dataset.short || 'Send me the link for my Mac';
+    a.innerHTML = label; a.setAttribute('role', 'button');
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (navigator.share) { navigator.share({ title: 'Glance', url: url }).catch(function () {}); return; }
+      var done = function () { a.textContent = 'Link copied'; setTimeout(function () { a.textContent = label }, 2200) };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { a.textContent = url });
+      else a.textContent = url;
+    });
+    if (a.closest('nav')) return;
+    var host = a.closest('.acts, .btns') || a.parentNode;
+    if (host.parentNode.querySelector(':scope > .mob') || host.querySelector('.mob')) return;
+    var p = document.createElement('p'); p.className = 'mob';
+    p.innerHTML = 'Glance is a Mac app. Open this page on your Mac to download it. <a href="' + mail + '">Email it to me</a>';
+    host.insertAdjacentElement('afterend', p);
+  });
+})();
+</script>
 <script>
 (function () {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Draw every GlanceAI on the page.
   let n = 0;
   document.querySelectorAll('[data-ga]').forEach(el => { el.innerHTML = GlanceAI.svg({ state: el.dataset.ga, size: '100%', id: 'p' + (n++) }) });
+  window.flyTo = () => {};
+  const flyTo = (x, y) => window.flyTo(x, y);
 
   // ---------- Try me: works like the app ----------
   // Every meaningful word in each sample has a simple, sentence-aware explanation.
@@ -714,11 +690,11 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
     if (pop) pop.remove();
     const [term, meaning, dict] = lookup(text);
     const shown = text.trim().length < 40 ? text.trim() : term;
-    pop = document.createElement('div'); pop.className = 'gpop in'; pop.dataset.text = text; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'GlanceAI explanation');
+    pop = document.createElement('div'); pop.className = 'gpop in'; pop.dataset.text = text; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Glance explanation');
     pop.innerHTML = `<button class="close" aria-label="Close">×</button><div class="gh"><span class="ga">${GlanceAI.svg({ state: 'thinking', size: 44, id: 'pp' })}</span><span class="hw">${esc(shown)}</span></div>
       <p class="body" aria-live="polite"><span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span></p>
       <p class="dict" hidden></p>
-      <div class="foot"><span class="src">○ ${esc(S[cur].src)}</span><button class="ask" type="button">Ask ChatGPT ↗</button><button class="cp" type="button">Copy</button><span class="t"></span></div>`;
+      <div class="foot"><span class="src">○ ${esc(S[cur].src)}</span><button class="cp" type="button">Copy</button><span class="t"></span></div>`;
     page.appendChild(pop); place(pop, rect);
     pop.querySelector('.close').onclick = closePop;
     flyTo(rect.right, rect.top);
@@ -733,238 +709,29 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
       tick();
     }, RM ? 0 : 170);
     pop.querySelector('.cp').onclick = e => { navigator.clipboard && navigator.clipboard.writeText(shown + ': ' + meaning); e.target.textContent = 'Copied' };
-    pop.querySelector('.ask').onclick = () => open('https://chatgpt.com/?prompt=' + encodeURIComponent('Explain "' + shown + '" in this sentence: ' + S[cur].text.replace(/[\[\]]/g, '')), '_blank', 'noopener');
   }
   // Option-tap, exactly like the app: Option pressed and released alone, quickly.
-  let altAt = 0, altClean = false;
+  let altAt = 0, altClean = false, chipT = 0;
   addEventListener('keydown', e => { if (e.key === 'Alt') { altAt = performance.now(); altClean = true } else altClean = false });
   addEventListener('keyup', e => { if (e.key === 'Alt' && altClean && performance.now() - altAt < 400) { const s = selRect(); if (s && s.text.trim()) { e.preventDefault(); explain(s.text, s.rect) } } });
-  document.addEventListener('selectionchange', () => { clearTimeout(window.__chipT); window.__chipT = setTimeout(showChip, 160) });
+  document.addEventListener('selectionchange', () => { clearTimeout(chipT); chipT = setTimeout(showChip, 160) });
   addEventListener('keydown', e => { if (e.key === 'Escape') closePop() });
   tabs.forEach(t => t.addEventListener('click', () => { tabs.forEach(x => x.setAttribute('aria-selected', String(x === t))); render(t.dataset.t) }));
   render('exam');
 
-
-  // ---------- Context: the same word, different pages ----------
-  // Race: one word, three ways to look it up. Glance answers are real server outputs.
-  const RACE = {
-    reciprocation: {
-      src: 'Influence: The Psychology of Persuasion (PDF)',
-      text: 'One of the reasons [reciprocation] can be used so effectively as a device for gaining another’s compliance is its power.',
-      dict: ['re·cip·ro·ca·tion', 'noun', 'The practice of exchanging things with others for mutual benefit, especially trade privileges between countries.'],
-      chat: 'Reciprocation can mean different things depending on the context. <b>In social psychology</b>, it’s returning a favor or kindness. <b>In trade and diplomacy</b>, it’s countries granting each other equal privileges. <b>In mechanics</b>, it’s back-and-forth motion, as in an engine. <b>In biology</b>, it’s a mutual exchange between organisms. If you share the passage, I can tell you which one applies.',
-      me: ['Reciprocation is the social rule that makes people feel obligated to return favors or gifts they have received.', 'Giving someone a small favor first makes them feel they must say yes to your bigger request later.'],
-      bad: 'Trade between countries?'
-    },
-    moment: {
-      src: 'ENGR 2010 Statics, Lecture 4 (PDF)',
-      text: 'The [moment] of a force about point A equals the magnitude of the force times the perpendicular distance from A to the force’s line of action.',
-      dict: ['mo·ment', 'noun', 'A very brief period of time.'],
-      chat: '“Moment” has several meanings. <b>Time:</b> a very short period, as in “wait a moment.” <b>Importance:</b> “a decision of great moment.” <b>Physics:</b> the turning effect of a force, also called torque. <b>Statistics:</b> a measure of a distribution’s shape, like the mean or variance. Let me know the context and I can explain further.',
-      me: ['A measure of how much a force tries to twist an object around a specific point.', 'The twisting effect a force creates around point A depends on its strength and distance.'],
-      bad: 'A short time?'
-    },
-    consideration: {
-      src: 'Services Agreement, clause 12 (PDF)',
-      text: 'This Agreement may be amended only in writing, and no amendment shall be binding without new [consideration].',
-      dict: ['con·sid·er·a·tion', 'noun', 'Careful thought, typically over a period of time.'],
-      chat: '“Consideration” can mean a few things. <b>Careful thought:</b> “after much consideration.” <b>Thoughtfulness:</b> care for other people’s feelings. <b>In law:</b> something of value exchanged to make a contract binding. <b>Payment:</b> a fee or reward for a service. Which sense do you mean? Share the sentence and I’ll narrow it down.',
-      me: ['Something of value exchanged between both sides to make the contract change legally enforceable.', 'A contract change only counts if both sides give something new in return.'],
-      bad: 'Careful thought?'
-    }
-  };
-  const lanesEl = document.getElementById('lanes'), raceText = document.getElementById('raceText'), raceSrc = document.getElementById('raceSrc');
-  const raceScore = document.getElementById('raceScore'), raceLoop = document.querySelector('#raceLoop i'), rbWords = document.querySelector('.rb-words');
-  let raceVisible = false, racePending = false;
-  const word = t => t.match(/\[([^\]]+)\]/)[1];
-  let raceWord = 'reciprocation', raceRun = 0;
-  const search = '<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 9.5 13 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-  function raceRender() {
-    const c = RACE[raceWord], w = word(c.text);
-    rbWords.querySelectorAll('.word').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.w === raceWord)));
-    raceSrc.textContent = c.src;
-    raceText.innerHTML = esc(c.text).replace(/\[([^\]]+)\]/, '<mark>$1</mark>');
-    lanesEl.innerHTML =
-      `<article class="lane" data-l="s"><header><h3>Web search</h3><span class="clock">0.0 s</span></header>` +
-      `<p class="steps"><i>New tab</i><i>Type</i><i>Results</i><i>Read</i></p>` +
-      `<div class="screen"><div class="bar">${search}<span class="q"></span><span class="caret"></span></div><div class="load"></div>` +
-      `<div class="res"><span class="w">${esc(c.dict[0])}</span><small>${c.dict[1]}</small><p class="def">${esc(c.dict[2])}</p><div class="ghost"></div><div class="ghost"></div></div></div>` +
-      `<p class="verdict"><span class="stamp">Wrong meaning</span><span class="why"></span></p></article>` +
-      `<article class="lane" data-l="c"><header><h3>Chatbot</h3><span class="clock">0.0 s</span></header>` +
-      `<p class="steps"><i>Copy</i><i>Switch apps</i><i>Paste</i><i>Read</i></p>` +
-      `<div class="screen"><div class="chat"><p class="you">what does ${esc(w)} mean?</p><div class="bot"></div></div><div class="fade"></div></div>` +
-      `<p class="verdict"><span class="stamp">Every meaning</span><span class="why"></span></p></article>` +
-      `<article class="lane me" data-l="g"><header><h3><span class="ga">${GlanceAI.svg({ state: 'idle', size: 34, id: 'rl' })}</span>Glance</h3><span class="clock">0.0 s</span></header>` +
-      `<p class="steps"><i>Select</i><i>Tap ⌥</i></p>` +
-      `<div class="screen"><p class="page">${esc(c.text).replace(/\[([^\]]+)\]/, '<mark>$1</mark>')}</p><span class="tap"><span class="key">⌥</span></span>` +
-      `<div class="gpopx"><div class="hd"><span class="ga">${GlanceAI.svg({ state: 'thinking', size: 38, id: 'rp' })}</span>${esc(w)}</div><p class="m"></p></div></div>` +
-      `<p class="verdict"><span class="stamp">Right meaning</span><span class="why"></span></p></article>`;
-    raceScore.classList.remove('in'); raceScore.innerHTML = '';
-  }
-  function raceFinal() {   // reduced motion: show the finished race without animating
-    const c = RACE[raceWord];
-    const L = k => lanesEl.querySelector(`[data-l="${k}"]`);
-    ['s', 'c', 'g'].forEach(k => { L(k).classList.add('done'); L(k).querySelectorAll('.steps i').forEach(i => i.classList.add('ok')); L(k).querySelector('.verdict').classList.add('in') });
-    L('s').querySelector('.q').textContent = word(c.text) + ' meaning'; L('s').querySelector('.res').classList.add('in');
-    L('c').querySelector('.you').classList.add('in'); L('c').querySelector('.bot').innerHTML = c.chat;
-    L('g').querySelector('mark').classList.add('sel'); L('g').querySelector('.gpopx').classList.add('in');
-    L('g').querySelector('.gpopx .ga').innerHTML = GlanceAI.svg({ state: 'found', size: 38, id: 'rpf' });
-    L('g').querySelector('.m').innerHTML = `${esc(c.me[0])}<br><br><em>In this sentence</em>${esc(c.me[1])}`;
-    L('s').querySelector('.clock').textContent = '~6 s'; L('c').querySelector('.clock').textContent = '~9 s'; L('g').querySelector('.clock').textContent = '0.3 s';
-    L('s').querySelector('.why').textContent = c.bad; L('c').querySelector('.why').textContent = 'You still pick.'; L('g').querySelector('.why').textContent = 'Same page.';
-    score(6, 9);
-  }
-  function score(sT, cT) {
-    raceScore.innerHTML = `<div><b>${sT.toFixed(1)} s</b>and the wrong meaning</div><div><b>${cT.toFixed(1)} s</b>and a list to choose from</div><div class="me"><b>0.3 s</b>the meaning in your sentence</div>`;
-    raceScore.classList.add('in');
-  }
-  function race() {
-    const run = ++raceRun, c = RACE[raceWord], w = word(c.text);
-    racePending = false; raceLoop.getAnimations().forEach(a => a.cancel());
-    raceRender();
-    if (RM) { raceFinal(); return }
-    const L = k => lanesEl.querySelector(`[data-l="${k}"]`);
-    const at = (ms, f) => setTimeout(() => { if (run === raceRun) f() }, ms);
-    const step = (k, n) => L(k).querySelectorAll('.steps i').forEach((i, j) => { i.classList.toggle('ok', j < n); i.classList.toggle('on', j === n) });
-    const t0 = performance.now(), live = { s: true, c: true, g: true };
-    const tick = () => { if (run !== raceRun) return;
-      const t = (performance.now() - t0) / 1000;
-      ['s', 'c', 'g'].forEach(k => { if (live[k]) L(k).querySelector('.clock').textContent = t.toFixed(1) + ' s' });
-      if (live.s || live.c || live.g) requestAnimationFrame(tick) };
-    requestAnimationFrame(tick);
-    const stop = (k, label, why) => { live[k] = false; const el = L(k); el.classList.add('done'); el.querySelector('.clock').textContent = label;
-      step(k, 99); el.querySelector('.why').textContent = why; el.querySelector('.verdict').classList.add('in') };
-
-    // Glance: select, tap ⌥, answer. Finishes while the others are still on step one.
-    const g = L('g');
-    step('g', 0); g.querySelector('mark').classList.add('sel');
-    at(120, () => { step('g', 1); g.querySelector('.tap').classList.add('in', 'press') });
-    at(240, () => { g.querySelector('.tap').classList.remove('press'); g.querySelector('.gpopx').classList.add('in') });
-    at(330, () => {
-      g.querySelector('.gpopx .ga').innerHTML = GlanceAI.svg({ state: 'found', size: 38, id: 'rpf' });
-      g.querySelector('.m').innerHTML = `${esc(c.me[0])}<br><br><em>In this sentence</em>${esc(c.me[1])}`;
-      stop('g', '0.3 s', 'Same page.');
-      g.querySelector('h3 .ga').innerHTML = GlanceAI.svg({ state: 'celebrating', size: 34, id: 'rlc' });
-    });
-    at(2200, () => { g.querySelector('h3 .ga').innerHTML = GlanceAI.svg({ state: 'reading', size: 34, id: 'rlr' }) });
-
-    // Web search: new tab, type the query, load, read the top result.
-    const sl = L('s'), q = sl.querySelector('.q'), query = w + ' meaning';
-    step('s', 0);
-    for (let i = 1; i <= query.length; i++) at(700 + i * 85, () => { if (i === 1) step('s', 1); q.textContent = query.slice(0, i) });
-    const typed = 700 + query.length * 85;
-    at(typed + 250, () => { step('s', 2); const ld = sl.querySelector('.load'); ld.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)', opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-out', fill: 'forwards' }) });
-    at(typed + 1200, () => { step('s', 3); sl.querySelector('.res').classList.add('in'); sl.querySelector('.caret').style.visibility = 'hidden' });
-    at(typed + 2700, () => stop('s', ((typed + 2700) / 1000).toFixed(1) + ' s', c.bad));
-
-    // Chatbot: copy, switch apps, paste the question, then a long answer streams in.
-    const cl = L('c'), bot = cl.querySelector('.bot');
-    step('c', 0);
-    at(900, () => step('c', 1));
-    at(1900, () => { step('c', 2); cl.querySelector('.you').classList.add('in') });
-    at(2500, () => { step('c', 3); bot.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>' });
-    const words = c.chat.split(' ');
-    const streamAt = 3700;
-    words.forEach((_, i) => at(streamAt + i * 70, () => { bot.innerHTML = words.slice(0, i + 1).join(' ') }));
-    const chatEnd = streamAt + words.length * 70 + 600;
-    at(chatEnd, () => { stop('c', (chatEnd / 1000).toFixed(1) + ' s', 'You still pick.'); score((typed + 2700) / 1000, chatEnd / 1000) });
-    // Loop: hold the result for a moment, then race the next word. Waits while the section is off screen.
-    const HOLD = 4200;
-    at(chatEnd, () => raceLoop.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: HOLD, easing: 'linear', fill: 'forwards' }));
-    at(chatEnd + HOLD, () => {
-      const keys = Object.keys(RACE);
-      raceWord = keys[(keys.indexOf(raceWord) + 1) % keys.length];
-      if (raceVisible) race(); else racePending = true;
-    });
-  }
-  rbWords.innerHTML = Object.keys(RACE).map(w => `<button class="word" type="button" aria-pressed="false" data-w="${w}">${w}</button>`).join('');
-  rbWords.querySelectorAll('.word').forEach(b => b.addEventListener('click', () => { raceWord = b.dataset.w; race() }));
-  raceRender();
-  if (RM) raceFinal();
-  else {
-    let started = false;
-    new IntersectionObserver(es => es.forEach(e => {
-      raceVisible = e.isIntersecting;
-      if (raceVisible && (!started || racePending)) { started = true; race() }
-    }), { threshold: .25 }).observe(lanesEl);
-  }
-  const CX = {
-    cell: [
-      ['Biology textbook', 'Every living thing is made of [cells].', 'The tiny building blocks that make up living things. Your body has trillions.'],
-      ['A crime novel', 'The prisoner paced his [cell] all night.', 'A small locked room in a prison.'],
-      ['A spreadsheet guide', 'Type the price into [cell] B2.', 'One box in a spreadsheet, where a row and a column meet.'],
-      ['A text message', 'Sorry, my [cell] died during the call.', 'His mobile phone. The battery ran out.'],
-    ],
-    bank: [
-      ['A travel blog', 'We had a picnic on the river [bank].', 'The grassy edge of the river.'],
-      ['An email from support', 'Your [bank] has frozen the card.', 'The company that keeps your money.'],
-      ['A flying manual', 'To turn, the pilot will [bank] the plane left.', 'Tilt the plane to one side so it curves around.'],
-    ],
-    mean: [
-      ['A statistics class', 'The [mean] score on the test was 72.', 'The average: add up all the scores, then divide by how many there are.'],
-      ['A parenting article', 'Kids can be [mean] when they feel left out.', 'Unkind, hurtful.'],
-      ['A weather report', 'This storm could [mean] the market is closed tomorrow.', 'Probably lead to; be a sign that.'],
-    ],
-    consideration: [
-      ['A sales contract', 'In [consideration] of $10, the seller gives up all rights.', 'What each side gives to make the deal real. Here, it’s the $10 payment.'],
-      ['A job application', 'Thank you for your [consideration].', 'For taking the time to think about my application.'],
-      ['A parenting book', 'Show [consideration] for others on the bus.', 'Thoughtfulness: think about how others feel.'],
-    ],
-    kernel: [
-      ['A computer manual', 'After the update, the [kernel] crashed.', 'The heart of the computer’s system, the part that runs everything else. When it crashes, the whole computer stops.'],
-      ['A farming guide', 'Each corn [kernel] can grow a new plant.', 'A single seed of corn.'],
-      ['A detective story', 'There was a [kernel] of truth in his lie.', 'A small but real part.'],
-    ],
-  };
-  const cxWords = document.querySelector('.cx-words'), cxGrid = document.getElementById('cxGrid');
-  function cxRender(word) {
-    cxWords.querySelectorAll('.cx-w').forEach(b => b.setAttribute('aria-selected', String(b.dataset.w === word)));
-    cxGrid.innerHTML = CX[word].map((c, i) => `<button class="cx" type="button" data-i="${i}"><span class="where">${c[0]}</span><span class="sent">${esc(c[1]).replace(/\[([^\]]+)\]/, '<mark>$1</mark>')}</span><span class="ans"><span class="ga">${GlanceAI.svg({ state: 'idle', size: 44, id: 'cx' + i })}</span><span><p class="wait">Click to ask me</p></span></span></button>`).join('');
-    cxGrid.querySelectorAll('.cx').forEach(b => b.addEventListener('click', () => cxAnswer(b, CX[word][+b.dataset.i])));
-  }
-  function cxAnswer(btn, c) {
-    if (btn.classList.contains('done')) return;
-    const ga = btn.querySelector('.ans .ga'), out = btn.querySelector('.ans > span:last-child');
-    ga.innerHTML = GlanceAI.svg({ state: 'thinking', size: 44, id: 'cxt' + btn.dataset.i });
-    out.innerHTML = '<p class="wait">Reading the sentence…</p>';
-    const r = btn.querySelector('mark').getBoundingClientRect(); flyTo(r.right, r.top);
-    const t0 = performance.now();
-    setTimeout(() => {
-      ga.innerHTML = GlanceAI.svg({ state: 'found', size: 44, id: 'cxf' + btn.dataset.i });
-      out.innerHTML = `<p>${c[2]}</p><span class="t">${((performance.now() - t0) / 1000).toFixed(2)} s · fits this sentence</span>`;
-      btn.classList.add('done');
-    }, RM ? 0 : 190);
-  }
-  cxWords.innerHTML = Object.keys(CX).map(w => `<button class="cx-w" role="tab" data-w="${w}">${w}</button>`).join('');
-  cxWords.querySelectorAll('.cx-w').forEach(b => b.addEventListener('click', () => cxRender(b.dataset.w)));
-  cxRender('cell');
-
-  // Speed numbers count up once, when seen.
-  const speed = document.querySelector('.speed');
-  new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting || RM) return; o.disconnect();
-    speed.querySelectorAll('b[data-to]').forEach(b => { const to = +b.dataset.to, t0 = performance.now();
-      (function f(t) { const p = Math.min(1, (t - t0) / 900); b.textContent = (to * (1 - Math.pow(1 - p, 3))).toFixed(3) + ' s'; if (p < 1) requestAnimationFrame(f) })(t0) }) }), { threshold: .5 }).observe(speed);
-
-  // ---------- Who I help: hover or tap a reader ----------
-  document.querySelectorAll('.rd[data-word]').forEach((f, i) => {
-    const ex = document.createElement('div'); ex.className = 'ex'; ex.setAttribute('aria-hidden', 'true');
-    ex.innerHTML = `<span class="ga">${GlanceAI.svg({ state: 'found', size: 46, id: 'rd' + i })}</span><div><b>${f.dataset.word}</b><span>${f.dataset.mean}</span></div>`;
-    f.appendChild(ex);
-    f.setAttribute('aria-label', f.querySelector('b').textContent + '. ' + f.dataset.word + ': ' + f.dataset.mean);
-    f.addEventListener('click', () => { const on = !f.classList.contains('on'); document.querySelectorAll('.rd.on').forEach(x => x.classList.remove('on')); f.classList.toggle('on', on) });
-  });
-
   // ---------- Setup: steps light up in turn ----------
   const steps = [...document.querySelectorAll('.istep')], rail = document.querySelector('.install .rail i');
-  let si = 0, stepTimer = null;
-  function lightStep() { steps.forEach((s, k) => s.classList.toggle('on', k === si)); rail.style.transform = 'scaleX(' + ((si + 1) / steps.length) + ')'; si = (si + 1) % steps.length }
   const setup = document.getElementById('setup'), dl = document.getElementById('dlSetup');
-  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !stepTimer) { lightStep(); stepTimer = setInterval(lightStep, 2200) } else if (!e.isIntersecting && stepTimer) { clearInterval(stepTimer); stepTimer = null } }), { threshold: .35 }).observe(setup);
+  if (setup && rail && steps.length && !RM) {
+    let si = 0, stepTimer = null;
+    const lightStep = () => { steps.forEach((s, k) => s.classList.toggle('on', k === si)); rail.style.transform = 'scaleX(' + ((si + 1) / steps.length) + ')'; si = (si + 1) % steps.length };
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !stepTimer) { lightStep(); stepTimer = setInterval(lightStep, 2600) } else if (!e.isIntersecting && stepTimer) { clearInterval(stepTimer); stepTimer = null } }), { threshold: .35 }).observe(setup);
+  } else if (rail) rail.style.transform = 'scaleX(1)';
 
-  // ---------- Cursor buddy ----------
+  // ---------- Cursor buddy (mouse only, wide screens, motion allowed) ----------
   const buddy = document.getElementById('buddy'), say = document.getElementById('say');
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches && !RM;
-  if (!fine) { window.flyTo = () => {}; return }
+  const fine = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 601px)').matches && !RM && !window.GLANCE_MOBILE;
+  if (!fine || !buddy || !say || !setup || !dl) return;
   let state = 'idle', svg;
   function setState(st) { if (st === state && svg) return; state = st; buddy.innerHTML = GlanceAI.svg({ state: st, size: 46, id: 'buddy' }); svg = buddy.querySelector('svg') }
   setState('idle');
@@ -987,7 +754,7 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
     const inSetup = my > sr.top && my < sr.bottom && mx > sr.left && mx < sr.right;
     const overBtn = mx > br.left - 6 && mx < br.right + 6 && my > br.top - 6 && my < br.bottom + 6;
     if (tx !== null && t < tUntil) { gx = tx - 10; gy = ty - 42; k = .14 }
-    else if (t < tearsUntil) { talk = 'Pretty please\u2026 let me see your selection?'; setState('permission') }
+    else if (t < tearsUntil) { talk = 'Psst… I’m free to try. Download me?'; setState('hello') }
     else if (overBtn) { gx = br.right - 8; gy = br.top - 48; k = .16; talk = 'Yay! Let’s go!'; setState('celebrating') }
     else if (inSetup && br.top < innerHeight && br.bottom > 0) {
       gx = br.right + 14; gy = br.top - 14; k = .07;
@@ -1001,7 +768,21 @@ footer a { text-decoration: none; font-weight: 700 } footer a:hover { color: var
     if (svg) GlanceAI.look(svg, Math.max(-1, Math.min(1, (inSetup ? (br.left - bx) / 200 : vx / 12))), Math.max(-1, Math.min(1, inSetup ? (br.top - by) / 200 : vy / 12)));
     requestAnimationFrame(loop);
   })(0);
-  function flyTo(x, y) { window.flyTo(x, y) }
+})();
+</script>
+<script>
+// After a download starts: how to get past the Apple warning. Desktop only; closes only with its buttons or Esc.
+(() => {
+  const d = document.getElementById('after'), bar = document.getElementById('stuck');
+  if (!d || !d.showModal || window.GLANCE_MOBILE) return;
+  const open = () => { if (bar) bar.hidden = true; if (!d.open) d.showModal() };
+  document.querySelectorAll('a[href$="Glance.dmg"]').forEach(a => a.addEventListener('click', () => setTimeout(open, 400)));
+  const ok = document.getElementById('afterOk'); if (ok) ok.addEventListener('click', () => d.close());
+  d.addEventListener('close', () => { if (bar && !bar.dataset.dismissed) bar.hidden = false });
+  if (bar) {
+    bar.querySelector('.open').addEventListener('click', open);
+    bar.querySelector('.x').addEventListener('click', () => { bar.hidden = true; bar.dataset.dismissed = '1' });
+  }
 })();
 </script>
 </body>
