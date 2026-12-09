@@ -1,5 +1,5 @@
 // Cookie-free visit counter. Sends only: the page path, the referring site's domain, an outreach
-// tag from ?ref= (letters, numbers, - and _), whether a download or buy button was clicked,
+// tag from ?ref= (letters, numbers, - and _), whether a download, buy or "Send to my Mac" button was clicked,
 // and whether the launch video was played.
 // No cookies and no IP kept. Nothing is stored on visitors' devices, except the owner's opt-out switch below.
 // Not loaded on the thank-you page.
@@ -22,13 +22,14 @@
       else fetch(E, { method: 'POST', body: body, keepalive: true, mode: 'no-cors' });
     };
     send('view');
+    window.glanceSend = send;  // used by send.js
     if (src) document.querySelectorAll('a[href$="workers.dev/dl"]').forEach(function (a) { a.href += '?s=' + src; });
     var played = false;
     document.addEventListener('play', function (e) { if (!played && e.target.classList && e.target.classList.contains('lvid')) { played = true; send('play'); } }, true);
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
-      if (/Glance\.dmg/.test(a.href)) send('download');
+      if (/workers\.dev\/dl|Glance\.dmg/.test(a.href) && !document.documentElement.classList.contains('not-mac')) send('download');
       else if (/dodopayments\.com\/buy/.test(a.href)) send('buy');
     }, true);
   } catch (e) {}

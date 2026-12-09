@@ -537,36 +537,7 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 </div>
 
 <script src="js/glanceai.js"></script>
-<script>
-// Phones and tablets can't install a Mac app: turn every Glance.dmg button into "send me the link".
-// Nothing is logged, stored or sent. The page address only goes to the visitor's own share sheet, clipboard or mail app.
-(function () {
-  var ua = navigator.userAgent;
-  var MOBILE = /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  window.GLANCE_MOBILE = MOBILE;
-  if (!MOBILE) return;
-  document.documentElement.classList.add('is-mobile');
-  var url = location.origin + location.pathname;
-  var mail = 'mailto:?subject=' + encodeURIComponent('Glance for my Mac') + '&body=' + encodeURIComponent('Download Glance on my Mac: ' + url);
-  document.querySelectorAll('a[href$="Glance.dmg"]').forEach(function (a) {
-    var label = a.dataset.short || 'Send me the link for my Mac';
-    a.innerHTML = label; a.setAttribute('role', 'button');
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (navigator.share) { navigator.share({ title: 'Glance', url: url }).catch(function () {}); return; }
-      var done = function () { a.textContent = 'Link copied'; setTimeout(function () { a.textContent = label }, 2200) };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { a.textContent = url });
-      else a.textContent = url;
-    });
-    if (a.closest('nav')) return;
-    var host = a.closest('.acts, .btns') || a.parentNode;
-    if (host.parentNode.querySelector(':scope > .mob') || host.querySelector('.mob')) return;
-    var p = document.createElement('p'); p.className = 'mob';
-    p.innerHTML = 'Glance is a Mac app. Open this page on your Mac to download it. <a href="' + mail + '">Email it to me</a>';
-    host.insertAdjacentElement('afterend', p);
-  });
-})();
-</script>
+<script src="js/send.js"></script>
 <script>
 (function () {
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -765,7 +736,7 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
   let lineAt = 0, li = 0;
   let tearsUntil = 0, tearsAt = -1e9, lastY = scrollY, downloaded = false;
   dl.addEventListener('pointerenter', () => { downloaded = true });
-  document.querySelectorAll('a[href$="Glance.dmg"]').forEach(x => x.addEventListener('click', () => { downloaded = true }));
+  document.querySelectorAll('a[href*="workers.dev/dl"]').forEach(x => x.addEventListener('click', () => { downloaded = true }));
   addEventListener('scroll', () => {
     const y = scrollY, now = performance.now(), past = setup.getBoundingClientRect().bottom < innerHeight * .2;
     if (y > lastY + 4 && past && !downloaded && now - tearsAt > 25000 && setup.getBoundingClientRect().bottom > -900) { tearsAt = now; tearsUntil = now + 3200 }
@@ -797,9 +768,9 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 // After a download starts: how to get past the Apple warning. Desktop only; closes only with its buttons or Esc.
 (() => {
   const d = document.getElementById('after'), bar = document.getElementById('stuck');
-  if (!d || !d.showModal || window.GLANCE_MOBILE) return;
+  if (!d || !d.showModal || window.GLANCE_MOBILE || document.documentElement.classList.contains('not-mac')) return;
   const open = () => { if (bar) bar.hidden = true; if (!d.open) d.showModal() };
-  document.querySelectorAll('a[href$="Glance.dmg"]').forEach(a => a.addEventListener('click', () => setTimeout(open, 400)));
+  document.querySelectorAll('a[href*="workers.dev/dl"]').forEach(a => a.addEventListener('click', () => setTimeout(open, 400)));
   const ok = document.getElementById('afterOk'); if (ok) ok.addEventListener('click', () => d.close());
   d.addEventListener('close', () => { if (bar && !bar.dataset.dismissed) bar.hidden = false });
   if (bar) {

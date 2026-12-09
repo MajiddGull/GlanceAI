@@ -341,29 +341,11 @@ footer .brand { margin-right: 0; font-size: 16px } footer .brand .ga { width: 30
   </footer>
 </div>
 <script src="js/glanceai.js"></script>
+<script src="js/send.js"></script>
 <script>
 (function () {
   var n = 0;
   if (window.GlanceAI) document.querySelectorAll('[data-ga]').forEach(function (el) { el.innerHTML = GlanceAI.svg({ state: el.dataset.ga, size: '100%', id: 'i' + (n++) }) });
-  // Phones and tablets: send the link instead of downloading a Mac app. Nothing is logged, stored or sent.
-  var ua = navigator.userAgent;
-  if (!(/iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1))) return;
-  var url = location.origin + location.pathname;
-  var mail = 'mailto:?subject=' + encodeURIComponent('Glance for my Mac') + '&body=' + encodeURIComponent('Download Glance on my Mac: ' + url);
-  document.querySelectorAll('a[href$="Glance.dmg"]').forEach(function (a) {
-    var label = 'Send me the link for my Mac';
-    a.textContent = label; a.setAttribute('role', 'button');
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      if (navigator.share) { navigator.share({ title: 'Glance', url: url }).catch(function () {}); return; }
-      var done = function () { a.textContent = 'Link copied'; setTimeout(function () { a.textContent = label }, 2200) };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { a.textContent = url });
-      else a.textContent = url;
-    });
-    var p = document.createElement('p'); p.className = 'mob';
-    p.innerHTML = 'Glance is a Mac app. Open this page on your Mac to download it. <a href="' + mail + '">Email it to me</a>';
-    (a.closest('.acts, .acts1') || a).insertAdjacentElement('afterend', p);
-  });
 })();
 </script>
 <script src="js/m.js" defer></script>
