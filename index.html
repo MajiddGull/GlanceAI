@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Glance: stuck on a word? Tap Option. A small Mac app for readers</title>
-<meta name="description" content="Glance is a small Mac app. Select a word you don't understand, tap the Option key, and a card explains what it means in that sentence, in plain words. Free to download.">
+<title>Glance: stuck on a word? Tap one key. Now on Windows and Mac</title>
+<meta name="description" content="Glance is a small app for Windows and Mac. Select a word you don't understand, tap one key (Ctrl on Windows, Option on Mac), and a card explains what it means in that sentence, in plain words. Free to download.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,500&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
@@ -64,6 +64,13 @@ nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; box-shadow: 0 4px 0
 /* Hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 44px; align-items: center; padding-block: 30px 24px }
 .hero h1 { font-size: clamp(40px, min(4.6vw, 7.4vh), 68px); line-height: 1.02; font-weight: 400 }
+.newwin { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 8px 14px 8px 12px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 16px/1.2 var(--ui); text-decoration: none }
+.newwin i { width: 9px; height: 9px; border-radius: 50%; background: #7bd389; box-shadow: 0 0 0 4px rgba(123,211,137,.25) }
+.newwin b { color: var(--sun); font-weight: 800 }
+.newwin svg { width: 14px; height: 14px; opacity: .7; transition: transform .15s }
+.newwin:hover svg { transform: translateX(2px); opacity: 1 }
+.is-win .winbtn, .not-mac .winbtn { display: none }
+.newwin:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px }
 .hero h1 .say { display: block; font-size: clamp(19px, 2.2vw, 26px); font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-bottom: 14px; font-family: var(--ui) }
 .hero p.sub { margin-top: 22px; font-size: 19.5px; color: var(--ink2); max-width: 32rem }
 .hero .acts { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
@@ -331,15 +338,15 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Glance">
 <meta property="og:url" content="https://readwithglance.app/">
-<meta property="og:title" content="Glance: stuck on a word? Tap Option.">
-<meta property="og:description" content="Select a word on your Mac, tap Option, and Glance explains what it means in that sentence, in plain words. Free to download.">
+<meta property="og:title" content="Glance is now on Windows: stuck on a word? Tap Ctrl.">
+<meta property="og:description" content="Now on Windows and Mac. Select a word, tap one key, and Glance explains what it means in that sentence, in plain words. Free to download.">
 <meta property="og:image" content="https://readwithglance.app/img/og-card-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Glance for Mac: stuck on a word? Tap Option. Works in any app, reads scanned PDFs too, meaning in 0.55 seconds, explained in your sentence, private with no account. Free for Mac.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Glance: stuck on a word? Tap Option.">
-<meta name="twitter:description" content="Select a word on your Mac, tap Option, and Glance explains what it means in that sentence, in plain words. Free to download.">
+<meta name="twitter:title" content="Glance is now on Windows: stuck on a word? Tap Ctrl.">
+<meta name="twitter:description" content="Now on Windows and Mac. Select a word, tap one key, and Glance explains what it means in that sentence, in plain words. Free to download.">
 <meta name="twitter:image" content="https://readwithglance.app/img/og-card-2.jpg">
 </head>
 <body>
@@ -356,8 +363,9 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 
   <header class="hero" id="top">
     <div>
+      <a class="newwin" href="install.html?os=win#windows"><i aria-hidden="true"></i><b>New</b><span>Glance is now on Windows</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <h1><span class="say">Hi, I'm GlanceAI.</span>Stuck on a word? Tap <kbd class="opt" aria-label="Option"><span class="g" aria-hidden="true">⌥</span><span class="w" aria-hidden="true">option</span></kbd> and I'll explain&nbsp;it.</h1>
-      <p class="sub">A small Mac app. Select a word, tap Option, and a card explains what it means <em>in that sentence</em>, right on the page.</p>
+      <p class="sub">A small app for Mac, and now Windows. Select a word, tap Option, and a card explains what it means <em>in that sentence</em>, right on the page.</p>
       <ul class="hticks">
         <li>Answer in <b>0.55 seconds</b></li>
         <li>Works in <b>any app</b>, even scanned PDFs</li>
@@ -368,8 +376,9 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
       </ul>
       <div class="acts">
         <a class="btn sun" href="https://glance-api.readwithglance.workers.dev/dl"><svg><use href="#dl"/></svg>Download for Mac</a>
+        <a class="btn ghost winbtn" href="install.html?os=win#windows"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.8 6.8 2v5.4H1.5zM8 1.8l6.5-.9v6.5H8zM1.5 8.6h5.3V14l-5.3-.8zM8 8.6h6.5v6.5L8 14.2z" fill="currentColor"/></svg>Get it for Windows</a>
       </div>
-      <p class="meta">Free to download · Every feature free for 7 days · For Macs with M1 or newer · <a href="install.html" style="white-space:nowrap">5-minute setup</a></p>
+      <p class="meta">Free to download · Every feature free for 7 days · Mac (M1 or newer) and <a href="install.html?os=win#windows">Windows 10 and 11</a> · <a href="install.html" style="white-space:nowrap">5-minute setup</a></p>
       <p class="heads">New app from an independent developer, not in the App Store yet. The first time you open it, your Mac will ask you to confirm. Takes 30 seconds: <a href="install.html#s3">show me how</a>.</p>
     </div>
     <figure class="hdemo" role="img" aria-label="Glance in action on a Mac: on a Wikipedia page, the word Kernels is selected, the Option key is tapped, and a card explains what it means in that sentence.">

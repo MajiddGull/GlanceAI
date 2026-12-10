@@ -1,4 +1,4 @@
-// Windows waitlist. Shown only to visitors who can't install the Mac app (send.js marks them "not-mac").
+// Shown to phones and Linux (send.js marks them "not-mac"): announces Windows and offers to email the download link.
 // Sends one email address, the OS family and the ?ref= tag to the Glance server. Nothing is stored in the browser.
 (function () {
   var root = document.documentElement;
@@ -35,25 +35,26 @@
     '@media (max-width:520px){.wl{grid-template-columns:1fr;gap:12px}.wl-key{width:52px;height:52px;font-size:17px}}';
   document.head.appendChild(css);
 
+  var BTN = os === 'linux' ? 'Tell me about Linux' : 'Email me the link';
   var box = document.createElement('div');
   box.className = 'wl';
   box.id = 'windows';
   box.innerHTML =
     '<div class="wl-key" aria-hidden="true"><span>⌥</span><span>Ctrl</span></div>' +
     '<div class="wl-body">' +
-      '<p class="wl-h">' + (onWin ? 'Glance is coming to Windows' : 'Use a Windows PC? Glance is coming') + '</p>' +
-      '<p class="wl-p">Same idea: select a word, tap <kbd>Ctrl</kbd>, get the meaning in your sentence. Leave your email and I’ll write once, the day it’s ready.</p>' +
+      '<p class="wl-h">' + (os === 'linux' ? 'Glance runs on Windows and Mac' : 'Glance is now on Windows') + '</p>' +
+      '<p class="wl-p">' + (os === 'linux' ? 'Not on Linux yet. Leave your email and I’ll write once if it comes.' : 'Select a word, tap <kbd>Ctrl</kbd>, get the meaning in your sentence. On your phone right now? Leave your email and I’ll send you the download link for your PC or Mac.') + '</p>' +
       '<form novalidate><input type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Your email">' +
       '<input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-      '<button type="submit">Join the Windows waitlist</button></form>' +
-      '<p class="wl-fine" aria-live="polite">One email when it launches, then your address is deleted. No newsletter.</p>' +
+      '<button type="submit">' + BTN + '</button></form>' +
+      '<p class="wl-fine" aria-live="polite">One email, then your address is deleted. No newsletter.</p>' +
     '</div>';
 
   acts.insertAdjacentElement('beforebegin', box);   // the waitlist comes first; "I have a Mac" sits under it
 
   // The nav button points here too, instead of "Send to Mac".
   var navBtn = document.querySelector('nav a[href*="workers.dev/dl"]');
-  if (navBtn) { var n = navBtn.cloneNode(false); n.href = '#windows'; n.removeAttribute('role'); n.textContent = 'Windows waitlist'; navBtn.replaceWith(n); }
+  if (navBtn) { var n = navBtn.cloneNode(false); n.href = '#windows'; n.removeAttribute('role'); n.textContent = os === 'linux' ? 'Linux list' : 'Get the link'; navBtn.replaceWith(n); }
 
   var form = box.querySelector('form'), input = form.email, btn = form.querySelector('button'), fine = box.querySelector('.wl-fine');
   form.addEventListener('submit', function (e) {
@@ -74,19 +75,19 @@
       })
       .then(function (j) {
         box.classList.add('wl-done');
-        var spot = 'You’re on the list';
+        var spot = os === 'linux' ? 'You’re on the list' : 'Done. Check your inbox soon';
         box.querySelector('.wl-body').innerHTML =
           '<p class="wl-h">' + spot + '</p>' +
-          '<p class="wl-p">I’ll email ' + email.replace(/[<>&"]/g, '') + ' once, on launch day. Know someone who reads a lot on Windows? Send them this page.</p>' +
-          '<form><button type="button" class="wl-share">Share the waitlist</button></form>';
-        var share = box.querySelector('.wl-share'), link = 'https://readwithglance.app/?ref=wl-share#windows';
+          '<p class="wl-p">I’ll email ' + email.replace(/[<>&"]/g, '') + ' ' + (os === 'linux' ? 'once if Glance comes to Linux.' : 'the download link. Know someone who reads a lot on a PC? Send them Glance.') + '</p>' +
+          '<form><button type="button" class="wl-share">Share Glance</button></form>';
+        var share = box.querySelector('.wl-share'), link = 'https://readwithglance.app/?ref=wl-share';
         share.addEventListener('click', function () {
-          if (navigator.share) navigator.share({ title: 'Glance for Windows', text: 'Select a word, tap Ctrl, get the meaning in your sentence. Join the Windows waitlist:', url: link }).catch(function () {});
+          if (navigator.share) navigator.share({ title: 'Glance for Windows and Mac', text: 'Select a word, tap one key, get the meaning in your sentence:', url: link }).catch(function () {});
           else if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { share.textContent = 'Link copied'; });
         });
       })
       .catch(function (err) {
-        btn.disabled = false; btn.textContent = 'Join the Windows waitlist';
+        btn.disabled = false; btn.textContent = BTN;
         fine.textContent = err && err.error === 'email' ? 'That email doesn’t look right. Check it and try again.' : 'Couldn’t save that just now. Please try again in a minute.';
         fine.classList.add('wl-err');
       });

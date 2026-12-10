@@ -8,33 +8,34 @@
   window.GLANCE_MOBILE = touch;
 
   // Windows PCs get the Windows beta: every download button points at it, and the hero text talks about Ctrl.
-  if (/Windows NT/.test(ua) && !touch) { windowsBeta(); return; }
+  var wantWin = false; try { wantWin = new URLSearchParams(location.search).get('os') === 'win' && !touch; } catch (e) {}
+  if ((/Windows NT/.test(ua) && !touch) || wantWin) { windowsBeta(); return; }
   if (touch) document.documentElement.classList.add('is-mobile');
   if (mac) return;
   document.documentElement.classList.add('not-mac');
 
   var url = 'https://readwithglance.app/?ref=sent';
-  var mail = 'mailto:?subject=' + encodeURIComponent('Glance for my Mac') +
-    '&body=' + encodeURIComponent('Open this on my Mac to download Glance:\n' + url);
+  var mail = 'mailto:?subject=' + encodeURIComponent('Glance for my computer') +
+    '&body=' + encodeURIComponent('Open this on my Windows PC or Mac to download Glance:\n' + url);
   var icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4.5h11v7h-11zM1 13.5h14M8 1v6M5.8 4.9 8 7.1l2.2-2.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var count = function () { if (window.glanceSend) window.glanceSend('send'); };
 
   document.querySelectorAll('a[href*="workers.dev/dl"]').forEach(function (a) {
     var nav = !!a.closest('nav');
     var hero = !!a.closest('.hero');
-    var label = nav ? 'Send to Mac' : hero ? 'I have a Mac: send me the link' : 'Send to my Mac';
+    var label = nav ? 'Get the link' : hero ? 'Send the link to my computer' : 'Send to my computer';
     var set = function (t) { a.innerHTML = icon + t; };
     set(label);
     a.setAttribute('role', 'button');
     a.addEventListener('click', function (e) {
       e.preventDefault();
       var copy = function () {
-        var done = function () { count(); set('Link copied. Open it on your Mac'); setTimeout(function () { set(label); }, 3000); };
+        var done = function () { count(); set('Link copied. Open it on your computer'); setTimeout(function () { set(label); }, 3000); };
         if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, function () { location.href = mail; count(); });
         else { location.href = mail; count(); }
       };
       if (navigator.share) {
-        navigator.share({ title: 'Glance for Mac', text: 'Open this on my Mac to download Glance', url: url })
+        navigator.share({ title: 'Glance for Windows and Mac', text: 'Open this on my computer to download Glance', url: url })
           .then(count, function (err) { if (!err || err.name !== 'AbortError') copy(); });
       } else copy();
     });
@@ -73,9 +74,11 @@
     var kbd = document.querySelector('.hero kbd.opt');
     if (kbd) { kbd.setAttribute('aria-label', 'Ctrl'); var g = kbd.querySelector('.g'), w = kbd.querySelector('.w'); if (g) g.textContent = 'Ctrl'; if (w) w.textContent = ''; }
     var sub = document.querySelector('.hero .sub');
-    if (sub) sub.innerHTML = sub.innerHTML.replace('A small Mac app. Select a word, tap Option,', 'Now on Windows (beta). Select a word, tap Ctrl,');
+    if (sub) sub.innerHTML = sub.innerHTML.replace('A small app for Mac, and now Windows. Select a word, tap Option,', 'Now on Windows (beta). Select a word, tap Ctrl,');
     var step2 = document.querySelector('.hsteps .h2');
     if (step2) step2.innerHTML = 'Tap <span class="key">Ctrl</span>';
+    var pill = document.querySelector('.newwin');
+    if (pill) { pill.href = 'install.html#windows'; pill.querySelector('span').textContent = 'Glance for Windows is here. See the 1-minute setup'; }
     var meta = document.querySelector('.hero .meta');
     if (meta) meta.innerHTML = 'Free beta · Windows 10 and 11 · No permissions to set up · <a href="install.html#windows" style="white-space:nowrap">1-minute setup</a>';
     var heads = document.querySelector('.hero .heads');
@@ -83,12 +86,12 @@
     var css = document.createElement('style');
     css.textContent = '.is-win #stuck{display:none!important}.is-win .step:not(#windows){display:none}';
     // Setup page header and contents list
-    var ih = document.querySelector('.hero h1');
+    var ih = document.querySelector('header.top h1');
     if (ih && /Set up Glance/.test(ih.textContent)) {
       ih.textContent = 'Set up Glance on Windows in about a minute';
-      var isub = document.querySelector('.hero .sub');
+      var isub = document.querySelector('header.top .sub');
       if (isub) isub.innerHTML = 'Download, click through one Windows warning, and you’re done. Then select a word, tap <span class="key">Ctrl</span>, and read what it means right where you are. No account, no permissions.';
-      var im = document.querySelector('.hero .acts .meta');
+      var im = document.querySelector('header.top .acts .meta');
       if (im) im.textContent = 'Free beta · Windows 10 and 11';
       var toc = document.querySelector('.toc');
       if (toc) toc.innerHTML = '<p>On this page</p><ol><li><a href="#windows">Set up on Windows</a></li></ol><p style="margin-top:14px;font-weight:700"><a href="#safe">Is it safe?</a> · <a href="#pricing">Pricing</a></p>';
