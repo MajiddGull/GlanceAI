@@ -84,11 +84,7 @@
     var heads = document.querySelector('.hero .heads');
     if (heads) heads.innerHTML = '<span class="ok">✓ Safe to download</span> · New app from an independent developer. The first time, Windows shows <b>“Windows protected your PC”</b>: click <b>More info</b>, then <b>Run anyway</b>. <a href="install.html#windows">Show me</a>.';
     var css = document.createElement('style');
-    css.textContent = '.is-win #stuck{display:none!important}.is-win .step:not(#windows){display:none}' +
-      '.safe{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:14px 16px;background:#EAF5EE;border:1px solid #BFE0CB;border-radius:14px;color:#17331F;font-size:14.5px;line-height:1.5;text-align:left}' +
-      '.safe svg{flex:none;width:26px;height:26px;margin-top:1px}.safe b{display:block;font-size:16px;color:#14532D}.safe span{display:block;color:#2C4A36}' +
-      '.safe ul{list-style:none;margin:6px 0 0;padding:0}.safe li{position:relative;padding-left:20px;margin:2px 0}.safe li::before{content:"";position:absolute;left:3px;top:.45em;width:9px;height:5px;border-left:2px solid #1F8A4C;border-bottom:2px solid #1F8A4C;transform:rotate(-45deg)}' +
-      '.heads .ok{color:#1F8A4C;font-weight:700;white-space:nowrap}';
+    css.textContent = '.is-win #stuck{display:none!important}.is-win .step:not(#windows){display:none}' ;
     // Setup page header and contents list
     var ih = document.querySelector('header.top h1');
     if (ih && /Set up Glance/.test(ih.textContent)) {

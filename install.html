@@ -141,6 +141,11 @@ footer .brand { margin-right: 0; font-size: 16px } footer .brand .ga { width: 30
 .ss-a b,.wsteps .ss-a b{font:400 19px/1.2 "Segoe UI",system-ui,sans-serif;color:#fff}.ss-a u{align-self:flex-start;color:#fff}
 .ss-btn{margin-top:auto;align-self:flex-end;font-style:normal;font-weight:600;background:#fff;color:#111;padding:6px 14px}
 .ss-row{display:flex;gap:8px;justify-content:flex-end;margin-top:auto}.ss-row .ss-btn{margin:0}
+.safe{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:14px 16px;background:#EAF5EE;border:1px solid #BFE0CB;border-radius:14px;color:#17331F;font-size:14.5px;line-height:1.5;text-align:left}
+.safe svg{flex:none;width:26px;height:26px;margin-top:1px}.safe b{display:block;font-size:16px;color:#14532D}.safe span{display:block;color:#2C4A36}
+.safe ul{list-style:none;margin:6px 0 0;padding:0}.safe li{position:relative;padding-left:20px;margin:2px 0}.safe li::before{content:"";position:absolute;left:3px;top:.45em;width:9px;height:5px;border-left:2px solid #1F8A4C;border-bottom:2px solid #1F8A4C;transform:rotate(-45deg)}
+.safe a{color:inherit}.heads .ok{color:#1F8A4C;font-weight:700;white-space:nowrap}
+@media (prefers-color-scheme:dark){.safe{background:rgba(52,168,100,.13);border-color:rgba(52,168,100,.45);color:#D5EEDD}.safe b{color:#8EDBA9}.safe span{color:#C3E2CD}.safe li::before{border-color:#6FD195}.heads .ok{color:#6FD195}}
 .wsteps .safe{margin:16px 0 0}
 .ss .hl{outline:3px solid var(--sun);outline-offset:3px;border-radius:2px}
 @media (max-width:560px){.ss{grid-template-columns:1fr}}
@@ -243,6 +248,7 @@ footer .brand { margin-right: 0; font-size: 16px } footer .brand .ga { width: 30
       <h2 id="s3-h">Open it the first time</h2>
       <p>Open <b>Applications</b> (in Finder's sidebar) and double-click <b>Glance</b>. macOS shows a box called “Glance” Not Opened that says:</p>
       <p class="warn">Apple could not verify “Glance” is free of malware that may harm your Mac or compromise your privacy.</p>
+      <div class="safe mac"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F8A4C"/><path d="M7 12.4l3.2 3.1L17 8.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Safe to download</b><span>Apple’s warning means Apple hasn’t checked Glance yet, not that anything harmful was found. You see it once; updates open normally.</span><ul><li>Reads only the text you select, and only when you tap Option</li><li>No account, no tracking, no ads</li><li>Switch off its access any time in System Settings</li><li>Uninstalls cleanly in a minute (<a href="#uninstall">how</a>)</li></ul></div></div>
       <p>That's Apple's standard sentence for every app it hasn't checked. Click <b>Done</b>, not Move to Trash. Then:</p>
       <ol>
         <li>Open <b>System Settings</b> → <b>Privacy &amp; Security</b>.</li>

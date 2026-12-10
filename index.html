@@ -328,6 +328,11 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 
 .callme{margin:16px 0;padding:16px 18px;border-radius:16px;background:#fff6cf;border:1px solid #f0dc8a}
 @media (prefers-color-scheme:dark){.callme{background:rgba(245,211,74,.12);border-color:rgba(245,211,74,.38)}}
+.safe{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:14px 16px;background:#EAF5EE;border:1px solid #BFE0CB;border-radius:14px;color:#17331F;font-size:14.5px;line-height:1.5;text-align:left}
+.safe svg{flex:none;width:26px;height:26px;margin-top:1px}.safe b{display:block;font-size:16px;color:#14532D}.safe span{display:block;color:#2C4A36}
+.safe ul{list-style:none;margin:6px 0 0;padding:0}.safe li{position:relative;padding-left:20px;margin:2px 0}.safe li::before{content:"";position:absolute;left:3px;top:.45em;width:9px;height:5px;border-left:2px solid #1F8A4C;border-bottom:2px solid #1F8A4C;transform:rotate(-45deg)}
+.safe a{color:inherit}.heads .ok{color:#1F8A4C;font-weight:700;white-space:nowrap}
+@media (prefers-color-scheme:dark){.safe{background:rgba(52,168,100,.13);border-color:rgba(52,168,100,.45);color:#D5EEDD}.safe b{color:#8EDBA9}.safe span{color:#C3E2CD}.safe li::before{border-color:#6FD195}.heads .ok{color:#6FD195}}
 .callme p{margin:0 0 14px}.callme .tip,dialog.after .callme .tip{margin:18px 0 0}
 .callme .btn{display:inline-flex}
 </style>
@@ -379,7 +384,7 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
         <a class="btn ghost winbtn" href="install.html?os=win#windows"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.8 6.8 2v5.4H1.5zM8 1.8l6.5-.9v6.5H8zM1.5 8.6h5.3V14l-5.3-.8zM8 8.6h6.5v6.5L8 14.2z" fill="currentColor"/></svg>Get it for Windows</a>
       </div>
       <p class="meta">Free to download · Every feature free for 7 days · Mac (M1 or newer) and <a href="install.html?os=win#windows">Windows 10 and 11</a> · <a href="install.html" style="white-space:nowrap">5-minute setup</a></p>
-      <p class="heads">New app from an independent developer, not in the App Store yet. The first time you open it, your Mac will ask you to confirm. Takes 30 seconds: <a href="install.html#s3">show me how</a>.</p>
+      <p class="heads"><span class="ok">✓ Safe to download</span> · New app from an independent developer, not in the App Store yet. The first time you open it, your Mac will ask you to confirm. Takes 30 seconds: <a href="install.html#s3">show me how</a>.</p>
     </div>
     <figure class="hdemo" role="img" aria-label="Glance in action on a Mac: on a Wikipedia page, the word Kernels is selected, the Option key is tapped, and a card explains what it means in that sentence.">
       <div class="hv"><video class="hvid" src="img/hero-loop.mp4" poster="img/hero-loop-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
@@ -542,7 +547,7 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
       <details><summary>What happens after the 7 days?</summary><p>Glance keeps working for free: select a word, tap Option, read the meaning, up to 15 times a day. Words you already looked up open again without counting. Saving your words, jumping back to the sentence, deeper explanations and the weekly recap need Pro.</p></details>
       <details><summary>Which apps does it work in?</summary><p>Chrome, Safari, Preview PDFs, Notes, Mail, Word and most apps where you can select text. A few apps (some games and remote desktops) don't share their text with macOS.</p></details>
       <details><summary>Do I need an account?</summary><p>No. If you buy Pro, you'll get a key by email to unlock it.</p></details>
-      <details><summary>Windows or iPhone?</summary><p>Mac only for now. iPhone and Windows are on my list. Tell me you want them: readwithglance@gmail.com</p></details>
+      <details><summary>Windows or iPhone?</summary><p>Windows 10 and 11: yes, <a href="install.html?os=win#windows">get the free beta</a>. iPhone is on my list. Tell me you want it: readwithglance@gmail.com</p></details>
     </div>
   </div>
 </section>
@@ -551,6 +556,7 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
   <div class="in">
     <h2 id="after-h" tabindex="-1" autofocus>Your download has started</h2>
     <p class="why">One heads-up from me, the developer. The first time you open Glance, your Mac will say: <q>Apple could not verify “Glance” is free of malware that may harm your Mac or compromise your privacy.</q> Apple shows that exact sentence for every app it hasn't checked, and Glance isn't in the App Store yet. Here's how to open it:</p>
+    <div class="safe mac"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F8A4C"/><path d="M7 12.4l3.2 3.1L17 8.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Safe to download</b><span>Apple’s warning means Apple hasn’t checked Glance yet, not that anything harmful was found. You see it once; updates open normally.</span><ul><li>Reads only the text you select, and only when you tap Option</li><li>No account, no tracking, no ads</li><li>Switch off its access any time in System Settings</li><li>Uninstalls cleanly in a minute (<a href="install.html#uninstall">how</a>)</li></ul></div></div>
     <ol>
       <li>Open Glance.dmg and drag Glance onto the <b>Applications</b> folder. Then open Applications (in Finder's sidebar) and double-click Glance there.</li>
       <li>When the warning appears, click <b>Done</b>, not Move to Trash.</li>
