@@ -6,6 +6,9 @@
   var touch = /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var mac = /Macintosh|Mac OS X/.test(ua) && !touch;
   window.GLANCE_MOBILE = touch;
+
+  // Windows PCs get the Windows beta: every download button points at it, and the hero text talks about Ctrl.
+  if (/Windows NT/.test(ua) && !touch) { windowsBeta(); return; }
   if (touch) document.documentElement.classList.add('is-mobile');
   if (mac) return;
   document.documentElement.classList.add('not-mac');
@@ -45,4 +48,73 @@
     p.querySelector('a').addEventListener('click', count);
     host.insertAdjacentElement('afterend', p);
   });
+
+  function windowsBeta() {
+    var root = document.documentElement;
+    root.classList.add('is-win');
+    var CAL = 'https://calendly.com/maajidgull/30min?utm_source=site&utm_content=win-download';
+    var arch = 'x64';
+    var links = [].slice.call(document.querySelectorAll('a[href*="workers.dev/dl"]'));
+    function point() {
+      links.forEach(function (a) {
+        var u = new URL(a.href); u.searchParams.set('os', 'win'); u.searchParams.set('arch', arch); a.href = u.toString();
+      });
+    }
+    point();
+    // Windows on ARM (Surface and Snapdragon laptops) gets the native build. Others get x64, which also runs on ARM.
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues)
+      navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (v) { if (v.architecture === 'arm') { arch = 'arm64'; point(); } }).catch(function () {});
+
+    links.forEach(function (a) {
+      a.innerHTML = a.innerHTML.replace(/for Mac/, 'for Windows').replace(/Download Glance$/, 'Download Glance for Windows');
+      a.addEventListener('click', function () { setTimeout(showHelp, 400); });
+    });
+
+    var kbd = document.querySelector('.hero kbd.opt');
+    if (kbd) { kbd.setAttribute('aria-label', 'Ctrl'); var g = kbd.querySelector('.g'), w = kbd.querySelector('.w'); if (g) g.textContent = 'Ctrl'; if (w) w.textContent = ''; }
+    var sub = document.querySelector('.hero .sub');
+    if (sub) sub.innerHTML = sub.innerHTML.replace('A small Mac app. Select a word, tap Option,', 'Now on Windows (beta). Select a word, tap Ctrl,');
+    var step2 = document.querySelector('.hsteps .h2');
+    if (step2) step2.innerHTML = 'Tap <span class="key">Ctrl</span>';
+    var meta = document.querySelector('.hero .meta');
+    if (meta) meta.innerHTML = 'Free beta · Windows 10 and 11 · No permissions to set up · <a href="install.html#windows" style="white-space:nowrap">1-minute setup</a>';
+    var heads = document.querySelector('.hero .heads');
+    if (heads) heads.innerHTML = 'New app from an independent developer. The first time, Windows shows <b>“Windows protected your PC”</b>: click <b>More info</b>, then <b>Run anyway</b>. <a href="install.html#windows">Show me</a>.';
+    var css = document.createElement('style');
+    css.textContent = '.is-win #stuck{display:none!important}.is-win .step:not(#windows){display:none}';
+    // Setup page header and contents list
+    var ih = document.querySelector('.hero h1');
+    if (ih && /Set up Glance/.test(ih.textContent)) {
+      ih.textContent = 'Set up Glance on Windows in about a minute';
+      var isub = document.querySelector('.hero .sub');
+      if (isub) isub.innerHTML = 'Download, click through one Windows warning, and you’re done. Then select a word, tap <span class="key">Ctrl</span>, and read what it means right where you are. No account, no permissions.';
+      var im = document.querySelector('.hero .acts .meta');
+      if (im) im.textContent = 'Free beta · Windows 10 and 11';
+      var toc = document.querySelector('.toc');
+      if (toc) toc.innerHTML = '<p>On this page</p><ol><li><a href="#windows">Set up on Windows</a></li></ol><p style="margin-top:14px;font-weight:700"><a href="#safe">Is it safe?</a> · <a href="#pricing">Pricing</a></p>';
+    }
+    document.head.appendChild(css);
+    var ws = document.getElementById('windows');
+    if (ws) ws.hidden = false;
+
+    var dlg;
+    function showHelp() {
+      if (!dlg) {
+        dlg = document.createElement('dialog');
+        dlg.className = 'after';
+        dlg.innerHTML =
+          '<div class="in"><h2 tabindex="-1" autofocus>Your download has started</h2>' +
+          '<p class="why">When you open it, Windows shows a blue box: <q>Windows protected your PC</q>. It does that for every new app from a small developer. Here’s all you do:</p>' +
+          '<ol><li>Open the downloaded <b>Glance</b> file from your browser’s download list. If the browser asks, choose <b>Keep</b>.</li>' +
+          '<li>On the blue box, click <b>More info</b>, then <b>Run anyway</b>.</li>' +
+          '<li>Glance opens a welcome window. Select a word, tap <b>Ctrl</b>. That’s it: no permissions to set up. (Prefer Alt? Right-click the Glance icon by the clock, then Key to tap.)</li></ol>' +
+          '<div class="callme"><p><b>Stuck anywhere? I’ll set it up with you.</b> A short video call and you’ll be reading in a few minutes.</p>' +
+          '<a class="btn sun" target="_blank" rel="noopener" href="' + CAL + '">Book a free setup call with Majid</a>' +
+          '<p class="tip">Or email <a href="mailto:readwithglance@gmail.com">readwithglance@gmail.com</a>.</p></div>' +
+          '<form method="dialog"><button class="btn ghost">Got it</button></form></div>';
+        document.body.appendChild(dlg);
+      }
+      if (dlg.showModal && !dlg.open) dlg.showModal();
+    }
+  }
 })();

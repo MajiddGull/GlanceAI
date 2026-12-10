@@ -818,7 +818,7 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 // After a download starts: how to get past the Apple warning. Desktop only; closes only with its buttons or Esc.
 (() => {
   const d = document.getElementById('after'), bar = document.getElementById('stuck');
-  if (!d || !d.showModal || window.GLANCE_MOBILE || document.documentElement.classList.contains('not-mac')) return;
+  if (!d || !d.showModal || window.GLANCE_MOBILE || document.documentElement.classList.contains('not-mac') || document.documentElement.classList.contains('is-win')) return;
   const open = () => { if (bar) bar.hidden = true; if (!d.open) d.showModal() };
   document.querySelectorAll('a[href*="workers.dev/dl"]').forEach(a => a.addEventListener('click', () => setTimeout(open, 400)));
   const ok = document.getElementById('afterOk'); if (ok) ok.addEventListener('click', () => d.close());

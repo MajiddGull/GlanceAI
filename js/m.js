@@ -10,7 +10,8 @@
     var me = new URLSearchParams(location.search).get('me');
     try { if (me === '1') localStorage.setItem('glance-me', '1'); if (me === '0') localStorage.removeItem('glance-me'); } catch (e) {}
     var mine = false; try { mine = localStorage.getItem('glance-me') === '1'; } catch (e) {}
-    if (mine) { document.querySelectorAll('a[href$="workers.dev/dl"]').forEach(function (a) { a.href += '?me=1'; }); if (me && history.replaceState) history.replaceState(null, '', location.pathname + location.hash); return; }
+    var tag = function (k, v) { document.querySelectorAll('a[href*="workers.dev/dl"]').forEach(function (a) { var u = new URL(a.href); u.searchParams.set(k, v); a.href = u.toString(); }); };
+    if (mine) { tag('me', '1'); if (me && history.replaceState) history.replaceState(null, '', location.pathname + location.hash); return; }
     var q = new URLSearchParams(location.search).get('ref') || '';
     var src = /^[a-z0-9_-]{1,24}$/i.test(q) ? q.toLowerCase() : '';
     if (q && history.replaceState) history.replaceState(null, '', location.pathname + location.hash);
@@ -23,7 +24,7 @@
     };
     send('view');
     window.glanceSend = send;  // used by send.js
-    if (src) document.querySelectorAll('a[href$="workers.dev/dl"]').forEach(function (a) { a.href += '?s=' + src; });
+    if (src) tag('s', src);
     var played = false;
     document.addEventListener('play', function (e) { if (!played && e.target.classList && e.target.classList.contains('lvid')) { played = true; send('play'); } }, true);
     document.addEventListener('click', function (e) {

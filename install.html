@@ -134,6 +134,15 @@ footer .brand { margin-right: 0; font-size: 16px } footer .brand .ga { width: 30
   .top .acts .btn { width: 100%; justify-content: center }
   footer .sp { margin-left: 0 }
 }
+
+.wsteps{margin:0;padding-left:22px}.wsteps li{margin:0 0 22px;padding-left:4px}.wsteps li b{color:var(--ink)}
+.ss{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.ss-a{display:flex;flex-direction:column;gap:8px;min-height:168px;padding:16px;background:#2D63B5;color:#fff;font:14px/1.4 "Segoe UI",system-ui,sans-serif;border-radius:4px}
+.ss-a b,.wsteps .ss-a b{font:400 19px/1.2 "Segoe UI",system-ui,sans-serif;color:#fff}.ss-a u{align-self:flex-start;color:#fff}
+.ss-btn{margin-top:auto;align-self:flex-end;font-style:normal;font-weight:600;background:#fff;color:#111;padding:6px 14px}
+.ss-row{display:flex;gap:8px;justify-content:flex-end;margin-top:auto}.ss-row .ss-btn{margin:0}
+.ss .hl{outline:3px solid var(--sun);outline-offset:3px;border-radius:2px}
+@media (max-width:560px){.ss{grid-template-columns:1fr}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
@@ -185,6 +194,25 @@ footer .brand { margin-right: 0; font-size: 16px } footer .brand .ga { width: 30
       <p style="margin-top:14px;font-weight:700"><a href="#safe">Is it safe?</a> · <a href="#help">Problems</a> · <a href="#pricing">Pricing</a> · <a href="#uninstall">Uninstall</a></p>
     </div>
   </header>
+
+  <section class="step" id="windows" aria-labelledby="w-h" hidden>
+    <div class="n">1</div>
+    <div class="body">
+      <h2 id="w-h">Set up Glance on Windows</h2>
+      <ol class="wsteps">
+        <li><b>Download it.</b> You get one file, about 75 MB. There's no installer to click through.
+          <p class="acts1"><a class="btn sun" href="https://glance-api.readwithglance.workers.dev/dl"><svg><use href="#dl"/></svg>Download Glance for Windows</a></p></li>
+        <li><b>Open it from your downloads.</b> If your browser says the file isn't commonly downloaded, choose <b>Keep</b>. In Edge: <b>⋯ → Keep → Show more → Keep anyway</b>.</li>
+        <li><b>Windows shows a blue box: “Windows protected your PC”.</b> It does that for every new app from a small developer. Click <b>More info</b>, then <b>Run anyway</b>.
+          <div class="ss" aria-hidden="true">
+            <div class="ss-a"><b>Windows protected your PC</b><span>Microsoft Defender SmartScreen prevented an unrecognised app from starting.</span><u class="hl">More info</u><i class="ss-btn">Don't run</i></div>
+            <div class="ss-a"><b>Windows protected your PC</b><span>App: Glance-Windows-x64.exe<br>Publisher: Unknown publisher</span><span class="ss-row"><i class="ss-btn hl">Run anyway</i><i class="ss-btn">Don't run</i></span></div>
+          </div></li>
+        <li><b>Select a word and tap Ctrl.</b> Glance opens a welcome window with a paragraph to try. It sets itself up, starts with Windows, and waits in the tray by the clock. No permissions to switch on. Prefer Alt? Right-click the Glance icon, then <b>Key to tap</b>.</li>
+      </ol>
+      <p class="note">To remove it: Settings → Apps → Glance → Uninstall, or right-click the Glance icon → Uninstall Glance. Glance for Windows is a beta: if anything looks wrong, email <a href="mailto:readwithglance@gmail.com">readwithglance@gmail.com</a>.</p>
+    </div>
+  </section>
 
   <section class="step" id="s1" aria-labelledby="s1-h">
     <div class="n">1</div>

@@ -39,10 +39,10 @@
   box.className = 'wl';
   box.id = 'windows';
   box.innerHTML =
-    '<div class="wl-key" aria-hidden="true"><span>⌥</span><span>Alt</span></div>' +
+    '<div class="wl-key" aria-hidden="true"><span>⌥</span><span>Ctrl</span></div>' +
     '<div class="wl-body">' +
       '<p class="wl-h">' + (onWin ? 'Glance is coming to Windows' : 'Use a Windows PC? Glance is coming') + '</p>' +
-      '<p class="wl-p">Same idea: select a word, tap <kbd>Alt</kbd>, get the meaning in your sentence. Leave your email and I’ll write once, the day it’s ready.</p>' +
+      '<p class="wl-p">Same idea: select a word, tap <kbd>Ctrl</kbd>, get the meaning in your sentence. Leave your email and I’ll write once, the day it’s ready.</p>' +
       '<form novalidate><input type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Your email">' +
       '<input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button type="submit">Join the Windows waitlist</button></form>' +
@@ -68,20 +68,20 @@
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
       .catch(function (err) {
         if (err && err.error) throw err;  // the server answered (bad email etc.)
-        // Network or browser blocked the reply: send it as a beacon instead. It can't tell us the spot number.
+        // Network or browser blocked the reply: send it as a beacon instead.
         if (navigator.sendBeacon && navigator.sendBeacon(URL_, new Blob([payload], { type: 'text/plain' }))) return { ok: true };
         throw err;
       })
       .then(function (j) {
         box.classList.add('wl-done');
-        var spot = j.n ? 'You’re <b>number ' + j.n + '</b> on the list' : 'You’re on the list';
+        var spot = 'You’re on the list';
         box.querySelector('.wl-body').innerHTML =
           '<p class="wl-h">' + spot + '</p>' +
           '<p class="wl-p">I’ll email ' + email.replace(/[<>&"]/g, '') + ' once, on launch day. Know someone who reads a lot on Windows? Send them this page.</p>' +
           '<form><button type="button" class="wl-share">Share the waitlist</button></form>';
         var share = box.querySelector('.wl-share'), link = 'https://readwithglance.app/?ref=wl-share#windows';
         share.addEventListener('click', function () {
-          if (navigator.share) navigator.share({ title: 'Glance for Windows', text: 'Select a word, tap Alt, get the meaning in your sentence. Join the Windows waitlist:', url: link }).catch(function () {});
+          if (navigator.share) navigator.share({ title: 'Glance for Windows', text: 'Select a word, tap Ctrl, get the meaning in your sentence. Join the Windows waitlist:', url: link }).catch(function () {});
           else if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { share.textContent = 'Link copied'; });
         });
       })
