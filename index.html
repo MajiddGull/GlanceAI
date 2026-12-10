@@ -318,6 +318,10 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 .hticks li::before{content:"";position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.4 6.8 11 12 5.4' fill='none' stroke='%232B2117' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat;box-shadow:inset 0 -2px 0 var(--sun2)}
 .hticks b{font-weight:800}
 @media (max-width:520px){.hticks{grid-template-columns:1fr;gap:8px}}
+
+.callme{margin:16px 0;padding:16px 18px;border-radius:16px;background:#fff6cf;border:1px solid #f0dc8a}
+.callme p{margin:0 0 12px}.callme .tip{margin:12px 0 0}
+.callme .btn{display:inline-flex}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
@@ -542,9 +546,13 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
       <li>When the warning appears, click <b>Done</b>, not Move to Trash.</li>
       <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. macOS asks for your password or Touch ID and shows the warning one last time. This time click <b>Open Anyway</b>.</li>
     </ol>
+    <div class="callme">
+      <p><b>Stuck anywhere? I'll set it up with you.</b> Most people get stuck on that warning, and that's normal. On a short video call I'll walk you through it, and you'll be reading in a few minutes.</p>
+      <a class="btn sun" href="https://calendly.com/maajidgull/30min?utm_source=site&amp;utm_content=download" target="_blank" rel="noopener">Book a free setup call with Majid</a>
+      <p class="tip">Or message me on X at <a href="https://x.com/MajidGulll" rel="noopener">@MajidGulll</a>, or email <a href="mailto:readwithglance@gmail.com">readwithglance@gmail.com</a>.</p>
+    </div>
     <p class="tip">Don't see Open Anyway? Double-click Glance in Applications again, click Done, then go straight back to Privacy &amp; Security.</p>
     <p class="tip">Needs a Mac with an M1 chip or newer.</p>
-    <p class="tip">Made by Majid Gul. Questions or stuck? Message me on X at <a href="https://x.com/MajidGulll" rel="noopener">@MajidGulll</a> or email <a href="mailto:readwithglance@gmail.com">readwithglance@gmail.com</a>.</p>
     <div class="pics">
       <img src="img/gatekeeper.png" width="260" height="268" alt="The warning: “Glance” Not Opened, with Move to Trash and Done buttons. Click Done.">
       <img src="img/open-anyway.png" width="480" height="180" alt="Privacy and Security in System Settings, with the Open Anyway button for Glance.">
