@@ -82,9 +82,13 @@
     var meta = document.querySelector('.hero .meta');
     if (meta) meta.innerHTML = 'Free beta · Windows 10 and 11 · No permissions to set up · <a href="install.html#windows" style="white-space:nowrap">1-minute setup</a>';
     var heads = document.querySelector('.hero .heads');
-    if (heads) heads.innerHTML = 'New app from an independent developer. The first time, Windows shows <b>“Windows protected your PC”</b>: click <b>More info</b>, then <b>Run anyway</b>. <a href="install.html#windows">Show me</a>.';
+    if (heads) heads.innerHTML = '<span class="ok">✓ Safe to download</span> · New app from an independent developer. The first time, Windows shows <b>“Windows protected your PC”</b>: click <b>More info</b>, then <b>Run anyway</b>. <a href="install.html#windows">Show me</a>.';
     var css = document.createElement('style');
-    css.textContent = '.is-win #stuck{display:none!important}.is-win .step:not(#windows){display:none}';
+    css.textContent = '.is-win #stuck{display:none!important}.is-win .step:not(#windows){display:none}' +
+      '.safe{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:14px 16px;background:#EAF5EE;border:1px solid #BFE0CB;border-radius:14px;color:#17331F;font-size:14.5px;line-height:1.5;text-align:left}' +
+      '.safe svg{flex:none;width:26px;height:26px;margin-top:1px}.safe b{display:block;font-size:16px;color:#14532D}.safe span{display:block;color:#2C4A36}' +
+      '.safe ul{list-style:none;margin:6px 0 0;padding:0}.safe li{position:relative;padding-left:20px;margin:2px 0}.safe li::before{content:"";position:absolute;left:3px;top:.45em;width:9px;height:5px;border-left:2px solid #1F8A4C;border-bottom:2px solid #1F8A4C;transform:rotate(-45deg)}' +
+      '.heads .ok{color:#1F8A4C;font-weight:700;white-space:nowrap}';
     // Setup page header and contents list
     var ih = document.querySelector('header.top h1');
     if (ih && /Set up Glance/.test(ih.textContent)) {
@@ -108,6 +112,9 @@
         dlg.innerHTML =
           '<div class="in"><h2 tabindex="-1" autofocus>Your download has started</h2>' +
           '<p class="why">When you open it, Windows shows a blue box: <q>Windows protected your PC</q>. It does that for every new app from a small developer. Here’s all you do:</p>' +
+          '<div class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F8A4C"/><path d="M7 12.4l3.2 3.1L17 8.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '<div><b>Safe to download</b><span>The blue box is about reputation, not a virus. Windows shows it for every app that is new and not yet widely downloaded.</span>' +
+          '<ul><li>Scanned by 68 antivirus engines: none flagged it (<a href="https://www.virustotal.com/gui/file/8158ae5232065fdb4941fa1dc3e56abb495baef6e875697da34b73d0c6fac266" target="_blank" rel="noopener">VirusTotal report</a>)</li><li>Doesn’t ask for admin rights</li><li>Reads only the text you select, and only when you tap the key</li><li>Remove it any time in Settings → Apps</li></ul></div></div>' +
           '<ol><li>Open the downloaded <b>Glance</b> file from your browser’s download list. If the browser asks, choose <b>Keep</b>.</li>' +
           '<li>On the blue box, click <b>More info</b>, then <b>Run anyway</b>.</li>' +
           '<li>Glance opens a welcome window. Select a word, tap <b>Ctrl</b>. That’s it: no permissions to set up. (Prefer Alt? Right-click the Glance icon by the clock, then Key to tap.)</li></ol>' +

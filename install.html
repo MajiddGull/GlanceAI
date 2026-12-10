@@ -141,6 +141,7 @@ footer .brand { margin-right: 0; font-size: 16px } footer .brand .ga { width: 30
 .ss-a b,.wsteps .ss-a b{font:400 19px/1.2 "Segoe UI",system-ui,sans-serif;color:#fff}.ss-a u{align-self:flex-start;color:#fff}
 .ss-btn{margin-top:auto;align-self:flex-end;font-style:normal;font-weight:600;background:#fff;color:#111;padding:6px 14px}
 .ss-row{display:flex;gap:8px;justify-content:flex-end;margin-top:auto}.ss-row .ss-btn{margin:0}
+.wsteps .safe{margin:16px 0 0}
 .ss .hl{outline:3px solid var(--sun);outline-offset:3px;border-radius:2px}
 @media (max-width:560px){.ss{grid-template-columns:1fr}}
 </style>
@@ -207,7 +208,10 @@ footer .brand { margin-right: 0; font-size: 16px } footer .brand .ga { width: 30
           <div class="ss" aria-hidden="true">
             <div class="ss-a"><b>Windows protected your PC</b><span>Microsoft Defender SmartScreen prevented an unrecognised app from starting.</span><u class="hl">More info</u><i class="ss-btn">Don't run</i></div>
             <div class="ss-a"><b>Windows protected your PC</b><span>App: Glance-Windows-x64.exe<br>Publisher: Unknown publisher</span><span class="ss-row"><i class="ss-btn hl">Run anyway</i><i class="ss-btn">Don't run</i></span></div>
-          </div></li>
+          </div>
+          <div class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F8A4C"/><path d="M7 12.4l3.2 3.1L17 8.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><b>Safe to download</b><span>The blue box is about reputation, not a virus. Windows shows it for every app that is new and not yet widely downloaded.</span>
+            <ul><li>Scanned by 68 antivirus engines: none flagged it (<a href="https://www.virustotal.com/gui/file/8158ae5232065fdb4941fa1dc3e56abb495baef6e875697da34b73d0c6fac266" target="_blank" rel="noopener">VirusTotal report</a>)</li><li>Doesn’t ask for admin rights</li><li>Reads only the text you select, and only when you tap the key</li><li>Remove it any time in Settings → Apps</li><li>Checksums for the download are published in <a href="windows.json">windows.json</a></li></ul></div></div></li>
         <li><b>Select a word and tap Ctrl.</b> Glance opens a welcome window with a paragraph to try. It sets itself up, starts with Windows, and waits in the tray by the clock. No permissions to switch on. Prefer Alt? Right-click the Glance icon, then <b>Key to tap</b>.</li>
       </ol>
       <p class="note">To remove it: Settings → Apps → Glance → Uninstall, or right-click the Glance icon → Uninstall Glance. Glance for Windows is a beta: if anything looks wrong, email <a href="mailto:readwithglance@gmail.com">readwithglance@gmail.com</a>.</p>
