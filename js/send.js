@@ -18,7 +18,8 @@
 
   document.querySelectorAll('a[href*="workers.dev/dl"]').forEach(function (a) {
     var nav = !!a.closest('nav');
-    var label = nav ? 'Send to Mac' : 'Send to my Mac';
+    var hero = !!a.closest('.hero');
+    var label = nav ? 'Send to Mac' : hero ? 'I have a Mac: send me the link' : 'Send to my Mac';
     var set = function (t) { a.innerHTML = icon + t; };
     set(label);
     a.setAttribute('role', 'button');
@@ -35,6 +36,7 @@
       } else copy();
     });
     if (nav) return;
+    if (hero) { a.classList.remove('sun'); a.classList.add('ghost'); return; }  // the Windows waitlist is the main action here
     var host = a.closest('.acts, .acts1, .btns') || a;
     var sib = host.nextElementSibling;
     if (sib && sib.classList.contains('mob')) return;

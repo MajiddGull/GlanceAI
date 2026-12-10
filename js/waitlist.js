@@ -49,8 +49,11 @@
       '<p class="wl-fine" aria-live="polite">One email when it launches, then your address is deleted. No newsletter.</p>' +
     '</div>';
 
-  var after = acts.nextElementSibling && acts.nextElementSibling.classList.contains('mob') ? acts.nextElementSibling : acts;
-  after.insertAdjacentElement('afterend', box);
+  acts.insertAdjacentElement('beforebegin', box);   // the waitlist comes first; "I have a Mac" sits under it
+
+  // The nav button points here too, instead of "Send to Mac".
+  var navBtn = document.querySelector('nav a[href*="workers.dev/dl"]');
+  if (navBtn) { var n = navBtn.cloneNode(false); n.href = '#windows'; n.removeAttribute('role'); n.textContent = 'Windows waitlist'; navBtn.replaceWith(n); }
 
   var form = box.querySelector('form'), input = form.email, btn = form.querySelector('button'), fine = box.querySelector('.wl-fine');
   form.addEventListener('submit', function (e) {
@@ -58,10 +61,17 @@
     var email = input.value.trim();
     if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(email)) { fine.textContent = 'That email doesn’t look right. Check it and try again.'; fine.classList.add('wl-err'); input.focus(); return; }
     btn.disabled = true; btn.textContent = 'Saving…'; fine.classList.remove('wl-err');
-    fetch('https://glance-api.readwithglance.workers.dev/waitlist', {
-      method: 'POST', headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ email: email, os: os, s: src, hp: form.hp.value })
-    }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+    var URL_ = 'https://glance-api.readwithglance.workers.dev/waitlist';
+    var payload = JSON.stringify({ email: email, os: os, s: src, hp: form.hp.value });
+    // Plain-text body: a "simple" request, so strict browsers and blockers don't stop it at a preflight check.
+    fetch(URL_, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: payload })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+      .catch(function (err) {
+        if (err && err.error) throw err;  // the server answered (bad email etc.)
+        // Network or browser blocked the reply: send it as a beacon instead. It can't tell us the spot number.
+        if (navigator.sendBeacon && navigator.sendBeacon(URL_, new Blob([payload], { type: 'text/plain' }))) return { ok: true };
+        throw err;
+      })
       .then(function (j) {
         box.classList.add('wl-done');
         var spot = j.n ? 'You’re <b>number ' + j.n + '</b> on the list' : 'You’re on the list';
