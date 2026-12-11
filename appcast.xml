@@ -8,6 +8,15 @@
     <!-- Each release adds an <item> here with sparkle:version (CFBundleVersion) and an
          enclosure signed with: swift scripts/update-sign.swift sign build/Glance.zip -->
     <item>
+      <title>Glance 1.0.5</title>
+      <description><![CDATA[<h3>A livelier Today and Library</h3><ul><li>Today's review: three of your saved words a day on a card you flip to check yourself. Reviews count toward your streak.</li><li>Your streak: the week's days light up as you read.</li><li>Trial timeline: see exactly when Pro ends and how many words you've saved.</li><li>Library: your Tricky words and the words you keep meeting, in their own rows.</li><li>New motion: cards tilt, pages turn, buttons respond. It all turns off with Reduce Motion.</li></ul>]]></description>
+      <pubDate>Fri, 11 Dec 2026 08:53:02 +0000</pubDate>
+      <sparkle:version>20261211142149</sparkle:version>
+      <sparkle:shortVersionString>1.0.5</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/MajiddGull/GlanceAI/releases/download/v1.0.5/Glance.zip" sparkle:edSignature="ktrResGZb764xV2cpEM20iygFZLTw3cwO3WX+Z1O1SgGxxvxuOdPcFQ6i34/1PMNXrmylIpIMUDKFphcnqeYDA==" length="4279264" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Glance 1.0.4</title>
       <description><![CDATA[<h3>Scanned PDFs now work</h3><ul><li>Point at a word on a scanned page (in Preview, Chrome or Safari) and tap Option. Glance reads the words around your pointer on your Mac and explains the word in its sentence.</li><li>The first time, macOS asks for Screen Recording. Glance only reads the few lines around your pointer, only when you tap Option, and nothing is saved.</li><li>The card now shows GlanceAI at the top.</li></ul>]]></description>
       <pubDate>Wed, 09 Dec 2026 15:38:44 GMT</pubDate>
