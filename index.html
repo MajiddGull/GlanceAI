@@ -335,6 +335,31 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 @media (prefers-color-scheme:dark){.safe{background:rgba(52,168,100,.13);border-color:rgba(52,168,100,.45);color:#D5EEDD}.safe b{color:#8EDBA9}.safe span{color:#C3E2CD}.safe li::before{border-color:#6FD195}.heads .ok{color:#6FD195}}
 .callme p{margin:0 0 14px}.callme .tip,dialog.after .callme .tip{margin:18px 0 0}
 .callme .btn{display:inline-flex}
+
+/* Get Glance: one tile per place you read */
+body { background: radial-gradient(1100px 640px at 78% -8%, color-mix(in srgb, var(--sun) 24%, transparent), transparent 70%) no-repeat, radial-gradient(900px 600px at -10% 40%, color-mix(in srgb, #E8C48C 18%, transparent), transparent 70%) no-repeat, var(--paper) }
+#get { padding-block: 40px 24px }
+#get h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1 }
+#get .lead { margin-top: 10px; color: var(--ink2); font-size: 18px; max-width: 36rem }
+.plats { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px }
+.plat { position: relative; display: flex; flex-direction: column; background: var(--sheet); border: 1px solid var(--line); border-radius: 24px; padding: 24px; box-shadow: var(--shadow);
+  transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s }
+.plat:hover { transform: translateY(-3px) }
+.plat .os { display: flex; align-items: center; gap: 10px; font: 400 24px/1.1 var(--display) }
+.plat .os svg { width: 22px; height: 22px; flex: none }
+.plat .count { margin-top: 4px; font-weight: 700; font-size: 15px; color: var(--ink3) }
+.plat ol { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; flex: 1; align-content: start }
+.plat li { position: relative; display: flex; align-items: center; gap: 12px; font-size: 15.5px; color: var(--ink2) }
+.plat li b { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 9px; background: var(--paper); border: 1px solid var(--line);
+  box-shadow: 0 2px 0 var(--line); font: 800 13px/1 var(--ui); color: var(--ink) }
+.plat li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 30px; height: 10px; border-left: 2px dotted var(--line) }
+.plat .btn { margin-top: 22px; justify-content: center; height: 50px; font-size: 15.5px }
+.plat .btn[aria-disabled="true"] { pointer-events: none; opacity: .55; box-shadow: inset 0 0 0 2px var(--line); background: transparent; color: var(--ink) }
+.plat .tag { position: absolute; top: 20px; right: 20px; font-size: 12.5px; font-weight: 800; padding: 5px 10px; border-radius: 99px; background: color-mix(in srgb, var(--sun) 40%, transparent); color: var(--sunInk) }
+.plat.wait .tag { background: var(--paper); color: var(--ink3); border: 1px solid var(--line) }
+@media (prefers-color-scheme: dark) { .plat .tag { color: var(--ink) } }
+@media (max-width: 900px) { .plats { grid-template-columns: 1fr } }
+@media (prefers-reduced-motion: reduce) { .plat { transition: none } .plat:hover { transform: none } }
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
@@ -345,14 +370,14 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 <meta property="og:url" content="https://readwithglance.app/">
 <meta property="og:title" content="Glance is now on Windows: stuck on a word? Tap Ctrl.">
 <meta property="og:description" content="Now on Windows and Mac. Select a word, tap one key, and Glance explains what it means in that sentence, in plain words. Free to download.">
-<meta property="og:image" content="https://readwithglance.app/img/og-card-2.jpg">
+<meta property="og:image" content="https://readwithglance.app/img/og-card-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Glance for Mac: stuck on a word? Tap Option. Works in any app, reads scanned PDFs too, meaning in 0.55 seconds, explained in your sentence, private with no account. Free for Mac.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Glance is now on Windows: stuck on a word? Tap Ctrl.">
 <meta name="twitter:description" content="Now on Windows and Mac. Select a word, tap one key, and Glance explains what it means in that sentence, in plain words. Free to download.">
-<meta name="twitter:image" content="https://readwithglance.app/img/og-card-2.jpg">
+<meta name="twitter:image" content="https://readwithglance.app/img/og-card-3.jpg">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dl" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.6 8 10.8l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
@@ -368,7 +393,7 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 
   <header class="hero" id="top">
     <div>
-      <a class="newwin" href="install.html?os=win#windows"><i aria-hidden="true"></i><b>New</b><span>Glance is now on Windows</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="newwin" href="#get"><i aria-hidden="true"></i><b>New</b><span>Glance is now on the Microsoft Store</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <h1><span class="say">Hi, I'm GlanceAI.</span>Stuck on a word? Tap <kbd class="opt" aria-label="Option"><span class="g" aria-hidden="true">⌥</span><span class="w" aria-hidden="true">option</span></kbd> and I'll explain&nbsp;it.</h1>
       <p class="sub">A small app for Mac, and now Windows. Select a word, tap Option, and a card explains what it means <em>in that sentence</em>, right on the page.</p>
       <ul class="hticks">
@@ -381,7 +406,7 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
       </ul>
       <div class="acts">
         <a class="btn sun" href="https://glance-api.readwithglance.workers.dev/dl"><svg><use href="#dl"/></svg>Download for Mac</a>
-        <a class="btn ghost winbtn" href="install.html?os=win#windows"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.8 6.8 2v5.4H1.5zM8 1.8l6.5-.9v6.5H8zM1.5 8.6h5.3V14l-5.3-.8zM8 8.6h6.5v6.5L8 14.2z" fill="currentColor"/></svg>Get it for Windows</a>
+        <a class="btn ghost winbtn" href="https://apps.microsoft.com/detail/9NB65XVPJS4R?referrer=site"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.8 6.8 2v5.4H1.5zM8 1.8l6.5-.9v6.5H8zM1.5 8.6h5.3V14l-5.3-.8zM8 8.6h6.5v6.5L8 14.2z" fill="currentColor"/></svg>Get it for Windows</a>
       </div>
       <p class="meta">Free to download · Every feature free for 7 days · Mac (M1 or newer) and <a href="install.html?os=win#windows">Windows 10 and 11</a> · <a href="install.html" style="white-space:nowrap">5-minute setup</a></p>
       <p class="heads"><span class="ok">✓ Safe to download</span> · New app from an independent developer, not in the App Store yet. The first time you open it, your Mac will ask you to confirm. Takes 30 seconds: <a href="install.html#s3">show me how</a>.</p>
@@ -393,6 +418,27 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
     </figure>
   </header>
 </div>
+
+<section id="get" aria-labelledby="get-h">
+  <div class="wrap">
+    <h2 id="get-h">Get Glance where you read</h2>
+    <p class="lead">Free on all three. No account, no sign-up.</p>
+    <div class="plats">
+      <div class="plat"><span class="tag">New</span>
+        <p class="os"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.8 6.8 2v5.4H1.5zM8 1.8l6.5-.9v6.5H8zM1.5 8.6h5.3V14l-5.3-.8zM8 8.6h6.5v6.5L8 14.2z" fill="currentColor"/></svg>Windows</p><p class="count">Two clicks, from the Microsoft Store</p>
+        <ol><li><b>1</b>Click Get in the Microsoft Store</li><li><b>2</b>Click Open</li><li><b>3</b>Select a word, tap <span class="key">Ctrl</span></li></ol>
+        <a class="btn sun" href="https://apps.microsoft.com/detail/9NB65XVPJS4R?referrer=site"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.8 6.8 2v5.4H1.5zM8 1.8l6.5-.9v6.5H8zM1.5 8.6h5.3V14l-5.3-.8zM8 8.6h6.5v6.5L8 14.2z" fill="currentColor"/></svg>Get it from Microsoft Store</a></div>
+      <div class="plat">
+        <p class="os"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11.2 8.5c0-1.6 1.3-2.3 1.4-2.4-.8-1.1-1.9-1.3-2.3-1.3-1-.1-1.9.6-2.4.6s-1.3-.6-2.1-.6C4.7 4.8 3.7 5.4 3.2 6.4c-1.1 1.9-.3 4.7.8 6.2.5.8 1.1 1.6 1.9 1.6.8 0 1-.5 2-.5s1.2.5 2 .5 1.3-.8 1.8-1.5c.6-.9.8-1.7.8-1.7s-1.3-.6-1.3-2.5zM9.6 3.6c.4-.5.7-1.2.6-1.9-.6 0-1.4.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8z" fill="currentColor"/></svg>Mac</p><p class="count">Four steps, once</p>
+        <ol><li><b>1</b>Download and drag to Applications</li><li><b>2</b>Click Open Anyway, once</li><li><b>3</b>Turn on one permission</li><li><b>4</b>Select a word, tap <span class="key">⌥</span></li></ol>
+        <a class="btn" href="https://glance-api.readwithglance.workers.dev/dl"><svg><use href="#dl"/></svg>Download for Mac</a></div>
+      <div class="plat wait"><span class="tag">In review</span>
+        <p class="os"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5.4h6.1M5.75 9.3 2.7 4M10.25 9.3 7.2 14.5" stroke="currentColor" stroke-width="1.5"/></svg>Chrome</p><p class="count">One click, any website</p>
+        <ol><li><b>1</b>Click Add to Chrome</li><li><b>2</b>Select a word, press <span class="key">Alt</span><span class="key">G</span></li></ol>
+        <a class="btn" aria-disabled="true" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 5.4h6.1M5.75 9.3 2.7 4M10.25 9.3 7.2 14.5" stroke="currentColor" stroke-width="1.5"/></svg>Coming soon to Chrome</a></div>
+    </div>
+  </div>
+</section>
 
 <section id="feats" aria-labelledby="feats-h">
   <div class="wrap">

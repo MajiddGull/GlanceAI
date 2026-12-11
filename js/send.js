@@ -55,10 +55,11 @@
     root.classList.add('is-win');
     var CAL = 'https://calendly.com/maajidgull/30min?utm_source=site&utm_content=win-download';
     var arch = 'x64';
-    var links = [].slice.call(document.querySelectorAll('a[href*="workers.dev/dl"]'));
+    var STORE = 'https://apps.microsoft.com/detail/9NB65XVPJS4R?referrer=site';
+    var links = [].slice.call(document.querySelectorAll('a[href*="workers.dev/dl"]')).filter(function (a) { return !a.closest('#get'); });
     function point() {
       links.forEach(function (a) {
-        var u = new URL(a.href); u.searchParams.set('os', 'win'); u.searchParams.set('arch', arch); a.href = u.toString();
+        a.href = STORE;
       });
     }
     point();
@@ -67,22 +68,21 @@
       navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (v) { if (v.architecture === 'arm') { arch = 'arm64'; point(); } }).catch(function () {});
 
     links.forEach(function (a) {
-      a.innerHTML = a.innerHTML.replace(/for Mac/, 'for Windows').replace(/Download Glance$/, 'Download Glance for Windows');
-      a.addEventListener('click', function () { setTimeout(showHelp, 400); });
+      a.innerHTML = a.innerHTML.replace(/Download for Mac/, 'Get it from Microsoft Store').replace(/for Mac/, 'for Windows').replace(/Download Glance$/, 'Get Glance from Microsoft Store');
     });
 
     var kbd = document.querySelector('.hero kbd.opt');
     if (kbd) { kbd.setAttribute('aria-label', 'Ctrl'); var g = kbd.querySelector('.g'), w = kbd.querySelector('.w'); if (g) g.textContent = 'Ctrl'; if (w) w.textContent = ''; }
     var sub = document.querySelector('.hero .sub');
-    if (sub) sub.innerHTML = sub.innerHTML.replace('A small app for Mac, and now Windows. Select a word, tap Option,', 'Now on Windows (beta). Select a word, tap Ctrl,');
+    if (sub) sub.innerHTML = sub.innerHTML.replace('A small app for Mac, and now Windows. Select a word, tap Option,', 'Now on the Microsoft Store. Select a word, tap Ctrl,');
     var step2 = document.querySelector('.hsteps .h2');
     if (step2) step2.innerHTML = 'Tap <span class="key">Ctrl</span>';
     var pill = document.querySelector('.newwin');
-    if (pill) { pill.href = 'install.html#windows'; pill.querySelector('span').textContent = 'Glance for Windows is here. See the 1-minute setup'; }
+    if (pill) { pill.href = STORE; pill.querySelector('span').textContent = 'Glance is now on the Microsoft Store'; }
     var meta = document.querySelector('.hero .meta');
-    if (meta) meta.innerHTML = 'Free beta · Windows 10 and 11 · No permissions to set up · <a href="install.html#windows" style="white-space:nowrap">1-minute setup</a>';
+    if (meta) meta.innerHTML = 'Free · Windows 10 and 11 · Installs from the Microsoft Store · No permissions to set up';
     var heads = document.querySelector('.hero .heads');
-    if (heads) heads.innerHTML = '<span class="ok">✓ Safe to download</span> · New app from an independent developer. The first time, Windows shows <b>“Windows protected your PC”</b>: click <b>More info</b>, then <b>Run anyway</b>. <a href="install.html#windows">Show me</a>.';
+    if (heads) heads.innerHTML = '<span class="ok">✓ From the Microsoft Store</span> · Click Get, then Open. No security warnings, and it updates itself.';
     var css = document.createElement('style');
     css.textContent = '.is-win #stuck{display:none!important}.is-win .step:not(#windows){display:none}' ;
     // Setup page header and contents list
