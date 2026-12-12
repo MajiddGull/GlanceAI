@@ -8,6 +8,14 @@
     <!-- Each release adds an <item> here with sparkle:version (CFBundleVersion) and an
          enclosure signed with: swift scripts/update-sign.swift sign build/Glance.zip -->
     <item>
+      <title>Glance 1.0.6</title>
+      <pubDate>Fri, 11 Dec 2026 21:06:24 +0000</pubDate>
+      <sparkle:version>20261212023536</sparkle:version>
+      <sparkle:shortVersionString>1.0.6</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/MajiddGull/GlanceAI/releases/download/v1.0.6/Glance.zip" sparkle:edSignature="7dqQhWrRWrR3Nk3AfS8ZcQED4ByJ4Xp0/JkFBRwe2N2Pmo9GIQZ7Bd0uO9XF5CMH0HzT3uCFq4VkLhtoD2GLDQ==" length="4277491" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Glance 1.0.5</title>
       <description><![CDATA[<h3>A livelier Today and Library</h3><ul><li>Today's review: three of your saved words a day on a card you flip to check yourself. Reviews count toward your streak.</li><li>Your streak: the week's days light up as you read.</li><li>Trial timeline: see exactly when Pro ends and how many words you've saved.</li><li>Library: your Tricky words and the words you keep meeting, in their own rows.</li><li>New motion: cards tilt, pages turn, buttons respond. It all turns off with Reduce Motion.</li></ul>]]></description>
       <pubDate>Fri, 11 Dec 2026 08:53:02 +0000</pubDate>
