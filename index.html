@@ -495,7 +495,7 @@ mark.rv-mark.in { background-size: 100% 100% }
 <meta property="og:image" content="https://readwithglance.app/img/og-card-3.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Glance for Mac: stuck on a word? Tap Option. Works in any app, reads scanned PDFs too, meaning in 0.55 seconds, explained in your sentence, private with no account. Free for Mac.">
+<meta property="og:image:alt" content="Glance for Mac and Windows: stuck on a word? Select it, tap one key. Works in any app, reads scanned PDFs too, explained in your sentence, private with no account. Free to download.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Glance is now on Windows: stuck on a word? Tap Ctrl.">
 <meta name="twitter:description" content="Now on Windows and Mac. Select a word, tap one key, and Glance explains what it means in that sentence, in plain words. Free to download.">
@@ -570,10 +570,10 @@ mark.rv-mark.in { background-size: 100% 100% }
       <li><b>The meaning in 0.55 seconds</b><span>From tapping ⌥ to the full answer. No copying, no switching apps.</span></li>
       <li><b>Explained in your sentence</b><span>What the word means here, plus the sentence rewritten in plain words.</span></li>
       <li><b>Works in any app</b><span>Safari, Chrome, PDFs, Word, Notes, email and more.</span></li>
-      <li><b>Reads scanned PDFs <em class="new">New</em></b><span>Point at a word on a scanned page and tap ⌥. Text recognition runs on your Mac.</span></li>
+      <li><b>Reads scanned PDFs <em class="new">New</em></b><span>Point at a word on a scanned page and tap ⌥. Text recognition runs on your computer.</span></li>
       <li><b>Answers in your language</b><span>Get explanations in 19 languages, including Hindi, Urdu, Spanish, Arabic and Chinese. Pick one in Settings.</span></li>
       <li><b>Ask a follow-up</b><span>Continue in ChatGPT or Claude with the word and its passage already filled in.</span></li>
-      <li><b>A library of your words</b><span>Every word you look up, saved on your Mac to review later. Part of Pro.</span></li>
+      <li><b>A library of your words</b><span>Every word you look up, saved on your computer to review later. Part of Pro.</span></li>
       <li><b>Private by design</b><span>Only the words you select are read, only when you tap ⌥. No account.</span></li>
       <li><b>Free to start</b><span>15 explanations a day, free. Every feature free for 7 days.</span></li>
     </ul>
@@ -592,7 +592,7 @@ mark.rv-mark.in { background-size: 100% 100% }
   <div class="wrap">
     <p class="kicker"><span class="ga" data-ga="hello"></span>Try me, no install needed</p>
     <h2 id="try-h">Select any word. Tap <span class="key">⌥</span>. See what happens.</h2>
-    <p class="lead">Just like on your Mac: highlight a word below, then tap the Option key. No keyboard? Tap the little button that appears, or a yellow word.</p>
+    <p class="lead">Just like in the app: highlight a word below, then tap the Option key (Ctrl on Windows). No keyboard? Tap the little button that appears, or a yellow word.</p>
     <div class="try">
       <div class="tabs" role="tablist" aria-label="Reading samples">
         <button class="tab" role="tab" aria-selected="true" data-t="exam">Biology notes</button>
@@ -601,7 +601,7 @@ mark.rv-mark.in { background-size: 100% 100% }
         <button class="tab" role="tab" aria-selected="false" data-t="paper">Research paper</button>
       </div>
       <div class="page" id="page" role="tabpanel" aria-live="polite"></div>
-      <p class="demo-note">These demo answers were written in advance. On your Mac, every answer is written fresh for your page.</p>
+      <p class="demo-note">These demo answers were written in advance. In the app, every answer is written fresh for your page.</p>
     </div>
   </div>
 </section>
@@ -697,7 +697,7 @@ mark.rv-mark.in { background-size: 100% 100% }
     <div class="priv">
       <p>Only the words you select are read, only when you tap Option.</p>
       <p>Only the words you select are sent to write the explanation. Nothing is stored.</p>
-      <p>Notes stay on your Mac. No account, no ads, no tracking.</p>
+      <p>Notes stay on your computer. No account, no ads, no tracking.</p>
     </div>
     <div class="acts">
       <a class="btn sun" id="dlSetup" href="https://glance-api.readwithglance.workers.dev/dl"><svg><use href="#dl"/></svg>Download for Mac</a>
@@ -755,8 +755,8 @@ mark.rv-mark.in { background-size: 100% 100% }
     <img loading="lazy" src="img/scenes/10-everyone.jpg" width="1400" height="933" alt="Readers of all ages sitting on a giant open book, smiling up at GlanceAI, a small glowing yellow helper.">
     <div>
       <h2 id="fin-h">Read anything. Understand it the first time.</h2>
-      <p class="lead">Free to download, with 15 explanations a day. Mac only.</p>
-      <div class="acts"><a class="btn sun" href="https://glance-api.readwithglance.workers.dev/dl"><svg><use href="#dl"/></svg>Download for Mac, free</a></div>
+      <p class="lead">Free to download, with 15 explanations a day. For Mac and Windows.</p>
+      <div class="acts"><a class="btn sun" href="https://glance-api.readwithglance.workers.dev/dl"><svg><use href="#dl"/></svg>Download for Mac, free</a><a class="btn ghost winbtn" href="https://apps.microsoft.com/detail/9NB65XVPJS4R?referrer=site"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.8 6.8 2v5.4H1.5zM8 1.8l6.5-.9v6.5H8zM1.5 8.6h5.3V14l-5.3-.8zM8 8.6h6.5v6.5L8 14.2z" fill="currentColor"/></svg>Get it for Windows</a></div>
     </div>
   </div>
 </section>
@@ -888,7 +888,7 @@ mark.rv-mark.in { background-size: 100% 100% }
     for (const k of keys) if (k.includes(t) && t.length > 3) return [k, ...g[k]];
     const words = t.split(' ').filter(w => !STOP.has(w));
     if (!words.length) return [t || text, 'That’s an everyday word, you’ve got this one! I’m best with the tricky ones. Try a yellow word.', 'everyday word'];
-    return [t, 'On your Mac I’d explain this one too. In this demo I only know the words on this page, so try a yellow one!', ''];
+    return [t, 'In the app I’d explain this one too. In this demo I only know the words on this page, so try a yellow one!', ''];
   }
   function selRect() {
     const sel = getSelection(); if (!sel.rangeCount || sel.isCollapsed) return null;

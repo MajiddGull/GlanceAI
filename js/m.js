@@ -32,6 +32,7 @@
       if (!a) return;
       if (/workers\.dev\/dl|Glance\.dmg/.test(a.href) && !document.documentElement.classList.contains('not-mac')) send('download');
       else if (/dodopayments\.com\/buy/.test(a.href)) send('buy');
+      else if (/apps\.microsoft\.com/.test(a.href)) send('store');
     }, true);
   } catch (e) {}
 })();

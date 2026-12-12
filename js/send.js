@@ -90,9 +90,9 @@
     if (ih && /Set up Glance/.test(ih.textContent)) {
       ih.textContent = 'Set up Glance on Windows in about a minute';
       var isub = document.querySelector('header.top .sub');
-      if (isub) isub.innerHTML = 'Download, click through one Windows warning, and you’re done. Then select a word, tap <span class="key">Ctrl</span>, and read what it means right where you are. No account, no permissions.';
+      if (isub) isub.innerHTML = 'Click Get in the Microsoft Store, then Open, and you’re done. Then select a word, tap <span class="key">Ctrl</span>, and read what it means right where you are. No account, no permissions.';
       var im = document.querySelector('header.top .acts .meta');
-      if (im) im.textContent = 'Free beta · Windows 10 and 11';
+      if (im) im.textContent = 'Free · Windows 10 and 11 · From the Microsoft Store';
       var toc = document.querySelector('.toc');
       if (toc) toc.innerHTML = '<p>On this page</p><ol><li><a href="#windows">Set up on Windows</a></li></ol><p style="margin-top:14px;font-weight:700"><a href="#safe">Is it safe?</a> · <a href="#pricing">Pricing</a></p>';
     }
