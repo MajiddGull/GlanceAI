@@ -32,7 +32,7 @@
     '.wl-fine{margin:8px 0 0;font-size:13px;color:var(--ink2,#6a5c4a)}' +
     '.wl-err{color:#a1361b}' +
     '.wl-done .wl-h b{background:var(--sun,#F5D34A);padding:0 6px;border-radius:6px}' +
-    '@media (max-width:520px){.wl{grid-template-columns:1fr;gap:12px}.wl-key{width:52px;height:52px;font-size:17px}}';
+    '@media (max-width:520px){.wl{grid-template-columns:1fr;gap:12px;padding:16px 18px}.wl-key,.hero .newwin{display:none}}';
   document.head.appendChild(css);
 
   var BTN = os === 'linux' ? 'Tell me about Linux' : 'Email me the link';
@@ -42,8 +42,8 @@
   box.innerHTML =
     '<div class="wl-key" aria-hidden="true"><span>⌥</span><span>Ctrl</span></div>' +
     '<div class="wl-body">' +
-      '<p class="wl-h">' + (os === 'linux' ? 'Glance runs on Windows and Mac' : 'Glance is now on Windows') + '</p>' +
-      '<p class="wl-p">' + (os === 'linux' ? 'Not on Linux yet. Leave your email and I’ll write once if it comes.' : 'Select a word, tap <kbd>Ctrl</kbd>, get the meaning in your sentence. On your phone right now? Leave your email and I’ll send you the download link for your PC or Mac.') + '</p>' +
+      '<p class="wl-h">' + (os === 'linux' ? 'Glance runs on Windows and Mac' : 'Get Glance on your computer') + '</p>' +
+      '<p class="wl-p">' + (os === 'linux' ? 'Not on Linux yet. Leave your email and I’ll write once if it comes.' : (window.GLANCE_MOBILE ? 'On your phone now? ' : '') + 'Leave your email. I’ll send you the link for Mac or Windows.') + '</p>' +
       '<form novalidate><input type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Your email">' +
       '<input class="hp" name="hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button type="submit">' + BTN + '</button></form>' +

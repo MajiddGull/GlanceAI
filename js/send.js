@@ -45,7 +45,7 @@
     var sib = host.nextElementSibling;
     if (sib && sib.classList.contains('mob')) return;
     var p = document.createElement('p'); p.className = 'mob';
-    p.innerHTML = 'Glance runs on Mac. Send yourself the link and open it there, or <a href="' + mail + '">email it to me</a>.';
+    p.innerHTML = 'Glance runs on Mac and Windows. Send yourself the link and open it on your computer, or <a href="' + mail + '">email it to me</a>.';
     p.querySelector('a').addEventListener('click', count);
     host.insertAdjacentElement('afterend', p);
   });

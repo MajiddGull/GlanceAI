@@ -1,6 +1,7 @@
 // Cookie-free visit counter. Sends only: the page path, the referring site's domain, an outreach
 // tag from ?ref= (letters, numbers, - and _), whether a download, buy or "Send to my Mac" button was clicked,
-// and whether the launch video was played.
+// whether the launch video was played (started, half, to the end), whether the live demo was tried,
+// and which parts of the home page came on screen (section names only, once each).
 // No cookies and no IP kept. Nothing is stored on visitors' devices, except the owner's opt-out switch below.
 // Not loaded on the thank-you page.
 (function () {
@@ -25,8 +26,25 @@
     send('view');
     window.glanceSend = send;  // used by send.js
     if (src) tag('s', src);
-    var played = false;
-    document.addEventListener('play', function (e) { if (!played && e.target.classList && e.target.classList.contains('lvid')) { played = true; send('play'); } }, true);
+    var once = {}, first = function (ev) { if (!once[ev]) { once[ev] = 1; send(ev); } };
+    document.addEventListener('play', function (e) { if (e.target.classList && e.target.classList.contains('lvid')) first('play'); }, true);
+    document.addEventListener('timeupdate', function (e) {
+      var v = e.target; if (!v.classList || !v.classList.contains('lvid') || !v.duration) return;
+      if (v.currentTime > v.duration * .5) first('play-half');
+      if (v.currentTime > v.duration * .93) first('play-end');
+    }, true);
+    // How far people get: each home-page section counts once, after a second on screen.
+    if ('IntersectionObserver' in window && /^\/(index\.html)?$/.test(location.pathname)) {
+      var wait = {}, io = new IntersectionObserver(function (es) {
+        es.forEach(function (x) {
+          var id = x.target.id; clearTimeout(wait[id]);
+          if (x.isIntersecting) wait[id] = setTimeout(function () { first('see-' + id); io.unobserve(x.target); }, 1000);
+        });
+      }, { rootMargin: '-35% 0px -35% 0px' });
+      ['get', 'feats', 'watch', 'try', 'compare', 'readers', 'pricing', 'setup', 'faq'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+      var pg = document.getElementById('page');
+      if (pg) ['pointerup', 'keyup'].forEach(function (n) { pg.addEventListener(n, function () { first('demo'); }); });
+    }
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;

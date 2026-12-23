@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Glance: stuck on a word? Tap one key. Now on Windows and Mac</title>
-<meta name="description" content="Glance is a small app for Windows and Mac. Select a word you don't understand, tap one key (Ctrl on Windows, Option on Mac), and a card explains what it means in that sentence, in plain words. Free to download.">
+<title>Glance: Explain Any Word in Context, One Key | Mac &amp; Windows</title>
+<meta name="description" content="Glance explains any highlighted word in context, in any app or PDF, without leaving the page. Tap one key (Ctrl on Windows, Option on Mac). For students, researchers and English learners. Free to download.">
+<link rel="canonical" href="https://readwithglance.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,500&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
@@ -62,8 +63,8 @@ nav .links a { text-decoration: none } nav .links a:hover { color: var(--ink) }
 nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; box-shadow: 0 4px 0 rgba(0,0,0,.18) }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 44px; align-items: center; padding-block: 30px 24px }
-.hero h1 { font-size: clamp(40px, min(4.6vw, 7.4vh), 68px); line-height: 1.02; font-weight: 400 }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 44px; align-items: start; padding-block: 30px 24px }
+.hero h1 { font-size: clamp(40px, min(3.7vw, 5.9vh), 54px); line-height: 1.02; font-weight: 400 }
 .newwin { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px; padding: 8px 14px 8px 12px; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 16px/1.2 var(--ui); text-decoration: none }
 .newwin i { width: 9px; height: 9px; border-radius: 50%; background: #7bd389; box-shadow: 0 0 0 4px rgba(123,211,137,.25) }
 .newwin b { color: var(--sun); font-weight: 800 }
@@ -73,7 +74,7 @@ nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; box-shadow: 0 4px 0
 .newwin:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px }
 .hero h1 .say { display: block; font-size: clamp(19px, 2.2vw, 26px); font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-bottom: 14px; font-family: var(--ui) }
 .hero p.sub { margin-top: 22px; font-size: 19.5px; color: var(--ink2); max-width: 32rem }
-.hero .acts { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
+.hero .acts { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
 .hero .meta { margin-top: 16px; font-size: 14.5px; color: var(--ink3); font-weight: 600 }
 .hero .heads { margin-top: 10px; max-width: 33rem; font-size: 14px; line-height: 1.55; color: var(--ink3) }
 .hero .heads a { color: var(--ink2); font-weight: 800 }
@@ -352,7 +353,7 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 .plat li b { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 9px; background: var(--paper); border: 1px solid var(--line);
   box-shadow: 0 2px 0 var(--line); font: 800 13px/1 var(--ui); color: var(--ink) }
 .plat li:not(:last-child)::after { content: ""; position: absolute; left: 14px; top: 30px; height: 10px; border-left: 2px dotted var(--line) }
-.plat .btn { margin-top: 22px; justify-content: center; height: 50px; font-size: 15.5px }
+.plat .btn { flex: none; margin-top: 22px; justify-content: center; height: 50px; font-size: 15.5px }
 .plat .btn[aria-disabled="true"] { pointer-events: none; opacity: .55; box-shadow: inset 0 0 0 2px var(--line); background: transparent; color: var(--ink) }
 .plat .tag { position: absolute; top: 20px; right: 20px; font-size: 12.5px; font-weight: 800; padding: 5px 10px; border-radius: 99px; background: color-mix(in srgb, var(--sun) 40%, transparent); color: var(--sunInk) }
 .plat.wait .tag { background: var(--paper); color: var(--ink3); border: 1px solid var(--line) }
@@ -500,6 +501,8 @@ mark.rv-mark.in { background-size: 100% 100% }
 <meta name="twitter:title" content="Glance is now on Windows: stuck on a word? Tap Ctrl.">
 <meta name="twitter:description" content="Now on Windows and Mac. Select a word, tap one key, and Glance explains what it means in that sentence, in plain words. Free to download.">
 <meta name="twitter:image" content="https://readwithglance.app/img/og-card-3.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Glance", "url": "https://readwithglance.app/", "image": "https://readwithglance.app/img/icon-512.png", "applicationCategory": "EducationalApplication", "operatingSystem": "macOS 14 or later, Windows 10, Windows 11", "description": "Glance explains any word you select, in the sentence you are reading. Select a word in any app or PDF, tap one key, and get the meaning that fits that sentence in plain words.", "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Glance Pro (monthly)", "price": "5", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Glance Pro (yearly)", "price": "40", "priceCurrency": "USD"}], "author": {"@type": "Person", "name": "Majid Gul"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Glance?", "acceptedAnswer": {"@type": "Answer", "text": "Glance is a small app for Mac (M1 or newer) and Windows 10 and 11 that explains any word you select, in the sentence you are reading. Select a word in any app or PDF, tap one key (Option on Mac, Ctrl on Windows) and a card gives the meaning that fits that sentence, in plain words and in 19 languages. It is built for students and exam candidates, researchers, people reading contracts, and anyone reading in a second language. Glance is free for 15 explanations a day, with no account needed. Glance Pro is $5 a month or $40 a year (₹299 a month or ₹2,499 a year in India) and adds unlimited explanations and a saved library of your words."}}, {"@type": "Question", "name": "Why does my Mac say Apple couldn't verify Glance?", "acceptedAnswer": {"@type": "Answer", "text": "What to do: click Done (not Move to Trash), open System Settings → Privacy & Security, scroll down, click Open Anyway and confirm with your password or Touch ID. You only do this once. Step-by-step with pictures. Why: the full message says Apple could not verify “Glance” is free of malware that may harm your Mac or compromise your privacy. That's Apple's standard sentence for every app it hasn't checked itself. Glance is a new app from me, an independent developer, and it isn't in the App Store yet, so Apple hasn't checked it. It doesn't mean anything harmful was found. Here's exactly what Glance does."}}, {"@type": "Question", "name": "Where is the Option key?", "acceptedAnswer": {"@type": "Answer", "text": "On a Mac keyboard it is next to the space bar, marked ⌥ or “option”. On some keyboards it says alt. Tap it once on its own; holding it with other keys won't trigger Glance."}}, {"@type": "Question", "name": "What happens after the 7 days?", "acceptedAnswer": {"@type": "Answer", "text": "Glance keeps working for free: select a word, tap Option, read the meaning, up to 15 times a day. Words you already looked up open again without counting. Saving your words, jumping back to the sentence, deeper explanations and the weekly recap need Pro."}}, {"@type": "Question", "name": "Which apps does it work in?", "acceptedAnswer": {"@type": "Answer", "text": "Chrome, Safari, Preview PDFs, Notes, Mail, Word and most apps where you can select text. A few apps (some games and remote desktops) don't share their text with macOS."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. If you buy Pro, you'll get a key by email to unlock it."}}, {"@type": "Question", "name": "Windows or iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Windows 10 and 11: yes, get it free from the Microsoft Store. iPhone is on my list. Tell me you want it: readwithglance@gmail.com"}}]}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dl" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.6 8 10.8l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
@@ -516,8 +519,14 @@ mark.rv-mark.in { background-size: 100% 100% }
   <header class="hero" id="top">
     <div>
       <a class="newwin" href="#get"><i aria-hidden="true"></i><b>New</b><span>Now on the Microsoft Store. Chrome is next</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <h1><span class="say">Hi, I'm GlanceAI.</span>Stuck on a word? Tap <kbd class="opt" aria-label="Option"><span class="g" aria-hidden="true">⌥</span><span class="w" aria-hidden="true">option</span></kbd> and I'll explain&nbsp;it.</h1>
+      <h1><span class="say">Hi, I'm GlanceAI.</span>Stuck on a word? Tap <kbd class="opt" aria-label="Option"><span class="g" aria-hidden="true">⌥</span><span class="w" aria-hidden="true">option</span></kbd> and Glance explains it in your&nbsp;sentence.</h1>
       <p class="sub">A small app for Mac, and now Windows. Select a word, tap Option, and a card explains what it means <em>in that sentence</em>, right on the page.</p>
+      <div class="acts">
+        <a class="btn sun" href="https://glance-api.readwithglance.workers.dev/dl"><svg><use href="#dl"/></svg>Download for Mac</a>
+        <a class="btn ghost winbtn" href="https://apps.microsoft.com/detail/9NB65XVPJS4R?referrer=site"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.8 6.8 2v5.4H1.5zM8 1.8l6.5-.9v6.5H8zM1.5 8.6h5.3V14l-5.3-.8zM8 8.6h6.5v6.5L8 14.2z" fill="currentColor"/></svg>Get it for Windows</a>
+      </div>
+      <p class="meta">Free to download · Every feature free for 7 days · Mac (M1 or newer) and <a href="install.html?os=win#windows">Windows 10 and 11</a> · <a href="install.html" style="white-space:nowrap">5-minute setup</a></p>
+      <p class="heads"><span class="ok">✓ Safe to download</span> · New app from an independent developer, not in the App Store yet. The first time you open it, your Mac will ask you to confirm. Takes 30 seconds: <a href="install.html#s3">show me how</a>.</p>
       <ul class="hticks">
         <li>Answer in <b>0.55 seconds</b></li>
         <li>Works in <b>any app</b>, even scanned PDFs</li>
@@ -526,15 +535,9 @@ mark.rv-mark.in { background-size: 100% 100% }
         <li>Ask <b>ChatGPT or Claude</b> a follow-up</li>
         <li><b>Private</b>, no account</li>
       </ul>
-      <div class="acts">
-        <a class="btn sun" href="https://glance-api.readwithglance.workers.dev/dl"><svg><use href="#dl"/></svg>Download for Mac</a>
-        <a class="btn ghost winbtn" href="https://apps.microsoft.com/detail/9NB65XVPJS4R?referrer=site"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.8 6.8 2v5.4H1.5zM8 1.8l6.5-.9v6.5H8zM1.5 8.6h5.3V14l-5.3-.8zM8 8.6h6.5v6.5L8 14.2z" fill="currentColor"/></svg>Get it for Windows</a>
-      </div>
-      <p class="meta">Free to download · Every feature free for 7 days · Mac (M1 or newer) and <a href="install.html?os=win#windows">Windows 10 and 11</a> · <a href="install.html" style="white-space:nowrap">5-minute setup</a></p>
-      <p class="heads"><span class="ok">✓ Safe to download</span> · New app from an independent developer, not in the App Store yet. The first time you open it, your Mac will ask you to confirm. Takes 30 seconds: <a href="install.html#s3">show me how</a>.</p>
     </div>
     <figure class="hdemo" role="img" aria-label="Glance in action on a Mac: on a Wikipedia page, the word Kernels is selected, the Option key is tapped, and a card explains what it means in that sentence.">
-      <div class="hv"><video class="hvid" src="img/hero-loop.mp4" poster="img/hero-loop-poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="hv"><video class="hvid" src="img/hero-loop.mp4" poster="img/hero-loop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
       <button class="hsound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>Watch with sound<span>0:46</span></button></div>
       <ol class="hsteps" aria-hidden="true"><li class="h1">Select a word</li><li class="h2">Tap <span class="key">⌥</span> Option</li><li class="h3">Read the meaning</li></ol>
     </figure>
@@ -565,7 +568,7 @@ mark.rv-mark.in { background-size: 100% 100% }
 
 <section id="feats" aria-labelledby="feats-h">
   <div class="wrap">
-    <h2 id="feats-h">Everything Glance does</h2>
+    <h2 id="feats-h">A dictionary for PDFs, papers and editorials, without leaving the page</h2>
     <ul class="flist">
       <li><b>The meaning in 0.55 seconds</b><span>From tapping ⌥ to the full answer. No copying, no switching apps.</span></li>
       <li><b>Explained in your sentence</b><span>What the word means here, plus the sentence rewritten in plain words.</span></li>
@@ -633,10 +636,10 @@ mark.rv-mark.in { background-size: 100% 100% }
 <section id="readers" aria-labelledby="rd-h">
   <div class="wrap">
     <p class="kicker"><span class="ga" data-ga="reading"></span>Who it's for</p>
-    <h2 id="rd-h">Anyone who reads things that are hard to read</h2>
+    <h2 id="rd-h">Built for students, exam candidates, researchers and English learners</h2>
     <div class="readers">
       <figure class="rd"><img loading="lazy" src="img/scenes/02-exam-student.jpg" width="1400" height="933" alt="A student studying late under a mountain of textbooks, GlanceAI on his shoulder with a magnifying glass."><figcaption><b>Students and exam prep</b><span>Late nights, thick textbooks. Get the term without losing your place.</span><p class="eg"><mark>mitochondria</mark>: the cell’s power station. It turns food into energy.</p></figcaption></figure>
-      <figure class="rd"><img loading="lazy" src="img/scenes/01-researcher.jpg" width="1400" height="933" alt="A researcher surrounded by towering research papers while GlanceAI lights up one phrase with a torch."><figcaption><b>Research papers</b><span>Jargon, statistics and methods sections, in plain words.</span><p class="eg"><mark>p-value</mark>: how likely the result is just luck. Smaller means more likely it’s real.</p></figcaption></figure>
+      <figure class="rd"><img loading="lazy" src="img/scenes/01-researcher.jpg" width="1400" height="933" alt="A researcher surrounded by towering research papers while GlanceAI lights up one phrase with a torch."><figcaption><b>Research papers</b><span>Select any term in a PDF or paper and get what it means in that sentence, not a list of dictionary senses.</span><p class="eg"><mark>p-value</mark>: how likely the result is just luck. Smaller means more likely it’s real.</p></figcaption></figure>
       <figure class="rd"><img loading="lazy" src="img/scenes/06-second-language.jpg" width="1400" height="933" alt="A young woman watching words fly off her screen like paper birds; GlanceAI catches one."><figcaption><b>Reading in a second language</b><span>Idioms and tricky phrases, explained kindly.</span><p class="eg"><mark>break the ice</mark>: say something friendly so everyone relaxes.</p></figcaption></figure>
       <figure class="rd"><img loading="lazy" src="img/scenes/08-family.jpg" width="1400" height="933" alt="A grandmother and grandson reading an insurance form together, helped by GlanceAI."><figcaption><b>Contracts and official letters</b><span>Leases, insurance and tax letters. Know what you’re agreeing to.</span><p class="eg"><mark>deductible</mark>: the part of the bill you pay yourself before insurance pays the rest.</p></figcaption></figure>
     </div>
@@ -711,12 +714,13 @@ mark.rv-mark.in { background-size: 100% 100% }
     <p class="kicker"><span class="ga" data-ga="thinking"></span>Questions</p>
     <h2 id="faq-h">Good questions</h2>
     <div class="faq">
+      <details open><summary>What is Glance?</summary><p>Glance is a small app for Mac (M1 or newer) and Windows 10 and 11 that explains any word you select, in the sentence you are reading. Select a word in any app or PDF, tap one key (Option on Mac, Ctrl on Windows) and a card gives the meaning that fits that sentence, in plain words and in 19 languages.</p><p>It is built for students and exam candidates, researchers, people reading contracts, and anyone reading in a second language. Glance is free for 15 explanations a day, with no account needed. Glance Pro is $5 a month or $40 a year (₹299 a month or ₹2,499 a year in India) and adds unlimited explanations and a saved library of your words.</p></details>
       <details><summary>Why does my Mac say Apple couldn't verify Glance?</summary><p><b>What to do:</b> click <b>Done</b> (not Move to Trash), open <b>System Settings → Privacy &amp; Security</b>, scroll down, click <b>Open Anyway</b> and confirm with your password or Touch ID. You only do this once. <a href="install.html#s3">Step-by-step with pictures</a>.</p><p><b>Why:</b> the full message says Apple could not verify “Glance” is free of malware that may harm your Mac or compromise your privacy. That's Apple's standard sentence for every app it hasn't checked itself. Glance is a new app from me, an independent developer, and it isn't in the App Store yet, so Apple hasn't checked it. It doesn't mean anything harmful was found. <a href="install.html#safe">Here's exactly what Glance does</a>.</p></details>
       <details><summary>Where is the Option key?</summary><p>On a Mac keyboard it is next to the space bar, marked ⌥ or “option”. On some keyboards it says alt. Tap it once on its own; holding it with other keys won't trigger Glance.</p></details>
       <details><summary>What happens after the 7 days?</summary><p>Glance keeps working for free: select a word, tap Option, read the meaning, up to 15 times a day. Words you already looked up open again without counting. Saving your words, jumping back to the sentence, deeper explanations and the weekly recap need Pro.</p></details>
       <details><summary>Which apps does it work in?</summary><p>Chrome, Safari, Preview PDFs, Notes, Mail, Word and most apps where you can select text. A few apps (some games and remote desktops) don't share their text with macOS.</p></details>
       <details><summary>Do I need an account?</summary><p>No. If you buy Pro, you'll get a key by email to unlock it.</p></details>
-      <details><summary>Windows or iPhone?</summary><p>Windows 10 and 11: yes, <a href="install.html?os=win#windows">get the free beta</a>. iPhone is on my list. Tell me you want it: readwithglance@gmail.com</p></details>
+      <details><summary>Windows or iPhone?</summary><p>Windows 10 and 11: yes, <a href="install.html?os=win#windows">get it free from the Microsoft Store</a>. iPhone is on my list. Tell me you want it: readwithglance@gmail.com</p></details>
     </div>
   </div>
 </section>
@@ -764,7 +768,7 @@ mark.rv-mark.in { background-size: 100% 100% }
 <div class="wrap">
   <footer>
     <a class="brand" href="#top" style="font-size:16px"><span class="ga" data-ga="idle" style="width:30px;height:30px"></span>Glance</a>
-    <a href="install.html">Set up</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="terms.html#refunds">Refunds</a>
+    <a href="install.html">Set up</a><a href="look-up-words-in-pdf.html">Look up words in a PDF</a><a href="editorial-vocabulary.html">Editorial vocabulary</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="terms.html#refunds">Refunds</a>
     <a href="mailto:readwithglance@gmail.com">readwithglance@gmail.com</a>
     <span class="sp">Made by Majid Gul · <a href="https://x.com/MajidGulll" rel="noopener">@MajidGulll</a></span>
   </footer>
