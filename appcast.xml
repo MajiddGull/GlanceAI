@@ -8,6 +8,15 @@
     <!-- Each release adds an <item> here with sparkle:version (CFBundleVersion) and an
          enclosure signed with: swift scripts/update-sign.swift sign build/Glance.zip -->
     <item>
+      <title>Glance 1.0.9</title>
+      <description><![CDATA[<h3>Your sentence, in more apps</h3><ul><li>Glance now finds the sentence around your word in apps that don't share their text, like the Zotero PDF reader. This needs Screen Recording turned on for Glance. The picture stays on your Mac.</li><li>After your first explanation, a small card shows where Glance lives and offers to start it when you sign in. You choose.</li><li>Clearer privacy text in the app and on the website.</li></ul>]]></description>
+      <pubDate>Wed, 23 Dec 2026 17:14:05 +0000</pubDate>
+      <sparkle:version>20261223224352</sparkle:version>
+      <sparkle:shortVersionString>1.0.9</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/MajiddGull/GlanceAI/releases/download/v1.0.9/Glance.zip" sparkle:edSignature="FfPyKKNxeBTWeCYAMWIG7nfHn8iaBunuJkFr9n356BizK3MeeDKNCDKlgi0yidiS/87Q9bgbz1QTBsHylLkTCg==" length="5358650" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Glance 1.0.8</title>
       <pubDate>Sun, 13 Dec 2026 17:36:55 +0000</pubDate>
       <sparkle:version>20261213230644</sparkle:version>

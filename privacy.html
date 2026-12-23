@@ -67,7 +67,7 @@ footer a { color: inherit; text-decoration: none } footer a:hover { color: var(-
 <div class="wrap">
   <nav aria-label="Main"><a href="/">Glance</a><a class="back" href="/">Back to Glance</a></nav>
   <h1>Privacy Policy</h1>
-  <p class="lead">Effective 23 December 2026 (updates the email list section now that Windows has launched). Glance is an app for Mac and Windows, and an extension for Chrome, made by one independent developer, Majid Gul, in India. This policy explains what data Glance and this website handle, why, and what you can ask for.</p>
+  <p class="lead">Effective 23 December 2026 (explains how Glance reads the screen in apps that don’t share their text). Glance is an app for Mac and Windows, and an extension for Chrome, made by one independent developer, Majid Gul, in India. This policy explains what data Glance and this website handle, why, and what you can ask for.</p>
   <p class="note"><strong>In short:</strong> Glance has no accounts and no third-party tracking. Your notes stay on your Mac. When you tap the trigger key, the text you selected passes through GlanceAI's small server to Groq, which writes the explanation. The server doesn't store your text.</p>
   <div class="toc"><strong>Contents</strong><ol>
     <li><a href="#who">Who is responsible</a></li><li><a href="#leaves">What leaves your Mac</a></li><li><a href="#stays">What stays on your Mac</a></li><li><a href="#chrome">Glance for Chrome</a></li>
@@ -91,6 +91,7 @@ footer a { color: inherit; text-decoration: none } footer a:hover { color: var(-
       <tr><td>A request for the update list (no personal data; your IP address is visible to the host)</td><td>GitHub, which hosts the update list</td><td>About once a day, if automatic updates are on</td></tr>
     </tbody></table></div>
   <p>Glance never records your keystrokes, takes screenshots, or reads anything until you tap the trigger key. It watches only for a lone tap of that key.</p>
+  <p><strong>Reading the screen:</strong> some apps and scanned pages don't share their text. If you have turned on Screen Recording for Glance on your Mac, then at the moment you tap the key Glance reads the words in the window you are using, or around your pointer. This happens on your Mac. The picture is never saved or sent; only the text near the word you chose is sent, as in the table above.</p>
   <p><strong>What GlanceAI's server keeps:</strong> never your selected text or the explanation. It keeps only counters: how many lookups each install ID and each network (stored as a one-way hash of the IP address) made each day, the date each install ID was first seen, and which setup steps each install ID reached (opened Glance, turned on Accessibility, finished setup, chose whether Glance starts when you sign in), and a cached yes/no for whether a licence key is valid (stored as a one-way hash). These are used to apply fair daily limits, and as totals to see how many people use Glance, how many come back, and which setup step is hard. They are never linked to your name, your email or what you read.</p>
 
   <h2 id="chrome">Glance for Chrome (the browser extension)</h2>
