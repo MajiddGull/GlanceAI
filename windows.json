@@ -1,6 +1,6 @@
 {
-  "version": "0.1.0",
-  "notes": "First Windows beta.",
-  "x64": { "url": "https://github.com/MajiddGull/GlanceAI/releases/download/win-v0.1.0/Glance-Windows-x64.exe", "sha256": "8158ae5232065fdb4941fa1dc3e56abb495baef6e875697da34b73d0c6fac266" },
-  "arm64": { "url": "https://github.com/MajiddGull/GlanceAI/releases/download/win-v0.1.0/Glance-Windows-arm64.exe", "sha256": "7b4e1caec46b42547719e0a5e9a00d49853390bcb671f725e9a42e03c643d80e" }
+  "version": "1.0.11",
+  "notes": "A new 3D paper look, and a new answer card.",
+  "x64": { "url": "https://github.com/MajiddGull/GlanceAI/releases/download/win-v1.0.11/Glance-Windows-x64.exe", "sha256": "268135413e6563994b23d02140b45a10f21f3951582177e36d053f5598be439f" },
+  "arm64": { "url": "https://github.com/MajiddGull/GlanceAI/releases/download/win-v1.0.11/Glance-Windows-arm64.exe", "sha256": "5be2f35f8d7346ce594d57210833a97c99233a9c54b754c859dc421ae0b8494e" }
 }

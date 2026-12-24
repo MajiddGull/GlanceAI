@@ -8,6 +8,14 @@
     <!-- Each release adds an <item> here with sparkle:version (CFBundleVersion) and an
          enclosure signed with: swift scripts/update-sign.swift sign build/Glance.zip -->
     <item>
+      <title>Glance 1.0.11</title>
+      <pubDate>Thu, 24 Dec 2026 12:15:49 +0000</pubDate>
+      <sparkle:version>20261224174537</sparkle:version>
+      <sparkle:shortVersionString>1.0.11</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/MajiddGull/GlanceAI/releases/download/v1.0.11/Glance.zip" sparkle:edSignature="KlSU2GLAGXJB0M07C8Vb0OGMyROJhAuFG9WC0ZvP5Wc/KMUQK8f13GZEbZKP2E8dP+dADBOfAapAdoVynixbCA==" length="5249477" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Glance 1.0.10</title>
       <description><![CDATA[<h3>A new, simpler Glance</h3><ul><li>The whole app is now a 3D paper world, like the website. Pull the lamp for day or night.</li><li>Much less clutter: just Today, Library and Settings.</li><li>Daily review: a word you knew flies away and comes back days later.</li><li>Undo when you delete a word.</li><li>An Update Glance button shows in the sidebar when a new version is ready.</li></ul>]]></description>
       <pubDate>Thu, 24 Dec 2026 11:41:22 +0000</pubDate>
