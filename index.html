@@ -74,8 +74,8 @@ nav .btn { height: 42px; padding: 0 18px; font-size: 14.5px; box-shadow: 0 4px 0
 .newwin:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px }
 .hero h1 .say { display: block; font-size: clamp(19px, 2.2vw, 26px); font-weight: 500; color: var(--ink2); letter-spacing: 0; margin-bottom: 14px; font-family: var(--ui) }
 .hero p.sub { margin-top: 22px; font-size: 19.5px; color: var(--ink2); max-width: 32rem }
-.hero .acts { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
-.hero .meta { margin-top: 16px; font-size: 14.5px; color: var(--ink3); font-weight: 600 }
+.hero .acts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center }
+.hero .meta { margin-top: 22px; font-size: 14.5px; color: var(--ink3); font-weight: 600 }
 .hero .heads { margin-top: 10px; max-width: 33rem; font-size: 14px; line-height: 1.55; color: var(--ink3) }
 .hero .heads a { color: var(--ink2); font-weight: 800 }
 
@@ -523,16 +523,13 @@ mark.rv-mark.in { background-size: 100% 100% }
       <p class="sub">A small app for Mac, and now Windows. Select a word, tap Option, and a card explains what it means <em>in that sentence</em>, right on the page.</p>
       <div class="acts">
         <a class="btn sun" href="https://glance-api.readwithglance.workers.dev/dl"><svg><use href="#dl"/></svg>Download for Mac</a>
-        <a class="btn ghost winbtn" href="https://apps.microsoft.com/detail/9NB65XVPJS4R?referrer=site"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.8 6.8 2v5.4H1.5zM8 1.8l6.5-.9v6.5H8zM1.5 8.6h5.3V14l-5.3-.8zM8 8.6h6.5v6.5L8 14.2z" fill="currentColor"/></svg>Get it for Windows</a>
+        <a class="btn ghost trybtn" href="#try">Try it here, no download</a>
       </div>
       <p class="meta">Free to download · Every feature free for 7 days · Mac (M1 or newer) and <a href="install.html?os=win#windows">Windows 10 and 11</a> · <a href="install.html" style="white-space:nowrap">5-minute setup</a></p>
       <p class="heads"><span class="ok">✓ Safe to download</span> · New app from an independent developer, not in the App Store yet. The first time you open it, your Mac will ask you to confirm. Takes 30 seconds: <a href="install.html#s3">show me how</a>.</p>
       <ul class="hticks">
         <li>Answer in <b>0.55 seconds</b></li>
         <li>Works in <b>any app</b>, even scanned PDFs</li>
-        <li>Answers in <b>19 languages</b></li>
-        <li><b>Saves every word</b> with its sentence</li>
-        <li>Ask <b>ChatGPT or Claude</b> a follow-up</li>
         <li><b>Private</b>, no account</li>
       </ul>
     </div>
@@ -629,7 +626,7 @@ mark.rv-mark.in { background-size: 100% 100% }
       <div class="row"><b>Without Glance</b><p class="chips"><i>Copy</i><span class="g"><i class="arr">→</i><i>New tab</i></span><span class="g"><i class="arr">→</i><i>Type</i></span><span class="g"><i class="arr">→</i><i>Scroll</i></span><span class="g"><i class="arr">→</i><i>Find your place again</i></span></p></div>
       <div class="row"><b>With Glance</b><p class="chips me"><i>Tap ⌥</i><span>and the meaning is right there</span></p></div>
     </div>
-    <p class="fast">The answer appears in about a quarter of a second.</p>
+    <p class="fast">The answer appears in about half a second.</p>
   </div>
 </section>
 
@@ -926,18 +923,17 @@ mark.rv-mark.in { background-size: 100% 100% }
     pop.innerHTML = `<button class="close" aria-label="Close">×</button><div class="gh"><span class="ga">${GlanceAI.svg({ state: 'thinking', size: 44, id: 'pp' })}</span><span class="hw">${esc(shown)}</span></div>
       <p class="body" aria-live="polite"><span class="sk" style="width:92%"></span><span class="sk" style="width:70%"></span></p>
       <p class="dict" hidden></p>
-      <div class="foot"><span class="src">○ ${esc(S[cur].src)}</span><button class="cp" type="button">Copy</button><span class="t"></span></div>`;
+      <div class="foot"><span class="src">○ ${esc(S[cur].src)}</span><button class="cp" type="button">Copy</button></div>`;
     page.appendChild(pop); place(pop, rect);
     pop.querySelector('.close').onclick = closePop;
     flyTo(rect.right, rect.top);
-    const t0 = performance.now();
     setTimeout(() => {
       pop && (pop.querySelector('.gh .ga').innerHTML = GlanceAI.svg({ state: 'found', size: 44, id: 'pp2' }));
       const body = pop && pop.querySelector('.body'); if (!body) return;
       const words = meaning.split(' '); let k = 0; body.textContent = '';
       const tick = () => { if (!pop || !body.isConnected) return; k = Math.min(words.length, k + (RM ? words.length : 2)); body.textContent = words.slice(0, k).join(' '); if (k < words.length) setTimeout(tick, 18); else {
         const d = pop.querySelector('.dict'); if (dict) { d.hidden = false; d.textContent = '📖 ' + dict }
-        pop.querySelector('.t').textContent = ((performance.now() - t0) / 1000).toFixed(2) + ' s' } };
+        } };
       tick();
     }, RM ? 0 : 170);
     pop.querySelector('.cp').onclick = e => { navigator.clipboard && navigator.clipboard.writeText(shown + ': ' + meaning); e.target.textContent = 'Copied' };
@@ -995,7 +991,8 @@ mark.rv-mark.in { background-size: 100% 100% }
     dl.classList.toggle('beckon', inSetup && !overBtn);
     const vx = (gx - bx) * k, vy = (gy - by) * k; bx += vx; by += vy;
     buddy.style.transform = `translate(${bx}px, ${by}px) rotate(${Math.max(-14, Math.min(14, vx * 1.2))}deg)`;
-    buddy.style.opacity = (document.querySelector('.gpop') && !(tx !== null && t < tUntil - 500)) ? '0' : '1';
+    const under = document.elementFromPoint(mx, my);   // step aside where people read or select words
+    buddy.style.opacity = (under && under.closest('#page, .hero h1')) || (document.querySelector('.gpop') && !(tx !== null && t < tUntil - 500)) ? '0' : '1';
     if (talk) { say.textContent = talk; say.classList.add('on'); say.style.transform = `translate(${bx + 46}px, ${by - 8}px)` } else say.classList.remove('on');
     if (svg) GlanceAI.look(svg, Math.max(-1, Math.min(1, (inSetup ? (br.left - bx) / 200 : vx / 12))), Math.max(-1, Math.min(1, inSetup ? (br.top - by) / 200 : vy / 12)));
     requestAnimationFrame(loop);
