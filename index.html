@@ -17,10 +17,7 @@
   --display: "Young Serif", "New York", Georgia, serif; --read: "Literata", "New York", Georgia, serif; --ui: "Nunito", -apple-system, system-ui, sans-serif;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root {
-  --paper: #17130E; --sheet: #211B14; --ink: #F3EBDD; --ink2: #CBBFAD; --ink3: #B3A591; --line: rgba(243,235,221,.12);
-  --sun: #F5D34A; --sun2: #E9B92E; --sky: #2A2A30; --band: #2A221A; --bandFg: #F6F1E6;
-  --shadow: 0 2px 4px rgba(0,0,0,.4), 0 20px 50px rgba(0,0,0,.5); color-scheme: dark } }
+
 * { box-sizing: border-box }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
@@ -40,7 +37,7 @@ h1, h2 { text-wrap: balance; font-family: var(--display); font-weight: 400; lett
 .opt .g { align-self: flex-end; font-size: 1.25em }
 .opt .w { align-self: flex-start; font-size: 1em }
 mark { background: linear-gradient(transparent 55%, var(--sun) 55%, var(--sun) 92%, transparent 92%); color: inherit; padding: 0 .06em }
-@media (prefers-color-scheme: dark) { mark { background: linear-gradient(transparent 55%, rgba(245,211,74,.42) 55%, rgba(245,211,74,.42) 92%, transparent 92%) } }
+
 .btn { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 26px; border-radius: 999px; font: 800 16.5px/1 var(--ui);
   background: var(--ink); color: var(--paper); text-decoration: none; border: 0; cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.18);
   transition: transform .15s cubic-bezier(.22,1,.36,1), box-shadow .15s }
@@ -98,11 +95,11 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 .gpop { position: absolute; z-index: 7; width: min(380px, calc(100% - 24px)); border-radius: 20px; padding: 16px 20px 10px; color: #1B1B1D;
   background: rgba(255,249,236,.94); -webkit-backdrop-filter: blur(22px) saturate(1.5); backdrop-filter: blur(22px) saturate(1.5);
   border: 1px solid rgba(255,255,255,.7); box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 22px 60px rgba(0,0,0,.22); transform-origin: top left }
-@media (prefers-color-scheme: dark) { .gpop { background: rgba(43,36,27,.92); color: #F3EBDD; border-color: rgba(255,255,255,.08) } }
+
 .gpop .gh { display: flex; align-items: center; gap: 10px }
 .gpop .gh .ga { width: 44px; height: 44px; flex: none; margin: -6px -2px -6px -8px }
 .gpop .hw { font: 600 22px/1.2 "New York", "Literata", Georgia, serif; background: linear-gradient(transparent 58%, #F5D34A 58%, #F5D34A 90%, transparent 90%); color: inherit; padding: 0 3px }
-@media (prefers-color-scheme: dark) { .gpop .hw { background: linear-gradient(transparent 58%, rgba(245,211,74,.55) 58%, rgba(245,211,74,.55) 90%, transparent 90%) } }
+
 .gpop .body { margin-top: 10px; font: 400 17px/1.5 var(--read); min-height: 3em }
 .gpop .sk { display: block; height: 10px; border-radius: 6px; margin-top: 10px; background: linear-gradient(90deg, rgba(120,100,70,.14), rgba(120,100,70,.26), rgba(120,100,70,.14)); background-size: 200% 100% }
 @keyframes popIn { from { opacity: 0; transform: scale(.92) translateY(6px) } }
@@ -139,38 +136,17 @@ h2 { margin-top: 0; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.12; max-
 .not-mac .hero .acts { display: none }
 .not-mac .hero .wl { margin: 40px auto 0; text-align: left }
 
-/* Try it: GlanceAI says what to do, the paper is under it */
-.gpop, #next { scroll-margin-bottom: 24px }
-#page { margin-top: 20px; text-align: left; scroll-margin-top: 16px }
-.guide { display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 0 8px 12px }
-.guide > .ga { width: 64px; height: 64px; flex: none }
-.guide .do { flex: 1; font: 700 20px/1.4 var(--ui); color: var(--ink) }
-.guide .do .kbtn { font: 800 17px/1 var(--ui); margin: 0 3px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--line); vertical-align: 1px }
-.guide .do .kbtn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line) }
-.guide .btn { height: 48px; padding: 0 22px; font-size: 16px; flex: none }
-.sheet { position: relative; background: var(--sheet); border-radius: 24px; padding: 32px 44px 44px; box-shadow: var(--shadow); transition: min-height .28s cubic-bezier(.22,1,.36,1) }
-@media (prefers-reduced-motion: reduce) { .sheet { transition: none } }
-.sheet .top { display: flex; justify-content: space-between; gap: 16px; font: 700 16px/1.4 var(--ui); color: var(--ink3) }
-.sheet .txt { margin-top: 14px; font: 400 clamp(21px, 2.5vw, 26px)/1.65 var(--read) }
-.sheet .tw { background: linear-gradient(transparent 58%, var(--sun) 58%, var(--sun) 92%, transparent 92%); color: inherit; cursor: pointer; border-radius: 3px }
-@media (prefers-color-scheme: dark) { .sheet .tw { background: linear-gradient(transparent 58%, rgba(245,211,74,.45) 58%, rgba(245,211,74,.45) 92%, transparent 92%) } }
-.sheet .tw:focus-visible { outline: 3px solid var(--sun2); outline-offset: 3px }
-.note { margin-top: 14px; padding: 0 8px; font-size: 16px; color: var(--ink3) }
 /* The card, as it looks in the app */
 .gpop { width: min(440px, calc(100% - 32px)); padding: 20px 24px 12px; background: #FFF9F0; border-color: rgba(60,40,10,.10) }
-@media (prefers-color-scheme: dark) { .gpop { background: #2E261C; border-color: rgba(255,255,255,.10) } }
+
 .gpop .gh .ga { width: 56px; height: 56px }
 .gpop .hw { font: 600 24px/1.2 "Literata", Georgia, serif }
 .gpop .body { margin-top: 12px; font: 500 18px/1.5 var(--read); min-height: 0 }
 .gpop .body + .body { margin-top: 8px }
 .gpop .lab { font: 700 15px/1 var(--ui); color: #6E6457; margin-right: 6px }
-@media (prefers-color-scheme: dark) { .gpop .lab { color: #C3B7A4 } }
+
 .gpop .foot { font-size: 15px }
 .gpop .foot .src { opacity: 1; color: #6E6457; font-weight: 600 } .gpop .foot .cp { font: 700 15px var(--ui); min-height: 36px; padding: 4px 10px }
-@media (prefers-color-scheme: dark) { .gpop .foot .src { color: #C3B7A4 } }
-.sheet.fin-s { text-align: center; padding-block: 48px; display: grid; align-content: center; justify-items: center; gap: 18px }
-.sheet.fin-s h2 { max-width: 22ch } .sheet.fin-s p { font-size: 19px; color: var(--ink2); max-width: 32rem }
-.again { border: 0; background: none; font: 700 16px var(--ui); color: var(--ink2); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 10px }
 
 /* One word, three meanings */
 .same { margin-top: 32px; border-top: 1px solid var(--line) }
@@ -213,30 +189,144 @@ footer { font-size: 16px }
 @media (max-width: 640px) {
   nav.top { height: 68px } nav.top .links { display: none } nav.top .btn { height: 44px }
   section { padding-block: 72px 0 } .hero { padding-block: 20px 0 } .hero .sub { font-size: 18px }
-  #page { margin-top: 24px } .guide > .ga { width: 52px; height: 52px } .guide .do { font-size: 18px }
-  .sheet > #next { width: 100%; justify-content: center; margin-top: 20px }
-  .sheet { padding: 24px 20px 24px; min-height: 0 } .sheet.fin-s { padding-block: 48px }
-  .gpop { position: static; width: auto; margin: 20px -8px 0; padding: 18px 18px 10px }
   .same div { grid-template-columns: minmax(0, 1fr); gap: 6px } .two { grid-template-columns: minmax(0, 1fr) } .plan { padding: 24px 22px 26px } .plan .btn { width: 100%; justify-content: center }
 }
 
-/* Depth: papers on a desk, a page that turns, a card that lifts off the word. Off when the reader asks for less motion. */
-.stage { position: relative; perspective: 1700px; isolation: isolate }
-.stage::before, .stage::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 24px; background: color-mix(in srgb, var(--sheet) 82%, var(--ink3)); opacity: 0; transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .3s }
-.stage[data-left="1"]::before, .stage[data-left="2"]::before, .stage[data-left="3"]::before { opacity: .55; transform: translateY(9px) rotate(.7deg) }
-.stage[data-left="2"]::after, .stage[data-left="3"]::after { opacity: .35; transform: translateY(16px) rotate(-.9deg) }
-.sheet.turning { position: absolute; inset: 0 0 auto; z-index: 5; pointer-events: none; transform-origin: left center; backface-visibility: hidden }
-.note { margin-top: 30px }
-.kbtn.down { transform: translateY(3px); box-shadow: 0 0 0 var(--line) !important; background: var(--sun) !important; color: var(--sunInk) !important }
+
+/* ---------- The world: papers in deep space, the reader moves through them ---------- */
+html { scroll-behavior: auto; overflow-x: clip }
+body { background: var(--paper) }
+.topbar { position: fixed; inset: 0 0 auto; z-index: 20; background: linear-gradient(var(--paper) 62%, transparent) }
+.topbar a, .topbar .ga { position: relative }
+#world { position: fixed; inset: 0; z-index: 0; overflow: hidden; perspective: 1200px; perspective-origin: 50% 46%; background: radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--ink3) 16%, var(--paper)), var(--paper) 62%) }
+#cam { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; will-change: transform }
+.pg { position: absolute; left: 0; top: 0; background: var(--sheet); border-radius: 20px; color: var(--ink); box-shadow: 0 1px 2px rgba(60,40,10,.10), 0 30px 70px rgba(60,40,10,.16); will-change: transform, opacity; cursor: text }
+.pg p { font-family: var(--read) }
+.pg.main { width: 860px; padding: 30px 44px 40px }
+.pg .top { display: flex; justify-content: space-between; gap: 16px; font: 700 16px/1.4 var(--ui); color: var(--ink3); user-select: none; -webkit-user-select: none }
+.pg .txt { margin-top: 12px; font-size: 26px; line-height: 1.65; user-select: text; -webkit-user-select: text }
+.pg.scrap { width: 330px; padding: 24px 28px 90px; border-radius: 14px }
+.pg.scrap::after { content: ""; position: absolute; left: 28px; right: 28px; bottom: 30px; height: 44px; background: repeating-linear-gradient(var(--line) 0 2px, transparent 2px 16px) }
+.pg.scrap .txt { font-size: 23px; line-height: 1.5; margin-top: 8px }
+.pg.scrap .top { font-size: 14px }
+
+.w { border-radius: 3px }
+.w.hit { background: linear-gradient(transparent 60%, color-mix(in srgb, var(--sun) 70%, transparent) 60%, color-mix(in srgb, var(--sun) 70%, transparent) 92%, transparent 92%) }
+main, .hero, section, .final { position: relative; pointer-events: none } main { z-index: 1; overflow-x: clip }
+#card, .leaf, .guide, .intro h1, .intro .sub, footer { pointer-events: auto }
+.hero { padding: 0; text-align: center }
+.intro { position: fixed; inset: 88px 20px auto; will-change: transform, opacity }
+.intro h1 { font-size: clamp(38px, 5.2vw, 58px) } .hero .sub { margin-top: 12px }
+.guide { position: fixed; left: 50%; top: 0; width: min(860px, calc(100vw - 32px)); min-height: 76px; display: flex; align-items: center; gap: 14px; padding: 0 14px 0 8px; text-align: left; will-change: transform }
+.guide > .ga { width: 64px; height: 64px; flex: none }
+.guide .do { flex: 1; font: 700 20px/1.4 var(--ui) }
+.kbtn { font: 800 17px/1 var(--ui); margin: 0 3px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; box-shadow: 0 4px 0 var(--line); transition: transform .08s, box-shadow .08s, background .12s }
+.kbtn.down, .kbtn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--line); background: var(--sun); color: var(--sunInk) }
+.guide .btn { height: 48px; padding: 0 22px; font-size: 16px; flex: none }
+.gone { visibility: hidden }
+#card { position: fixed; z-index: 15; left: 0; top: 0; width: min(440px, calc(100vw - 32px)); text-align: left } #card[hidden] { display: none }
+#card .gpop { position: static; width: auto }
+.leaf { background: var(--sheet); border-radius: 28px; padding: 60px 64px 64px; box-shadow: var(--shadow); max-width: 980px; transform-origin: 50% 0; will-change: transform }
+
+section { padding-block: 0; margin-top: 120px } section.final { padding-block: 0 }
+.leaf.end { text-align: center } .leaf.end h2 { max-width: 22ch; margin-inline: auto } .leaf.end .lead { margin-inline: auto } .hero .acts { margin-top: 32px }
+.plan.pro { background: var(--paper) }
+[id] { scroll-margin-top: 100px }
+.foot-in { position: relative; z-index: 1; margin-top: 120px; background: var(--paper) } .foot-in footer { margin-top: 0 }
 @media (prefers-reduced-motion: no-preference) {
   .gpop.in { animation: lift .5s cubic-bezier(.2,1.1,.3,1) both; transform-origin: 60px 0 }
   @keyframes lift { from { opacity: 0; transform: perspective(900px) translateY(-26px) rotateX(-58deg) scale(.72) } 45% { opacity: 1 } to { opacity: 1; transform: perspective(900px) } }
-  .kbtn { transition: transform .08s, box-shadow .08s, background .12s }
-  @supports (animation-timeline: view()) {
-    .lvid, .final img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% cover 42%; transform-origin: center bottom }
-    @keyframes settle { from { transform: perspective(1500px) rotateX(28deg) scale(.88) } to { transform: perspective(1500px) } }
-  }
 }
+@media (prefers-reduced-motion: reduce) { .pg.scrap { display: none } }
+@media (max-width: 640px) {
+  .intro { inset: 76px 18px auto } .guide { min-height: 62px; gap: 10px } .guide > .ga { width: 50px; height: 50px } .guide .do { font-size: 18px }
+  .pg.main { width: calc(100vw - 28px); padding: 20px 20px 24px } .pg .txt { font-size: 21px; line-height: 1.6 }
+  .pg.scrap { width: 220px; padding: 18px 20px 70px } .pg.scrap .txt { font-size: 18px }
+  #card { left: 0; right: 0; top: auto; bottom: max(10px, env(safe-area-inset-bottom, 0px)); width: auto; margin: 0 10px } #card .gpop { padding: 16px 18px 10px }
+  #card .btn { width: 100%; justify-content: center; margin: 6px 0 10px; height: 48px }
+  .leaf { padding: 36px 22px 40px; border-radius: 22px; margin-inline: 10px } section { margin-top: 72px }
+}
+@media (max-height: 760px) and (min-width: 641px) { .intro { top: 78px } .intro h1 { font-size: 46px } .guide { min-height: 66px } .pg.main { padding: 22px 40px 28px } .pg .txt { font-size: 24px } }
+
+/* The instruction always sits on clear ground */
+.guide::before { content: ""; position: absolute; inset: 4px 0; z-index: -1; border-radius: 22px; background: color-mix(in srgb, var(--paper) 90%, transparent) }
+.intro::before { content: ""; position: absolute; inset: -30px 0; z-index: -1; background: radial-gradient(closest-side, var(--paper) 55%, transparent); opacity: .92 }
+.guide { isolation: isolate }
+@media (max-width: 640px) { .intro::before { background: var(--paper); inset: -40px -18px -20px; -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent) } }
+.more { position: fixed; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom, 0px)); margin: 0; font: 700 16px var(--ui); color: var(--ink2); text-align: center }
+.more::after { content: ""; display: block; width: 10px; height: 10px; margin: 6px auto 0; border: solid var(--ink3); border-width: 0 2px 2px 0; transform: rotate(45deg) }
+@media (max-height: 700px) { .more { display: none } }
+
+/* ---------- Marker that slides between words ---------- */
+.pg .txt { position: relative; z-index: 0 }
+.glide { position: absolute; left: 0; top: 0; z-index: -1; border-radius: 6px; background: var(--sun); opacity: 0; will-change: transform; transition: transform .1s cubic-bezier(.2,.8,.2,1), width .1s cubic-bezier(.2,.8,.2,1), opacity .12s }
+.pg.main .w.hit { background: none; text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 3px; text-underline-offset: 5px }
+@media (prefers-reduced-motion: reduce) { .glide { transition: none } }
+
+/* A scanned letter: grey, tilted, typed. It can't be selected, as in a real scan; you point. */
+.pg.scan { background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(60,50,35,.22)), repeating-linear-gradient(91deg, rgba(80,70,50,.035) 0 2px, transparent 2px 7px), #E4DECF; border-radius: 3px; cursor: default }
+.pg.scan .txt { font-family: "American Typewriter", "Courier Prime", "Courier New", Courier, monospace; font-size: 25px; color: #35302A; text-shadow: 0 0 1.2px rgba(53,48,42,.55); transform: rotate(-.7deg); user-select: none; -webkit-user-select: none }
+.pg.scan .top { color: #5C5344 }
+
+.langs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px }
+.langs button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: 700 16px var(--ui); cursor: pointer }
+.langs button[aria-pressed="true"] { background: var(--ink); color: var(--sheet) }
+.gpop .rtl { text-align: right; line-height: 1.9 } .gpop .rtl .lab { float: left; line-height: 1.9 }
+
+/* You never lose your place */
+.paths { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; margin-top: 36px }
+.path b { font: 800 17px var(--ui); color: var(--ink3) }
+.long ol { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 10px; perspective: 700px }
+.long li { padding: 14px 16px; border-radius: 6px; background: var(--paper); box-shadow: 0 6px 16px rgba(60,40,10,.12); font-size: 17px; color: var(--ink2) }
+.long li:nth-child(odd) { transform: rotateY(-16deg) rotateZ(-3deg) } .long li:nth-child(even) { transform: rotateY(16deg) rotateZ(2.5deg) translateY(8px) }
+.one p { margin-top: 16px; font: 400 26px/1.5 var(--display) } .one .kbtn { white-space: nowrap } .one .kbtn { display: inline-block; font: 800 20px/1 var(--ui); padding: 16px 20px; background: var(--sun); color: var(--sunInk); box-shadow: 0 5px 0 var(--sun2); cursor: default; margin: 0 0 14px; vertical-align: middle } .one p { display: flex; flex-direction: column; align-items: flex-start }
+
+/* ---------- The lamp ---------- */
+.lamp { position: relative; align-self: stretch; width: 60px; border: 0; padding: 0; background: none; cursor: pointer; touch-action: none; flex: none }
+.hang { position: absolute; left: 50%; top: 0; margin-left: -26px; width: 52px; transform-origin: 50% 0; display: block }
+.cord { display: block; width: 2px; height: calc(12px + var(--pull, 0) * 40px); margin: 0 auto -2px; background: var(--ink2); transition: height .5s cubic-bezier(.3,1.9,.4,1) } .hang.held .cord { transition: height .06s }
+.hang svg { display: block; overflow: visible } .shade { fill: var(--ink) } .bulb circle { fill: #F2E3AE; stroke: var(--ink3); stroke-width: 1 } .bulb ellipse { fill: #2B2117 } .bulb path { fill: none; stroke: #2B2117; stroke-width: 1.5; stroke-linecap: round }
+.night .bulb circle { fill: #FFDF6B; stroke: none } .night .bulb { filter: drop-shadow(0 0 7px #FFD24A) drop-shadow(0 0 20px rgba(255,196,60,.75)) } .night .shade { fill: #C9A94F }
+.lamp:hover .cord { height: calc(17px + var(--pull, 0) * 40px) }
+.topbar { overflow: visible } nav.top { gap: 20px }
+@media (prefers-reduced-motion: no-preference) { .hang { animation: sway 2.6s ease-out 1.2s 1 } @keyframes sway { 0%, 100% { transform: rotate(0) } 18% { transform: rotate(8deg) } 40% { transform: rotate(-6deg) } 62% { transform: rotate(3.5deg) } 82% { transform: rotate(-1.5deg) } } }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal }
+
+/* ---------- Night: the room goes dark, the paper stays paper, lit by the lamp ---------- */
+.night { --paper: #120E09; --sheet: #221A11; --ink: #F5ECDC; --ink2: #D6C9B4; --ink3: #BBAC95; --line: rgba(245,236,220,.16); color-scheme: dark }
+.night #world { background: radial-gradient(ellipse 75% 70% at 50% 42%, #57421F, #2E2212 46%, #120E09 84%) }
+.night :is(.pg, .leaf, .gpop, .kbtn, dialog.after) { --paper: #DCCDAD; --sheet: #EDE1C7; --ink: #2B2117; --ink2: #4A3E30; --ink3: #5A4C3B; --line: rgba(43,33,23,.17); color: var(--ink); color-scheme: light }
+.night .pg { background: linear-gradient(170deg, #F5EACF, #E3D4B3); box-shadow: 0 0 60px rgba(255,205,110,.10), 0 34px 80px rgba(0,0,0,.6) }
+.night .pg.scan { background: radial-gradient(ellipse at 50% 40%, transparent 50%, rgba(50,35,15,.34)), #D8CDB4 }
+.night .leaf { background: linear-gradient(175deg, #F1E5CA, #E6D8B9 700px); box-shadow: 0 40px 100px rgba(0,0,0,.6) }
+.night .gpop { background: #FBF2DD; box-shadow: 0 26px 70px rgba(30,18,0,.5) }
+.night .kbtn { background: #F3E8CF }
+@media (max-width: 900px) { .paths { grid-template-columns: minmax(0, 1fr); gap: 32px } }
+@media (max-width: 640px) { .pg.scan .txt { font-size: 19px } .langs { margin-top: 14px } .langs button { padding: 0 12px } nav.top { gap: 10px } .long li { font-size: 16px; padding: 12px 13px } }
+
+/* clip, not hidden: a focused button must never scroll the paper world sideways */
+#world { overflow: clip }
+
+/* ---------- Bending paper ---------- */
+.pg.main { will-change: transform; transform-style: preserve-3d }
+.curl { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; display: none } .curled > .curl { display: block }
+.pg.curled { background: none !important; box-shadow: none !important; border: 0 } .curled > :not(.curl) { visibility: hidden }
+.strip { position: absolute; left: 0; top: 0; overflow: hidden; will-change: transform }
+.strip > .copy { position: absolute; top: 0; box-shadow: none !important; transform: none; will-change: auto; box-sizing: border-box; visibility: inherit }
+.strip > i { position: absolute; inset: 0; background: linear-gradient(90deg, #5B4320, transparent); opacity: 0 } .strip > .r { background: linear-gradient(270deg, #5B4320, transparent) }
+.copy .w.hit { background: var(--sun) !important; box-shadow: 0 0 0 4px var(--sun); text-decoration: none !important }
+
+/* ---------- The buddy ---------- */
+#pal { position: fixed; z-index: 17; left: 0; top: 0; width: 64px; height: 64px; pointer-events: auto; cursor: pointer; transform: translate(-90px, 200px); transform-origin: 50% 90%; will-change: transform; -webkit-tap-highlight-color: transparent }
+#palbody { display: block; width: 64px; height: 64px } #palbody svg { overflow: visible }
+#note { position: fixed; z-index: 16; left: 0; top: 0; width: max-content; max-width: 236px; padding: 12px 16px 13px; border-radius: 4px 16px 16px 16px; background: #FFFDF6; color: #2B2117; box-shadow: 0 12px 34px rgba(60,40,10,.22); font: 600 15px/1.4 var(--ui); opacity: 0; visibility: hidden; pointer-events: none; text-align: left }
+#note[data-s="l"] { border-radius: 16px 4px 16px 16px } #note[data-s="t"] { border-radius: 16px 16px 4px 16px }
+#note b, .tell b { display: block; font: 400 27px/1.15 var(--display); font-variant-numeric: lining-nums; margin-bottom: 3px }
+#fl-h { font-variant-numeric: lining-nums }
+#note.on { opacity: 1; visibility: visible; transition: opacity .25s .32s, visibility 0s .32s }
+#card .gh .ga { display: none }
+@media (prefers-reduced-motion: no-preference) { #palbody { animation: breathe 3.4s ease-in-out infinite; transform-origin: 50% 90% } @keyframes breathe { 50% { transform: scale(1.03, .965) } } }
+@media (max-width: 640px) { #card .gh .ga { display: block; visibility: hidden } .tell { margin: 12px 0 4px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--sun) 26%, transparent); font: 600 15px/1.35 var(--ui) } .tell b { display: inline; font-size: 19px; margin-right: 4px } }
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
@@ -260,32 +350,49 @@ footer { font-size: 16px }
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="dl" viewBox="0 0 16 16"><path d="M8 2.5v8M4.8 7.6 8 10.8l3.2-3.2M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
-<div class="wrap nav-in">
+<div class="topbar"><div class="wrap nav-in">
   <nav class="top" id="top" aria-label="Main">
     <a class="brand" href="#top"><span class="ga" data-ga="idle"></span>Glance</a>
     <div class="links"><a href="#pricing">Price</a><a href="#setup">Set up</a><a href="#faq">Questions</a></div>
+    <button class="lamp" id="lamp" type="button" aria-label="Turn on the night lamp"><span class="hang" aria-hidden="true"><i class="cord"></i><svg viewBox="0 0 64 60" width="52" height="49"><path class="shade" d="M25 4h14l15 27a3 3 0 0 1-2.6 4.4H12.6A3 3 0 0 1 10 31z"/><g class="bulb"><circle cx="32" cy="38" r="13"/><ellipse cx="27.4" cy="39" rx="2" ry="2.7"/><ellipse cx="36.6" cy="39" rx="2" ry="2.7"/><path d="M29.8 44q2.2 1.8 4.4 0"/></g></svg></span></button>
     <a class="btn" href="https://glance-api.readwithglance.workers.dev/dl">Download</a>
   </nav>
-</div>
+</div></div>
+
+<div id="world"><div id="cam"></div></div>
 
 <main>
-<div class="wrap hero" id="try">
-  <h1>Stuck on a word? Tap one key.</h1>
-  <p class="sub">Glance tells you what it means in the sentence you’re reading. Try it here, nothing to download.</p>
-
-  <div id="page">
-    <div class="guide"><span class="ga" id="gm"></span><p class="do" id="do" aria-live="polite"></p><button class="btn" id="next" type="button" hidden>Next</button></div>
-    <div class="stage" id="stage"><div class="sheet" id="sheet"></div></div>
-    <p class="note" id="note">These are real answers from Glance, saved here so you can try it without the app.</p>
+<div class="hero" id="try">
+  <div class="intro" id="intro">
+    <h1>Stuck on a word? Tap one key.</h1>
+    <p class="sub">Glance tells you what it means in the sentence you’re reading. Try it here, nothing to download.</p>
   </div>
-
-  <div class="acts">
-    <a class="btn sun" href="https://glance-api.readwithglance.workers.dev/dl"><svg><use href="#dl"/></svg>Download for Mac, free</a>
-    <p class="meta">15 explanations a day, free. No account. Needs a Mac with M1 or newer. Also on Windows.</p>
+  <div class="guide" id="page"><span class="ga" id="gm"></span><p class="do" id="do" aria-live="polite"></p><button class="btn" id="next" type="button" hidden>Next page</button></div>
+  <p class="more" id="more" aria-hidden="true">Scroll to fly through the pages</p>
+  <div class="track" id="track"></div>
+  <div class="wrap leaf end">
+    <h2>The app does this with any word you select</h2>
+    <p class="lead">In your PDFs, scans, browser and most other apps. The answers you just read are real ones from Glance, saved for this page.</p>
+    <div class="acts">
+      <a class="btn sun" href="https://glance-api.readwithglance.workers.dev/dl"><svg><use href="#dl"/></svg>Download for Mac, free</a>
+      <p class="meta">15 explanations a day, free. No account. Needs a Mac with M1 or newer. Also on Windows.</p>
+    </div>
   </div>
 </div>
+<div id="note" aria-hidden="true"></div>
+<div id="pal" aria-hidden="true"><span class="ga" id="palbody"></span></div>
+<div id="card" role="region" aria-label="Glance card" hidden></div>
 
-<section id="compare" aria-labelledby="cx-h"><div class="wrap">
+<section id="flow" aria-labelledby="fl-h"><div class="wrap leaf">
+  <h2 id="fl-h">0.55 seconds, and you’re still on the same line</h2>
+  <p class="lead">That’s how long Glance took when I timed it. You don’t leave the page, so you don’t lose your place.</p>
+  <div class="paths">
+    <div class="path long"><b>Looking it up</b><ol><li>Copy the word</li><li>Open a new tab</li><li>Search</li><li>Pick the right meaning</li><li>Find your line again</li></ol></div>
+    <div class="path one"><b>With Glance</b><p><span class="kbtn" id="flowkey"></span> Keep reading.</p></div>
+  </div>
+</div></section>
+
+<section id="compare" aria-labelledby="cx-h"><div class="wrap leaf">
   <h2 id="cx-h">A dictionary gives you every meaning. Glance gives you the right one.</h2>
   <p class="lead">It reads the sentence around the word, so the same word gets a different answer each time.</p>
   <dl class="same" aria-label="The word cell in three sentences">
@@ -295,13 +402,13 @@ footer { font-size: 16px }
   </dl>
 </div></section>
 
-<section id="watch" aria-labelledby="watch-h"><div class="wrap">
+<section id="watch" aria-labelledby="watch-h"><div class="wrap leaf">
   <h2 id="watch-h">It works where you already read</h2>
   <p class="lead">PDFs, websites, Word, email and most apps where you can select text. Watch it in 45 seconds.<span class="for-win"> On Windows, tap Ctrl where the video says Option.</span></p>
   <video class="lvid" controls preload="none" playsinline poster="img/launch-poster.jpg" src="img/launch.mp4"></video>
 </div></section>
 
-<section id="pricing" aria-labelledby="pr-h"><div class="wrap">
+<section id="pricing" aria-labelledby="pr-h"><div class="wrap leaf">
   <h2 id="pr-h">Free to use. Pay only if you want more.</h2>
   <p class="lead">Every Pro feature is free for your first 7 days. You don’t need a card.</p>
   <div class="two">
@@ -314,7 +421,7 @@ footer { font-size: 16px }
   <p class="fine">Full refund within 14 days, no questions asked (<a href="terms.html#refunds">refund policy</a>). Prices include tax. In India, checkout shows ₹2,499 a year or ₹299 a month. By buying you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
 </div></section>
 
-<section id="setup" aria-labelledby="in-h"><div class="wrap">
+<section id="setup" aria-labelledby="in-h"><div class="wrap leaf">
   <h2 id="in-h">Set it up once<span class="for-mac">, in about five minutes</span></h2>
   <ol class="steps for-mac">
     <li><div><b>Download Glance and drag it into Applications</b>Then open it from Applications.</div></li>
@@ -329,7 +436,7 @@ footer { font-size: 16px }
   <p class="guide-l"><a href="install.html">See the steps with pictures</a></p>
 </div></section>
 
-<section id="faq" aria-labelledby="faq-h"><div class="wrap">
+<section id="faq" aria-labelledby="faq-h"><div class="wrap leaf">
   <h2 id="faq-h">Questions</h2>
   <div class="faq">
       <details><summary>What is Glance?</summary><p>Glance is a small app for Mac (M1 or newer) and Windows 10 and 11 that explains any word you select, in the sentence you are reading. Select a word in any app or PDF, tap one key (Option on Mac, Ctrl on Windows) and a card gives the meaning that fits that sentence, in plain words and in 19 languages.</p><p>It is built for students and exam candidates, researchers, people reading contracts, and anyone reading in a second language. Glance is free for 15 explanations a day, with no account needed. Glance Pro is $5 a month or $40 a year (₹299 a month or ₹2,499 a year in India) and adds unlimited explanations and a saved library of your words.</p></details>
@@ -381,14 +488,14 @@ footer { font-size: 16px }
 </dialog>
 <div id="stuck" role="region" aria-label="Setup help" hidden><span>Stuck on the Apple warning?</span><button class="open" type="button">See the 3 steps</button><button class="x" type="button" aria-label="Dismiss">×</button></div>
 
-<div class="wrap nav-in">
+<div class="foot-in"><div class="wrap nav-in">
   <footer>
     <a class="brand" href="#top" style="font-size:16px"><span class="ga" data-ga="idle" style="width:30px;height:30px"></span>Glance</a>
     <a href="install.html">Set up</a><a href="look-up-words-in-pdf.html">Look up words in a PDF</a><a href="editorial-vocabulary.html">Editorial vocabulary</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="terms.html#refunds">Refunds</a>
     <a href="mailto:readwithglance@gmail.com">readwithglance@gmail.com</a>
     <span class="sp">Made by Majid Gul · <a href="https://x.com/MajidGulll" rel="noopener">@MajidGulll</a></span>
   </footer>
-</div>
+</div></div>
 
 <script src="js/glanceai.js"></script>
 <script src="js/send.js"></script><script src="js/waitlist.js"></script><script src="js/chrome-waitlist.js"></script>
@@ -399,214 +506,323 @@ footer { font-size: 16px }
   const face = (el, state) => { if (typeof GlanceAI !== 'undefined') el.innerHTML = GlanceAI.svg({ state, size: '100%', id: 'g' + (n++) }) };
   document.querySelectorAll('[data-ga]').forEach(el => face(el, el.dataset.ga));
 
-  // Try it: small passages, one after another. Answers are real ones from Glance, saved: word: [meaning, in this sentence]
-  const P = [
-  {
-    "src": "Newspaper editorial",
-    "text": "The High Court stayed the order until the next hearing. The minister called the delay a setback, but critics said the policy was arbitrary from the start.",
-    "hit": "stayed",
-    "a": {
-      "stayed": [
-        "The court paused the order so it wouldn't take effect right away.",
-        "The court paused the order until the next hearing."
-      ],
-      "arbitrary": [
-        "Made without a fair reason or logical basis.",
-        "Critics argued the policy was created without any fair or logical reason."
-      ],
-      "hearing": [
-        "A scheduled court session where judges review the case and make further decisions.",
-        "The court paused the ruling until their next scheduled session to review the case."
-      ],
-      "setback": [
-        "A temporary obstacle that delays progress.",
-        "The minister viewed the court's pause as a hindrance to moving forward."
-      ],
-      "critics": [
-        "People who publicly oppose or criticize the policy.",
-        "Opponents argued the rule was unfair from the beginning."
-      ]
-    }
-  },
-  {
-    "src": "Research paper",
-    "text": "The new method raised recall by three points, a robust gain across all groups. Because the sample was small, the authors treat the result as preliminary.",
-    "hit": "robust",
-    "a": {
-      "robust": [
-        "Consistent and reliable across every subgroup tested.",
-        "The improvement held steady for all groups, not just some."
-      ],
-      "recall": [
-        "The proportion of actual positive cases that the model correctly identified.",
-        "The model caught three more true positives out of every hundred possible ones."
-      ],
-      "sample": [
-        "The group of people or cases actually tested in the study.",
-        "The small number of people tested makes the results unproven."
-      ],
-      "preliminary": [
-        "Not yet confirmed as reliable due to limited data.",
-        "The small sample size means the result is a first step, not a final conclusion."
-      ]
-    }
-  },
-  {
-    "src": "Classic novel",
-    "text": "He gave her a supercilious glance and returned to his letters. She bore it with patience, for she had long known him to be vain.",
-    "hit": "supercilious",
-    "a": {
-      "supercilious": [
-        "It means looking at someone with an arrogant, condescending expression.",
-        "He looked down on her with arrogant disdain before going back to his mail."
-      ],
-      "letters": [
-        "Personal correspondence he was reading.",
-        "He went back to reading his personal mail."
-      ]
-    }
-  },
-  {
-    "src": "Rental contract",
-    "text": "The tenant shall indemnify the landlord against any claims caused by negligence. The deposit may be withheld until all damage has been made good.",
-    "hit": "indemnify",
-    "a": {
-      "indemnify": [
-        "To pay for or cover the costs of any losses or legal claims the landlord faces.",
-        "You must pay for any problems you cause through carelessness."
-      ],
-      "negligence": [
-        "Negligence means failing to take reasonable care, resulting in harm or damage.",
-        "The tenant pays for damage they caused by being careless."
-      ],
-      "withheld": [
-        "Kept back from being returned to the tenant.",
-        "The landlord keeps the deposit money until you fix all the damage."
-      ],
-      "claims": [
-        "Legal demands for money or compensation.",
-        "The tenant must pay for any legal demands resulting from their carelessness."
-      ]
-    }
-  }
-];
-  const root = document.documentElement;
+  // Real answers from Glance, saved: word: [meaning, in this sentence]
+  const P = [{"src": "Newspaper editorial", "text": "The High Court stayed the order until the next hearing. The minister called the delay a setback, but critics said the policy was arbitrary from the start.", "hit": "stayed", "a": {"stayed": ["The court paused the order so it wouldn't take effect right away.", "The court paused the order until the next hearing."], "order": ["A formal legal directive issued by a judge that requires specific action or stops a process.", "The judge paused the government's rule until the next court date."], "next": ["The upcoming scheduled court session.", "The court paused the ruling until their next scheduled meeting."], "hearing": ["A scheduled court session where judges review the case and make further decisions.", "The court paused the ruling until their next scheduled session to review the case."], "minister": ["The government official in charge of a specific department or policy.", "The government official called the court's delay a setback."], "delay": ["The pause in the legal process caused by the court's decision to wait for the next hearing.", "The court's pause in the case made the minister unhappy."], "setback": ["A temporary obstacle that delays progress.", "The minister viewed the court's pause as a hindrance to moving forward."], "critics": ["People who publicly oppose or criticize the policy.", "Opponents argued the rule was unfair from the beginning."], "policy": ["A specific government rule or plan that the minister is trying to enforce.", "Critics argued the government's new rule was unfair and made without good reason."], "arbitrary": ["Made without a fair reason or logical basis.", "Critics argued the policy was created without any fair or logical reason."], "start": ["The initial point when the policy was first created or introduced.", "Critics argued the policy was unfair from the very beginning."]}}, {"src": "Research paper", "text": "The new method raised recall by three points, a robust gain across all groups. Because the sample was small, the authors treat the result as preliminary.", "hit": "robust", "a": {"new": ["It refers to a recently developed approach that has not been used before in this study.", "The recently created technique improved results by a small but reliable amount."], "method": ["The specific technique or procedure the researchers developed to improve their model's performance.", "The new technique boosted the model's ability to find correct answers by three points."], "raised": ["It means increased the metric's value.", "The new method improved the recall score by three points."], "recall": ["The proportion of actual positive cases that the model correctly identified.", "The model caught three more true positives out of every hundred possible ones."], "three": ["The number three represents the specific amount of improvement in the recall metric.", "The new method improved recall by three points, a solid gain for every group."], "robust": ["Consistent and reliable across every subgroup tested.", "The improvement held steady for all groups, not just some."], "gain": ["An improvement in performance.", "The new method improved accuracy by three points for every group."], "across": ["In every group tested, not just one.", "The improvement held true for every single group in the study."], "groups": ["Subsets of the test data used to check if the model works equally well for everyone.", "The improvement held steady no matter which specific test subset you looked at."], "sample": ["The group of people or cases actually tested in the study.", "The small number of people tested makes the results unproven."], "small": ["The number of participants or data points in the study was low.", "The study had few participants, so the results are not yet certain."], "authors": ["The researchers who wrote the paper.", "The paper's writers consider the findings tentative due to limited data."], "treat": ["regard as provisional due to limited data", "The authors consider the result provisional because the sample size was small."], "result": ["The improved recall score found in the study.", "The authors consider the improved recall score to be early and not yet final."], "preliminary": ["Not yet confirmed as reliable due to limited data.", "The small sample size means the result is a first step, not a final conclusion."]}}, {"src": "Classic novel", "text": "He gave her a supercilious glance and returned to his letters. She bore it with patience, for she had long known him to be vain.", "hit": "supercilious", "a": {"supercilious": ["It means looking at someone with an arrogant, condescending expression.", "He looked down on her with arrogant disdain before going back to his mail."], "glance": ["A quick, arrogant look that shows he thinks he is better than her.", "He looked at her briefly with a smug, superior attitude."], "returned": ["He went back to reading his mail.", "He finished looking at her and then went back to reading his letters."], "letters": ["Personal correspondence he was reading.", "He went back to reading his personal mail."], "bore": ["endured the situation without complaining.", "She patiently accepted his rude look because she was used to his arrogance."], "patience": ["Patience here means calmly enduring his rude behavior without reacting.", "She calmly tolerated his arrogant look and kept her composure."], "known": ["Understood or recognized as a fact.", "She had already figured out he was vain."], "vain": ["Having an excessively high opinion of his own importance or appearance.", "He looked down on her, and she accepted it because she knew he was arrogant."]}}, {"src": "Scanned letter, 1954", "text": "The committee resolved to defer the matter, pending a fuller inquiry into the alleged impropriety.", "hit": "alleged", "a": {"committee": ["A group of people appointed to investigate or decide on a specific issue.", "The group chose to wait for more investigation before making a decision."], "resolved": ["It means the group officially decided to do something.", "The group officially decided to put the issue on hold until they finish their investigation."], "defer": ["To postpone a decision until more information is available.", "The committee decided to wait before acting until they finished investigating the complaints."], "matter": ["The specific issue or complaint under investigation.", "The group put off deciding on the reported misconduct until they finished their investigation."], "pending": ["Until the investigation is finished.", "They put the decision on hold until they finish investigating the bad behavior."], "fuller": ["More thorough and detailed than what has already been done.", "They are waiting for a deeper investigation before making a decision."], "inquiry": ["A detailed investigation to gather facts about the suspected wrongdoing.", "They waited for a thorough fact-finding investigation before deciding anything."], "into": ["It indicates the target or subject that the investigation will focus on.", "The committee will look closely at the claimed bad behavior before deciding."], "alleged": ["Claimed but not yet proven true.", "The committee delayed the decision while investigating the unproven claim of misconduct."], "impropriety": ["Misconduct or inappropriate behavior.", "They delayed the decision while investigating the suspected bad behavior."]}, "kind": "scan"}, {"src": "Court report", "text": "The claim was dismissed because the evidence was circumstantial.", "hit": "circumstantial", "kind": "lang", "langs": [["English", "en", {"claim": ["A formal accusation or legal demand made by one party against another.", "The court rejected the lawsuit because the proof was indirect."], "dismissed": ["The judge threw out the lawsuit.", "The judge threw out the lawsuit because the proof was only indirect."], "evidence": ["Facts or information presented to prove a claim is true.", "The proof offered to support the claim was indirect, so the court rejected it."], "circumstantial": ["Indirect evidence that suggests a fact without directly proving it.", "The court rejected the claim because the proof was only indirect and not direct."]}], ["हिन्दी", "hi", {"claim": ["कानूनी मामला या आरोप जो अदालत में उठाया गया था।", "अदालत ने प्रमाण अप्रत्यक्ष होने के कारण यह आरोप खारिज कर दिया।"], "dismissed": ["न्यायालय ने इस दावे को अस्वीकार कर दिया।", "न्यायालय ने इस दावे को अस्वीकार कर दिया क्योंकि सबूत अप्रत्यक्ष थे।"], "evidence": ["यहाँ \"evidence\" का मतलब है वह सबूत या जानकारी जिससे किसी बात की पुष्टि की जा सकती है।", "दावा इसलिए खारिज हुआ क्योंकि उसका सबूत सीधा नहीं था।"], "circumstantial": ["यह ऐसी सबूत है जो अपराध के सीधे प्रमाण नहीं होते, बल्कि घटना के संकेत या परिस्थितियों पर आधारित होते हैं।", "केस इसलिए खारिज हुआ क्योंकि सबूत सीधे नहीं, बल्कि अप्रत्यक्ष संकेत थे।"]}], ["Español", "es", {"claim": ["Demanda legal presentada ante el tribunal.", "La demanda fue rechazada porque solo había pruebas indirectas."], "dismissed": ["El juez rechazó la demanda y la cerró sin más.", "El juez rechazó la demanda porque solo había pruebas indirectas."], "evidence": ["Información o pruebas presentadas para demostrar un hecho.", "Los datos ofrecidos no probaban directamente el delito."], "circumstantial": ["Que se basa en indicios o hechos indirectos en lugar de pruebas directas.", "El caso se cerró porque solo había indicios indirectos, no pruebas directas."]}], ["Français", "fr", {"claim": ["Une demande de réparation ou de justice présentée au tribunal.", "La demande a été rejetée car les preuves étaient indirectes."], "dismissed": ["Le tribunal a rejeté la plainte faute de preuves suffisantes.", "Le juge a refusé de traiter l'affaire car les preuves n'étaient pas directes."], "evidence": ["Preuves indirectes qui suggèrent un fait sans le démontrer directement.", "Les indices indirects ne suffisaient pas à prouver la culpabilité."], "circumstantial": ["Indirect, déduit des circonstances plutôt que prouvé directement.", "La preuve n'était pas directe, mais basée sur des indices indirects."]}], ["العربية", "ar", {"claim": ["الطلب القضائي الذي رفعه المدعي ضد المدعى عليه.", "تم رفض الدعوى لعدم وجود دليل قاطع."], "dismissed": ["رفض القاضي الدعوى لعدم كفاية الأدلة.", "رفض القاضي القضية لأن الأدلة كانت غير مباشرة."], "evidence": ["الأدلة هي المعلومات أو الأشياء التي تُقدَّم لإثبات صحة أو بطلان الادعاء.", "تم رفض الادعاء لأن البراهين المقدمة كانت غير مباشرة."], "circumstantial": ["الأدلة غير المباشرة التي تستند إلى استنتاجات وليس على رؤية مباشرة للحدث.", "تم رفض الدعوى لأن الدليل كان غير مباشر ولا يثبت الأمر بشكل قاطع."]}]]}, {"src": "Rental contract", "text": "The tenant shall indemnify the landlord against any claims caused by negligence. The deposit may be withheld until all damage has been made good.", "hit": "indemnify", "a": {"tenant": ["The person renting the property.", "The renter must pay for any damage they cause through carelessness."], "indemnify": ["To pay for or cover the costs of any losses or legal claims the landlord faces.", "You must pay for any problems you cause through carelessness."], "landlord": ["The person or company that owns the property and rents it out.", "You must pay for any claims caused by your carelessness to protect the property owner."], "against": ["It means the tenant must cover the landlord's losses from those claims.", "The tenant pays for any claims resulting from their carelessness."], "claims": ["Legal demands for money or compensation.", "The tenant must pay for any legal demands resulting from their carelessness."], "caused": ["brought about by", "The tenant pays for claims that their own carelessness created."], "negligence": ["Negligence means failing to take reasonable care, resulting in harm or damage.", "The tenant pays for damage they caused by being careless."], "deposit": ["A sum of money held by the landlord as security for the rental property.", "The landlord can keep your security money until you pay for any damage."], "withheld": ["Kept back from being returned to the tenant.", "The landlord keeps the deposit money until you fix all the damage."], "damage": ["Physical harm or deterioration to the rental property that needs to be repaired.", "The landlord can keep the deposit until you fix any physical harm to the place."], "made": ["Fixed or repaired.", "The landlord can keep the deposit until all damage is repaired."], "good": ["It means to repair or restore the property to its original condition.", "The landlord can keep the deposit until you fix all the damage."]}}];
+  const S = [{"src": "Political news", "text": "The senator gave an obdurate reply.", "hit": "obdurate", "a": {"obdurate": ["Stubbornly refusing to change your mind or listen to others.", "The senator answered in a stubborn way that would not budge."], "reply": ["A direct answer or response to a question or statement.", "The senator answered the question in a stubborn way."]}}, {"src": "Biography", "text": "Her fame proved ephemeral.", "hit": "ephemeral", "a": {"fame": ["Her public recognition and popularity.", "Her status as a well-known person did not last long."], "proved": ["showed to be true", "Her fame turned out to be short-lived."], "ephemeral": ["It means something that lasts for a very short time before disappearing.", "Her popularity faded away quickly."]}}, {"src": "Medical leaflet", "text": "The drug may exacerbate the condition.", "hit": "exacerbate", "a": {"drug": ["A specific medicine you take to treat or manage a health problem.", "The medicine you take might make your current health issue worse."], "exacerbate": ["To make a medical condition worse.", "The drug might make your health problems more severe."], "condition": ["The specific health problem or disease the patient already has.", "The medicine could make your existing illness worse."]}}, {"src": "Court judgment", "text": "The claim is barred by estoppel.", "hit": "estoppel", "a": {"claim": ["It is a legal demand for money or rights made by one party against another.", "The court rejected the lawsuit because the person suing is legally blocked from doing so."], "barred": ["The court will not hear the case because a legal rule prevents it.", "The legal rule of estoppel stops the court from accepting the claim."], "estoppel": ["Estoppel is a legal rule that stops you from claiming something if your past actions or words already promised the opposite.", "The court denied the lawsuit because the plaintiff's own previous behavior made their current claim impossible."]}}, {"src": "Statistics paper", "text": "The errors were heteroscedastic across firms.", "hit": "heteroscedastic", "a": {"errors": ["The leftover differences between actual results and what the model predicted.", "The leftover differences between actual results and predictions varied in size from one company to another."], "heteroscedastic": ["The size of the errors changes depending on which firm you are looking at.", "The measurement mistakes are not the same size for every company."], "across": ["It means among the different companies being studied.", "The error sizes varied from one company to another."], "firms": ["Here, firms simply means the individual companies being analyzed in the study.", "The measurement errors varied in size depending on which specific company you looked at."]}}, {"src": "Novel", "text": "He answered with sardonic politeness.", "hit": "sardonic", "a": {"answered": ["He responded to the question or statement.", "He replied to the question or statement."], "sardonic": ["Sardonic means sarcastic or mocking in a dry, cynical way.", "He replied with a polite but clearly mocking tone."], "politeness": ["Cold, mocking courtesy that hides real irritation.", "He replied with fake kindness that actually mocked the other person."]}}, {"src": "Operating systems book", "text": "The kernel schedules every process.", "hit": "kernel", "a": {"kernel": ["The core software that manages the computer's hardware and runs programs.", "The main system software decides which tasks run next on the processor."], "schedules": ["Decides which process gets to run on the CPU next and for how long.", "The kernel decides the order in which tasks run."], "process": ["A running program that the operating system manages and allocates resources to.", "The core system decides which running programs get to use the CPU next."]}}, {"src": "Science magazine", "text": "The evidence was merely anecdotal.", "hit": "anecdotal", "a": {"evidence": ["Proof or facts that support a claim.", "The proof was just personal stories, not solid data."], "merely": ["\"Merely\" means the evidence was only casual stories, not solid proof.", "The proof was just random stories, not real data."], "anecdotal": ["Based on personal stories or isolated examples rather than systematic data.", "The proof came from random personal stories, not solid facts."]}}, {"src": "Short story", "text": "A laconic note lay on the desk.", "hit": "laconic", "a": {"laconic": ["Extremely brief and using very few words.", "The note on the desk was very short and to the point."], "note": ["A short written message left for someone to read.", "A brief written message was sitting on the desk."], "lay": ["It means the note was resting flat on the surface.", "A short note was sitting flat on the desk."], "desk": ["A flat surface for working or placing items.", "A short note was sitting on the work surface."]}}, {"src": "History book", "text": "The treaty was ratified in haste.", "hit": "ratified", "a": {"treaty": ["A formal agreement between countries.", "The official deal between nations was approved quickly."], "ratified": ["Ratified means officially approved or made legally binding.", "The agreement was quickly given official legal approval."], "haste": ["Haste means rushing to finish something without careful thought.", "The treaty was approved quickly and without proper review."]}}];
+  const $ = id => document.getElementById(id), root = document.documentElement;
   const touch = !!window.GLANCE_MOBILE || matchMedia('(hover: none)').matches;
   const mac = !root.classList.contains('is-win') && /Macintosh/.test(navigator.userAgent);
-  const key = mac ? '⌥ Option' : 'Ctrl';
-  const $ = id => document.getElementById(id);
-  const page = $('page'), stage = $('stage'), sheet = $('sheet'), say = $('do'), next = $('next'), gm = $('gm'), note = $('note');
-  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const bar = next.parentNode, narrow = matchMedia('(max-width: 640px)');
-  let i = 0, pop = null, step = '';
+  const key = mac ? '⌥ Option' : 'Ctrl', K = mac ? 'Alt' : 'Control';
+  const world = $('world'), cam = $('cam'), intro = $('intro'), guide = $('page'), gm = $('gm'), say = $('do'), next = $('next'), track = $('track'), box = $('card'), more = $('more');
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), smooth = x => x * x * (3 - 2 * x), mix = (a, b, t) => a + (b - a) * t;
 
-  const ease = 'cubic-bezier(.3,.7,.2,1)';
-  const still = () => sheet.getAnimations().forEach(a => a.finish());
-  // The old page turns over like a page in a book; the next one is already under it.
-  function turn(then) {
-    if (RM || !sheet.animate) return then();
-    still(); stage.querySelectorAll('.turning').forEach(x => x.remove());
-    const old = sheet.cloneNode(true);
-    old.removeAttribute('id'); old.querySelectorAll('button').forEach(x => x.removeAttribute('id'));   // the mascot's own ids stay: its colours use them
-    old.querySelectorAll('.in').forEach(x => x.classList.remove('in'));
-    old.classList.add('turning'); old.setAttribute('aria-hidden', 'true'); old.inert = true; old.style.height = sheet.offsetHeight + 'px';
-    then(); stage.append(old);
-    old.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-104deg)' }], { duration: 680, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' }).onfinish = () => old.remove();
-    sheet.animate([{ transform: 'translateY(9px) scale(.975)' }, { transform: 'none' }], { duration: 680, easing: ease });
-  }
-  function guide(s) {
-    if (step === s) return; step = s;
-    const word = '“' + P[i].hit + '”';
-    face(gm, s === 'open' ? 'found' : s === 'tap' ? 'hello' : 'reading');
-    next.hidden = s !== 'open';
-    if (s === 'pick') say.textContent = touch ? 'Tap the yellow word.' : 'Double-click the yellow word to select it.';
-    if (s === 'tap') {
-      say.innerHTML = 'Now tap <button type="button" class="kbtn"></button> on your keyboard.';
-      const k = say.querySelector('.kbtn'); k.textContent = key;
-      k.addEventListener('mousedown', e => e.preventDefault());           // keep the selection
-      k.addEventListener('click', () => { const r = picked(); if (r) explain(r.text) });
-    }
-    if (s === 'open') {
-      say.textContent = i ? 'That’s ' + word + ' in this sentence.' : touch ? 'On your computer, select a word and tap Option (Mac) or Ctrl (Windows).' : 'That’s all it takes. You never left the page.';
-      next.textContent = i < P.length - 1 ? 'Next: ' + P[i + 1].src.toLowerCase() : 'Finish';
-    }
-  }
-  function show(k) {
-    i = k; closeCard(); step = '';
-    if (k === 0) sheet.style.minHeight = '';
-    bar.append(next); stage.dataset.left = P.length - 1 - k;
-    const p = P[k];
-    sheet.className = 'sheet';
-    sheet.innerHTML = '<div class="top"><span></span><span></span></div><p class="txt"></p>';
-    const t = sheet.querySelectorAll('.top span'); t[0].textContent = p.src; t[1].textContent = (k + 1) + ' of ' + P.length;
-    sheet.querySelector('.txt').innerHTML = esc(p.text).replace(p.hit, '<span class="tw" tabindex="0" role="button">' + p.hit + '</span>');
-    note.hidden = false;
-    const w = sheet.querySelector('.tw');
-    w.addEventListener('click', () => { select(w); if (touch) explain(p.hit) });
-    w.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(w); explain(p.hit) } });
-    guide('pick');
-  }
-  function finish() {
-    closeCard(); getSelection().removeAllRanges(); step = ''; bar.append(next);
-    sheet.className = 'sheet fin-s'; sheet.style.minHeight = ''; stage.dataset.left = 0; note.hidden = true; next.hidden = true;
-    face(gm, 'celebrating'); say.textContent = touch ? 'That’s how Glance works.' : 'You know how to use Glance now.';
-    sheet.innerHTML = '<h2 tabindex="-1">The app does this with any word you select</h2><p>In your PDFs, your browser and most other apps.</p><button type="button" class="again">Try the passages again</button>';
-    sheet.querySelector('.again').addEventListener('click', () => show(0));
-    sheet.querySelector('h2').focus({ preventScroll: true });
-  }
-  function select(node) { const r = document.createRange(); r.selectNodeContents(node); const s = getSelection(); s.removeAllRanges(); s.addRange(r) }
-  function picked() {
-    const s = getSelection(), t = sheet.querySelector('.txt');
-    if (!t || !s.rangeCount || s.isCollapsed || !t.contains(s.getRangeAt(0).commonAncestorContainer)) return null;
-    const text = s.toString().trim(); return text ? { text, rect: s.getRangeAt(0).getBoundingClientRect() } : null;
-  }
-  const norm = t => t.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, '');
-  function closeCard() { if (pop) pop.remove(); pop = null }
-  function explain(text) {
-    still();
-    const p = P[i], w = norm(text), known = Object.keys(p.a).find(k => k === w), a = known && p.a[known];
-    const at = (picked() || {}).rect || sheet.querySelector('.tw').getBoundingClientRect();
-    closeCard();
-    pop = document.createElement('div'); pop.className = 'gpop in'; pop.setAttribute('role', 'region'); pop.setAttribute('aria-label', 'Glance card');
-    pop.innerHTML = '<div class="gh"><span class="ga"></span><span class="hw"></span></div><div aria-live="polite" class="ans"></div>' +
-      '<div class="foot"><span class="src"></span>' + (a ? '<button class="cp" type="button">Copy</button>' : '') + '</div>';
-    face(pop.querySelector('.ga'), 'found');
-    pop.querySelector('.hw').textContent = text.length < 32 ? text : text.slice(0, 30) + '…';
-    pop.querySelector('.src').textContent = p.src;
-    const ans = pop.querySelector('.ans');
-    const line = (t, lab) => { const e = document.createElement('p'); e.className = 'body'; if (lab) { const l = document.createElement('span'); l.className = 'lab'; l.textContent = lab; e.append(l, ' ') } e.append(t); ans.append(e) };
-    if (a) { line(a[0]); line(a[1], 'In this sentence') }
-    else line('The app explains this one too. This page only has a few saved answers, so try the yellow word.');
-    sheet.append(pop);
-    if (getComputedStyle(pop).position === 'absolute') {
-      const b = sheet.getBoundingClientRect();
-      pop.style.left = Math.max(16, Math.min(at.left - b.left - 24, b.width - pop.offsetWidth - 16)) + 'px';
-      pop.style.top = at.bottom - b.top + 10 + 'px';
-      sheet.style.minHeight = Math.max(parseFloat(sheet.style.minHeight) || 0, sheet.offsetHeight, pop.offsetTop + pop.offsetHeight + 28) + 'px';
-    }
-    const c = pop.querySelector('.cp');
-    if (c) c.addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText(text + ': ' + a[0]).then(() => { c.textContent = 'Copied' }, () => {}) });
-    if (a) { guide('open'); if (narrow.matches) sheet.append(next) }   // on phones, Next sits right under the answer
-    (a && narrow.matches ? next : pop).scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });   // only moves if the answer is off screen
-    page.dispatchEvent(new Event('keyup'));   // tells the visit counter that the demo was used; no text is sent
-  }
-
-  next.addEventListener('click', () => {
-    if (i < P.length - 1) { turn(() => { getSelection().removeAllRanges(); show(i + 1) }); const r = page.getBoundingClientRect(); if (r.top < 0) page.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }) }
-    else turn(finish);
+  // ---------- Build the papers ----------
+  const home = new Map();
+  const make = (d, cls) => {
+    const el = document.createElement('div'); el.className = 'pg ' + cls;
+    const top = document.createElement('div'); top.className = 'top';
+    top.append(Object.assign(document.createElement('span'), { textContent: d.src }));
+    const p = document.createElement('p'); p.className = 'txt';
+    d.text.split(/([A-Za-z’']+)/).forEach(t => {
+      if (!/[A-Za-z]/.test(t)) return p.append(t);
+      const s = document.createElement('span'); s.className = 'w' + (t === d.hit && !p.querySelector('.hit') ? ' hit' : ''); s.textContent = t; p.append(s);
+    });
+    const glide = document.createElement('i'); glide.className = 'glide'; p.prepend(glide);
+    el.append(top, p); cam.append(el);
+    const me = { el, d, top, glide, hit: p.querySelector('.hit'), vis: '' }; home.set(el, me); return me;
+  };
+  const pages = P.map((d, i) => { const m = make(d, 'main' + (d.kind ? ' ' + d.kind : '')); m.top.append(Object.assign(document.createElement('span'), { textContent: (i + 1) + ' of ' + P.length })); return m });
+  // The language page: the same words, answered in the language you pick.
+  pages.filter(p => p.d.langs).forEach(p => {
+    const row = document.createElement('div'); row.className = 'langs'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Language of the answer');
+    p.d.langs.forEach(([name, code, a], i) => { const b = Object.assign(document.createElement('button'), { type: 'button', textContent: name }); b.lang = code; b.setAttribute('aria-pressed', String(!i)); b.addEventListener('mousedown', e => e.preventDefault()); b.addEventListener('click', () => { row.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); p.d.a = a; p.d.code = code; if (p.curl) { p.curl.remove(); p.curl = null } ask(); if (open) speak('lang' + code) }); row.append(b) });
+    p.d.a = p.d.langs[0][2]; p.el.append(row);
   });
-  // Like the app: Option (or Ctrl) pressed and let go on its own, quickly.
-  let at = 0, alone = false;
-  const K = mac ? 'Alt' : 'Control';
-  addEventListener('keydown', e => { if (e.key === K && !e.repeat) { at = performance.now(); alone = !(e.metaKey || e.shiftKey || (K === 'Alt' ? e.ctrlKey : e.altKey)) } else if (e.key !== K) alone = false; if (e.key === 'Escape' && pop) { closeCard(); step = ''; guide(picked() ? 'tap' : 'pick') } });
-  addEventListener('pointerdown', () => { alone = false });
-  addEventListener('keyup', e => { if (e.key === K && alone && performance.now() - at < 500) { const r = picked(); if (r) { e.preventDefault(); explain(r.text) } } });
-  let t = 0;
-  document.addEventListener('selectionchange', () => { clearTimeout(t); t = setTimeout(() => { if (sheet.classList.contains('fin-s')) return; const r = picked(); if (r && !pop) guide('tap'); else if (!r && !pop) guide('pick') }, 120) });
-  const press = on => { const k = say.querySelector('.kbtn'); if (k) k.classList.toggle('down', on) };
-  addEventListener('keydown', e => { if (e.key === K) press(true) }); addEventListener('keyup', () => press(false)); addEventListener('blur', () => press(false));
-  show(0);
-  if (!RM && sheet.animate) sheet.animate([{ opacity: 0, transform: 'translateY(70px) rotateX(32deg) scale(.92)' }, { opacity: 1, offset: .45 }, { opacity: 1, transform: 'none' }], { duration: 900, easing: ease });
+  // ---------- Paper that bends. While a page flies it is shown as thin strips, each turned a little more than the last. ----------
+  function strips(p) {
+    const n = small ? 6 : 10, w = p.el.offsetWidth, h = p.el.offsetHeight, sw = w / n, copy = p.el.cloneNode(true);
+    copy.querySelectorAll('.curl, .glide').forEach(e => e.remove()); copy.classList.remove('curled'); copy.classList.add('copy'); copy.removeAttribute('style'); copy.style.width = w + 'px'; copy.style.height = h + 'px';
+    copy.querySelectorAll('button').forEach(e => { e.tabIndex = -1 });
+    const box = document.createElement('div'); box.className = 'curl'; box.setAttribute('aria-hidden', 'true');
+    p.st = Array.from({ length: n }, (_, i) => {
+      const s = document.createElement('div'), c = copy.cloneNode(true), sh = document.createElement('i'), sr = document.createElement('i'); sr.className = 'r'; s.className = 'strip'; s.style.width = sw + .8 + 'px'; s.style.height = h + 'px'; c.style.left = -i * sw + 'px'; s.append(c, sh, sr); box.append(s); return { s, sh, sr };
+    });
+    if (p.curl) p.curl.remove(); p.curl = box; p.sw = sw; p.w = w; p.bk = ''; p.el.append(box);
+  }
+  // angle(u) gives the turn of the paper at u, 0 = left edge, 1 = right edge. The middle of the page stays where it is.
+  function bend(p, angle, op, key) {
+    const flat = !angle; if (p.flat !== flat) { p.flat = flat; p.el.classList.toggle('curled', !flat) }
+    if (flat) return; if (!p.curl) strips(p);
+    if (p.so !== op) { p.so = op; p.st.forEach(q => { q.s.style.opacity = op }) }
+    if (p.bk === key) return; p.bk = key;
+    const dark = u => { const a = angle(u); return clamp(a > 0 ? a / 170 : -a / 260, 0, .36).toFixed(3) };
+    const n = p.st.length, A = p.st.map((_, i) => angle((i + .5) / n)), R = Math.PI / 180; let x = 0, z = 0; const at = [];
+    A.forEach(a => { const dx = Math.cos(a * R) * p.sw, dz = -Math.sin(a * R) * p.sw; at.push([x + dx / 2, z + dz / 2]); x += dx; z += dz });
+    const m = n / 2, mx = (at[m - .5 | 0][0] + at[m | 0][0]) / 2, mz = (at[m - .5 | 0][1] + at[m | 0][1]) / 2;
+    p.st.forEach((q, i) => { q.s.style.transform = `translate3d(${(at[i][0] - mx + p.w / 2 - p.sw / 2).toFixed(1)}px,0,${(at[i][1] - mz).toFixed(1)}px) rotateY(${A[i].toFixed(2)}deg)`; q.sh.style.opacity = dark(i / n); q.sr.style.opacity = dark((i + 1) / n) });
+  }
+
+  const N = pages.length, GAP = 1700;                       // how far apart the pages are, in depth
+  let scraps = [], W = 0, H = 0, vh = 0, G = 76, Y0 = 0, Y1 = 0, SEG = 0, small = false, endTop = 0;
+  const seed = i => { const x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x) };
+  function build() {
+    scraps.forEach(s => { s.el.remove(); home.delete(s.el) }); scraps = [];
+    if (RM) return;
+    const deep = (N - 1) * GAP + (document.documentElement.scrollHeight - endTop) * .55, step = small ? 620 : 300;
+    for (let i = 0, z = small ? 1500 : 260; z < deep + 2600; i++, z += step) {
+      const s = make(S[i % S.length], 'scrap'), side = i % 2 ? 1 : -1; s.el.setAttribute('aria-hidden', 'true');
+      s.z = -z;
+      // Side papers keep clear of the middle, where people read. Farther ones sit wider, because distance pulls them in.
+      const far = 1 + Math.min(z, 2600) / 1500;
+      s.x = side * (small ? W * .62 + seed(i) * 160 : (Math.max(600, W * .41) + seed(i) * 300) * (z < 2700 ? far * .82 : 1));
+      s.y = (z < 2700 ? .02 + seed(i + 40) * .62 : (seed(i + 40) - .46) * 1.15) * H * (z < 2700 ? far * .8 : 1);
+      s.r = .4 + seed(i + 21) * .9; s.w = 0;
+      s.el.style.transform = s.base = `translate(-50%,-50%) translate3d(${s.x}px,${s.y}px,${s.z}px) rotateY(${-side * (14 + seed(i + 9) * 22)}deg) rotateX(${(seed(i + 3) - .5) * 24}deg) rotateZ(${(seed(i + 70) - .5) * 16}deg)`;
+      scraps.push(s);
+    }
+  }
+  function size() {
+    const w = innerWidth; W = w; H = innerHeight; small = w <= 640;
+    if (!vh || Math.abs(H - vh) > 130) vh = H;               // a phone's address bar must not make things jump
+    SEG = vh * 1.15; G = guide.offsetHeight;
+    Y0 = intro.offsetTop + intro.offsetHeight + (small ? 14 : 18);
+    Y1 = small ? 78 : Math.max(84, vh * .17);
+    track.style.height = (N - 1) * SEG + vh * 1.25 + 'px';
+    endTop = (N - 1) * SEG + vh * .3;
+    pages.forEach(p => { p.h = p.el.offsetHeight; if (p.curl) { p.curl.remove(); p.curl = null; p.bk = p.so = '' } }); on = null; sy = scrollY;
+    build(); draw(); target();
+  }
+
+  // ---------- Move through them. c is the page we are at: 0, 1, 2… and in between while travelling ----------
+  let busy = false, moved = false, calm = false;
+  let sy = 0, c = -1, at = -1, up = 0, tx = 0, ty = 0, cx = 0, cy = 0, held = false;
+  const show = (o, a) => { const v = a <= .01 ? 'hidden' : 'visible'; if (o.vis !== v) o.el.style.visibility = o.vis = v; const s = a.toFixed(2); if (o.op !== s) o.el.style.opacity = o.op = s };
+  let camZ = 0, wind = 0, bank = 0; const lean = () => { cam.style.transform = `rotateY(${cx.toFixed(3)}deg) rotateX(${cy.toFixed(3)}deg) rotateZ(${bank.toFixed(3)}deg) translateZ(${camZ.toFixed(1)}px)` };   // turn around the page being read, not around the first one
+  function draw() {
+    const y = sy, t = clamp(y / SEG, 0, N - 1), i = Math.floor(t), f = t - i;
+    c = i + smooth(clamp((f - .2) / .6));                    // each page rests, then we travel to the next
+    const after = Math.max(0, y - endTop), z = c * GAP + (RM ? 0 : after * .55);
+    camZ = RM ? 0 : z; bank = RM ? 0 : wind * (Math.floor(c) % 2 ? 1.6 : -1.6) * (1 - clamp(after / 300)); lean();
+    up += ((small && open ? 1 : 0) - up) * (RM ? 1 : .2); if (Math.abs((small && open ? 1 : 0) - up) > .004) { moved = true; tick() } else up = small && open ? 1 : 0;
+    const gy = mix(Y0, Y1, Math.max(up, clamp(c))), out = clamp(after / (vh * .55));
+    pages.forEach((p, k) => {
+      const d = k - c, side = k % 2 ? 1 : -1, rest = (k ? Y1 : mix(Y0, Y1, up)) + G + 8 + p.h / 2 - H / 2;
+      if (RM) { show(p, Math.abs(d) < .5 ? 1 - out : 0); p.el.style.transform = `translate(-50%,-50%) translateY(${rest}px)`; p.el.style.pointerEvents = Math.abs(d) < .5 ? '' : 'none'; return }
+      const a = clamp(d), b = clamp(-d) + (k === N - 1 ? out * .8 : 0);
+      const near = d < 0 || (k === N - 1 && out) ? 1 - clamp(b / .42) : 1 - clamp((d - 1.1) / 1.6);
+      const fly = a > .003 || b > .003, op = near.toFixed(2);
+      show(p, near <= .01 ? 0 : fly ? 1 : near);
+      if (near <= .01) return;
+      p.el.style.transform = `translate(-50%,-50%) translate3d(${side * (a * 470 * (small ? .35 : 1) + b * 620)}px,${rest + a * 70 - Math.sin(a * Math.PI) * 150 * (small ? .4 : 1) - b * 460}px,${-k * GAP - (k === N - 1 ? after * .55 : 0) + (k === N - 1 ? out * 700 : 0)}px) rotateY(${side * (-a * 34 + b * 30)}deg) rotateX(${a * 16 + Math.sin(a * Math.PI) * 16 - b * 34}deg) rotateZ(${side * (a * 9 - Math.sin(a * Math.PI * 2) * 7 - b * 12)}deg)`;
+      // Coming in: the sheet is cupped and ripples. Going out: one edge lifts and rolls over, like a page being turned.
+      const wv = c * 7, edge = u => side > 0 ? u : 1 - u;
+      bend(p, fly ? u => a * ((u - .5) * 74 + Math.sin(u * 6 + wv) * 17) + side * b * 235 * Math.pow(edge(u), 2.2) : null, op, a.toFixed(3) + b.toFixed(3) + (a ? wv.toFixed(2) : ''));
+      p.el.style.pointerEvents = Math.abs(d) < .3 ? '' : 'none';
+    });
+    for (const s of scraps) { const dz = -s.z - z; show(s, dz < -900 ? 0 : dz < -250 ? clamp((dz + 900) / 650) : 1 - clamp((dz - 900) / 2100)); const pe = +s.op > .75 ? '' : 'none'; if (s.pe !== pe) s.el.style.pointerEvents = s.pe = pe;
+      const w = +s.op ? +wind.toFixed(3) : 0; if (s.w !== w) { s.w = w; s.el.style.transform = s.base + (w ? ` translateY(${-Math.abs(w) * 46 * s.r}px) rotateX(${w * 34 * s.r}deg) rotateY(${w * 26 * (s.r - .8)}deg) rotateZ(${w * 12 * (s.r - .7)}deg)` : '') } }
+    const lift = Math.max(up, clamp(c / .16)); more.style.opacity = open ? 0 : 1 - clamp(y / (vh * .2)); intro.style.opacity = 1 - lift; intro.classList.toggle('gone', lift >= 1);
+    intro.style.transform = RM ? '' : `translateY(${-lift * 90}px) scale(${1 + lift * .18})`;
+    guide.style.opacity = 1 - out; guide.classList.toggle('gone', out >= 1); guide.style.transform = `translate(-50%,${gy - (RM ? 0 : out * 160)}px)`;
+    leaves.forEach(l => { const r = l.p.getBoundingClientRect().top + l.off, q = RM ? 0 : clamp((r - H * .5) / (H * .55)); if (l.q === q) return; l.q = q; l.el.style.transform = q ? `perspective(1400px) translate3d(0,${q * 60}px,${-q * 420}px) rotateX(${q * 34}deg)` : 'none' });
+    const now = Math.round(c); if (now !== at) { at = now; arrive() }
+  }
+  const leaves = [...document.querySelectorAll('.leaf')].map(el => ({ el, p: el.parentNode, off: 0, q: -1 }));
+  const measure = () => leaves.forEach(l => { l.off = l.el.offsetTop });
+
+  // ---------- Which word is the target: the one you selected, else the one you point at, else the hard one ----------
+  let on = null, pointed = null, open = false, openY = 0, opened = 0;
+  // The yellow marker is one strip that slides from word to word, on its own layer, so the paper is never redrawn.
+  let lit = null;
+  const mark = w => {
+    if (on === w) return; const p = w && owner(w.closest('.pg'));
+    if (lit && lit !== p) lit.glide.style.opacity = 0;
+    if (p) { const g = p.glide, jump = lit !== p; if (jump) g.style.transition = 'none'; g.style.width = w.offsetWidth + 10 + 'px'; g.style.height = w.offsetHeight + 4 + 'px'; g.style.transform = `translate(${w.offsetLeft - 5}px,${w.offsetTop - 2}px)`; if (jump) { g.offsetWidth; g.style.transition = '' } g.style.opacity = 1 }
+    lit = p; on = w;
+  };
+  const target = () => mark(pointed || (at >= 0 && scrollY < endTop + vh * .3 ? pages[at].hit : null));
+  const owner = el => home.get(el);
+  function picked() {
+    const s = getSelection(); if (!s.rangeCount || s.isCollapsed) return null;
+    const r = s.getRangeAt(0), a = r.commonAncestorContainer, pg = (a.nodeType === 1 ? a : a.parentElement).closest('.pg');
+    const text = s.toString().trim(); return pg && text ? { p: owner(pg), text, rect: r.getBoundingClientRect() } : null;
+  }
+  function hint(state) {
+    next.hidden = state !== 'open' || small || at >= N - 1; 
+    if (state === 'tap') {
+      pal.face(P[at] && P[at].kind === 'scan' ? 'searching' : 'hello');
+      if (touch) { const s = P[at] && P[at].kind; say.textContent = s === 'scan' ? 'This one is a scan, just a picture. Tap a word.' : s === 'lang' ? 'Pick a language, then tap a word.' : at ? 'Tap any word.' : 'Tap the yellow word. Or any other word.'; return }
+      const s = P[at] && P[at].kind; say.innerHTML = s === 'scan' ? 'This page is a scan, just a picture. Point at a word and tap <button type="button" class="kbtn"></button>' : s === 'lang' ? 'Pick your language, then tap <button type="button" class="kbtn"></button>' : at ? 'Point at any word and tap <button type="button" class="kbtn"></button>' : 'Tap <button type="button" class="kbtn"></button> on your keyboard to see what the yellow word means.';
+      const k = say.querySelector('.kbtn'); k.textContent = key; k.addEventListener('mousedown', e => e.preventDefault()); k.addEventListener('click', ask);
+    } else {
+      pal.face('found');
+      say.textContent = opened > 1 ? (at < N - 1 ? 'Try another word, or scroll on.' : 'That’s the last page. Scroll on.') : touch ? 'Now try any other word, or scroll on.' : 'Now point at any other word and tap the key again.';
+    }
+  }
+  function arrive() { close(); pointed = null; target(); hint('tap') }
+
+  // ---------- The card ----------
+  function close() { if (!open) return; open = false; moved = true; tick(); hush(); box.hidden = true; box.textContent = ''; hint('tap') }
+  function ask() {
+    const s = picked(), w = on; if (!s && !w) return;
+    const p = s ? s.p : owner(w.closest('.pg')); if (!p) return;
+    explain(p.d, s ? s.text : w.textContent, s ? s.rect : w.getBoundingClientRect());
+  }
+  function explain(d, text, rect) {
+    const w = text.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, ''), a = d.a[w];
+    box.textContent = ''; const pop = document.createElement('div'); pop.className = 'gpop in';
+    pop.innerHTML = '<div class="gh"><span class="ga"></span><span class="hw"></span></div><div class="ans" aria-live="polite"></div><div class="foot"><span class="src"></span><button class="cp" type="button">Close</button></div>';
+    pop.querySelector('.hw').textContent = text.length < 30 ? text : text.slice(0, 28) + '…'; pop.querySelector('.src').textContent = d.src;
+    const ans = pop.querySelector('.ans'), line = (t, lab) => { const e = document.createElement('p'); e.className = 'body'; if (lab) e.append(Object.assign(document.createElement('span'), { className: 'lab', textContent: lab }), ' '); const tx = document.createElement('span'); tx.textContent = t; if (d.code && a) { tx.lang = d.code; tx.dir = 'auto'; e.dir = lab ? 'ltr' : 'auto'; if (/ur|ar/.test(d.code)) e.classList.add('rtl') } e.append(tx); ans.append(e) };
+    if (a) { line(a[0]); line(a[1], 'In this sentence') }
+    else if (/\s/.test(w)) line('The app explains whole phrases too. On this page, pick one word.');
+    else if (w === d.hit.toLowerCase()) line('I don’t have this answer saved here. The app does it live.');
+    else line('That’s an everyday word. Try a harder one.');
+    pop.querySelector('.cp').addEventListener('click', close);
+    box.append(pop); box.hidden = false; open = true; moved = true; tick(); openY = scrollY; if (a) opened++;
+    if (small) { if (at < N - 1) { const b = Object.assign(document.createElement('button'), { className: 'btn', type: 'button', textContent: 'Next page' }); b.addEventListener('click', go); pop.querySelector('.foot').before(b) } }
+    else {
+      const bw = box.offsetWidth, bh = box.offsetHeight; let x = clamp(rect.left - 24, 16, W - bw - 16), y = rect.bottom + 12;
+      if (y + bh > H - 10) { if (rect.top - bh - 12 > 76) y = rect.top - bh - 12; else { y = Math.max(76, H - bh - 10); if (rect.bottom > y) x = rect.right + 18 + bw < W - 10 ? rect.right + 18 : Math.max(10, rect.left - bw - 18) } }
+      const row = d.langs && document.querySelector('.pg.lang .langs'); if (row) y = row.getBoundingClientRect().bottom + 12;   // keep the languages free to press
+      box.style.left = x + 'px'; box.style.top = y + 'px';
+    }
+    hint('open'); if (a) speak(d.kind === 'scan' ? 'scan' : d.kind === 'lang' ? 'lang' + (d.code || 'en') : 'open' + Math.min(opened, 4)); else hush();
+    guide.dispatchEvent(new Event('keyup'));                 // tells the visit counter the demo was used; no text is sent
+  }
+
+  // ---------- Travel to the next page ----------
+  let ride = 0;
+  function go() {
+    getSelection().removeAllRanges(); close();
+    const from = scrollY, to = Math.min(N - 1, at + 1) * SEG; if (RM) return scrollTo(0, to);
+    cancelAnimationFrame(ride); const t0 = performance.now(), T = 1250;
+    const f = t => { const q = clamp((t - t0) / T); scrollTo(0, mix(from, to, smooth(q))); if (q < 1) ride = requestAnimationFrame(f) }; ride = requestAnimationFrame(f);
+  }
+  next.addEventListener('click', go);
+  ['wheel', 'touchstart', 'pointerdown'].forEach(e => addEventListener(e, () => cancelAnimationFrame(ride), { passive: true }));
+
+  // ---------- Input ----------
+  let t0 = 0, alone = false;
+  const press = v => { const k = say.querySelector('.kbtn'); if (k) k.classList.toggle('down', v) };
+  addEventListener('keydown', e => {
+    if (e.key === K && !e.repeat) { t0 = performance.now(); alone = !(e.metaKey || e.shiftKey || (K === 'Alt' ? e.ctrlKey : e.altKey)) && !/INPUT|TEXTAREA/.test(e.target.tagName); if (alone) press(true) } else if (e.key !== K) alone = false;
+    if (e.key === 'Escape') close();
+  });
+  addEventListener('keyup', e => { press(false); if (e.key === K && alone && performance.now() - t0 < 500) { e.preventDefault(); ask() } });
+  addEventListener('blur', () => { press(false); alone = false });
+  addEventListener('wheel', () => { alone = false }, { passive: true });
+  addEventListener('pointerdown', e => { alone = false; held = true; if (open && !e.target.closest('#card, #page, .w, .langs')) close() });
+  addEventListener('pointerup', () => { held = false }); addEventListener('pointercancel', () => { held = false });
+  // The marker follows the pointer to every word. Between two words it takes the nearest one, and it stays there when the pointer leaves.
+  // Only a pointer that really moved counts: pages also slide under a resting mouse.
+  let lx = -1, ly = -1, pickedAt = 0;
+  document.addEventListener('selectionchange', () => { pickedAt = performance.now() });
+  world.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return; const went = lx >= 0 && (e.clientX !== lx || e.clientY !== ly); lx = e.clientX; ly = e.clientY; if (!went) return;
+    let w = e.target.closest('.w');
+    if (!w) { const t = e.target.closest('.pg .txt'); if (!t) return; let near = 40; t.querySelectorAll('.w').forEach(x => { const q = x.getBoundingClientRect(), dx = Math.max(q.left - lx, 0, lx - q.right), dy = Math.max(q.top - ly, 0, ly - q.bottom), n = dx + dy * 1.5; if (n < near) { near = n; w = x } }) }
+    if (!w || w === pointed) return;
+    if (!e.buttons && performance.now() - pickedAt > 500 && !getSelection().isCollapsed) getSelection().removeAllRanges();   // the newest choice wins
+    pointed = w; target();
+  });
+  world.addEventListener('click', e => { const w = e.target.closest('.w'); if (!w || !touch) return; pointed = w; target(); explain(owner(w.closest('.pg')).d, w.textContent, w.getBoundingClientRect()) });
+
+  // The view leans a little with the pointer. It holds still over a page, so words are easy to hit and select.
+  const frame = () => { busy = false; const k = .07, over = held || open || calm; if (!over) { cx += (tx - cx) * k; cy += (ty - cy) * k } 
+    if (moved) {                                             // the camera has weight: it eases after the scroll, and speed makes wind
+      moved = false; const gap = scrollY - sy; if (RM || Math.abs(gap) > vh * 2.6) { sy = scrollY; wind = 0 } else { sy += gap * .17; wind += (clamp(gap / 420, -1, 1) - wind) * .16 }
+      if (Math.abs(scrollY - sy) > .4 || Math.abs(wind) > .004) { moved = true; tick() } else { sy = scrollY; wind = 0 }
+      draw();
+    } else lean();
+    if (typeof pal !== 'undefined') pal.wake();
+    if (!over && (Math.abs(tx - cx) > .01 || Math.abs(ty - cy) > .01)) tick() };
+  const tick = () => { if (!busy) { busy = true; requestAnimationFrame(frame) } };
+  addEventListener('scroll', () => { if (open && Math.abs(scrollY - openY) > 60) close(); moved = true; tick() }, { passive: true });
+  if (!RM && !touch) addEventListener('pointermove', e => { calm = !!e.target.closest('.pg, .leaf, .guide, .topbar'); tx = (e.clientX / W - .5) * -2.4; ty = (e.clientY / H - .5) * 1.8; tick() }, { passive: true });
+  let rs = 0; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => { if (small && innerWidth === W && Math.abs(innerHeight - vh) < 130) { H = innerHeight; moved = true; return tick() } measure(); size() }, 120) });
+  document.querySelectorAll('details').forEach(d => d.addEventListener('toggle', () => { measure(); moved = true; tick() }));
+  // ---------- The lamp: pull it for night, pull it again for day. Nothing is saved on the visitor's device. ----------
+  const lamp = $('lamp'), hang = lamp.querySelector('.hang'), fk = $('flowkey'); fk.textContent = key;
+  let py = null, safe = 0, far = 0, pulled = false;
+  const pull = v => { hang.style.setProperty('--pull', v) };
+  const release = () => { if (py === null) return; py = null; clearTimeout(safe); hang.classList.remove('held'); pull(0) };
+  lamp.addEventListener('pointerdown', e => { if (e.button || e.ctrlKey) return; py = e.clientY; far = 0; pulled = false; hang.classList.add('held'); pull(.35); clearTimeout(safe); safe = setTimeout(release, 9000); try { lamp.setPointerCapture(e.pointerId) } catch { } });
+  lamp.addEventListener('pointermove', e => { if (py === null) return; if (!e.buttons) return release(); far = Math.max(far, e.clientY - py); pull(.35 + clamp((e.clientY - py) / 46) * .9) });
+  lamp.addEventListener('pointerup', () => { if (py !== null && far > 12) { pulled = true; flip() } });   // pulled and let go: the light changes
+  // However the pull ends, the cord always springs back.
+  ['pointerup', 'pointercancel', 'lostpointercapture', 'contextmenu', 'dragstart'].forEach(n => lamp.addEventListener(n, release));
+  ['pointerup', 'blur'].forEach(n => addEventListener(n, release)); document.addEventListener('visibilitychange', release);
+  lamp.addEventListener('click', e => { if (e.detail) lamp.blur(); if (pulled && e.detail) { pulled = false; return } flip() });   // one pull, one change
+  function flip() {
+    const night = !root.classList.contains('night'), set = () => { root.classList.toggle('night', night); speak(night ? 'night' : 'day'); lamp.setAttribute('aria-label', night ? 'Turn off the night lamp' : 'Turn on the night lamp') };
+    if (!RM && hang.animate) hang.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(9deg)' }, { transform: 'rotate(-6deg)' }, { transform: 'rotate(3deg)' }, { transform: 'rotate(0)' }], { duration: 1100, easing: 'ease-out' });
+    if (RM || !document.startViewTransition) return set();
+    const r = lamp.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + 40, far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    document.startViewTransition(set).ready.then(() => root.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 850, easing: 'cubic-bezier(.3,.1,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  }
+
+  // ---------- The buddy. One Glance: it rides the pages, sits on the answer, watches your pointer, and tells you what the app can do. ----------
+  const note = $('note'), LINES = {
+    open1: ['0.55 s', 'That’s how fast I am in the app. And you’re still on the same line.'],
+    open2: ['1 tap', 'No copying. No new tab. No finding your place again.'],
+    open3: ['I read the line', 'Same word, other sentence? You get another answer.'],
+    open4: ['Most apps', 'PDFs, websites, Word, email. Select a word and call me.'],
+    scan: ['Scans too', 'This page is only a picture. In the app I can read those.'],
+    langen: ['Your language', 'Press another one. I’ll say it again.'],
+    langhi: ['नमस्ते!', 'I can answer in Hindi.'], langes: ['¡Hola!', 'I can answer in Spanish.'], langfr: ['Bonjour !', 'I can answer in French.'], langar: ['مرحبا!', 'I can answer in Arabic.'],
+    night: ['Reading late?', 'I’ll hold the lamp.'], day: ['Morning!', 'Much brighter.'],
+    poke: ['Hey!', 'That tickles.'], poke2: ['Again?', 'Fine. Now give me a hard word.'],
+    end: ['Your turn', 'Try me on something you’re really reading.'], flow: ['Five steps', 'Or one tap. I know which one I like.'], compare: ['Cell, cell, cell', 'Three sentences, three answers.'], watch: ['That’s me', 'Doing my job.'],
+    pricing: ['Free is fine', 'You can stay on it as long as you like.'], setup: mac ? ['One warning', 'Your Mac shows it once. Step 2 tells you what to do.'] : null, faq: ['Not sure?', 'The answer may be here.'], final: ['See you', 'On your next hard word.'] };
+  let hushAt = 0, side = '';
+  function hush() { clearTimeout(hushAt); note.classList.remove('on') }
+  function speak(k) {
+    const l = LINES[k]; if (!l) return hush();
+    const put = (el, lang) => { el.replaceChildren(Object.assign(document.createElement('b'), { textContent: l[0], lang: lang || '' }), ' ', Object.assign(document.createElement('span'), { textContent: l[1] })) };
+    if (small && open) { const t = box.querySelector('.ans'); let e = box.querySelector('.tell'); if (!e) { e = document.createElement('p'); e.className = 'tell'; t.after(e) } return put(e, k.slice(4)) }
+    if (small) return;                                       // on a phone there is no room for a note beside the page
+    put(note, /^lang/.test(k) ? k.slice(4) : ''); note.classList.remove('on'); note.offsetWidth; note.classList.add('on'); clearTimeout(hushAt); if (!open) hushAt = setTimeout(hush, 5200); pal.wake();
+  }
+  const pal = (() => {
+    const el = $('pal'), body = $('palbody'); let x = -90, y = 200, s = 1, vx = 0, vy = 0, last = 0, run = 0, hop = 1, from = '', state = '', seen = {}, doze = 0, asleep = false, pokes = 0, sq = 0;
+    const put = st => { if (st === state) return; state = st; face(body, st) };
+    const nap = () => { clearTimeout(doze); if (asleep) { asleep = false; put(open ? 'found' : 'hello') } doze = setTimeout(() => { if (!open) { asleep = true; put('sleeping') } }, 25000) };
+    // Where should it be now?
+    function spot() {
+      const travel = !RM && c > .05 && Math.abs(c - Math.round(c)) > .05;
+      if (open) { const r = (small ? box.querySelector('.gh .ga') : box).getBoundingClientRect(); if (small) return { k: 'card', x: r.left, y: r.top, s: r.width / 64 };
+        if (P[at] && P[at].kind === 'lang' && W - r.right > 340) { side = 'r'; return { k: 'card', x: r.right + 6, y: r.top + 26, s: 1.3 } }
+        const right = W - r.right > 262; side = right ? 'r' : r.left > 262 ? 'l' : 't'; return { k: 'card', x: side === 'l' ? r.left - 14 : r.right - 84, y: r.top - 62, s: 1.4 } }
+      if (travel) { const r = pages[Math.min(N - 1, Math.ceil(c))].el.getBoundingClientRect(), q = clamp(r.width / Math.min(860, W - 28), .55, 1.35); return { k: 'ride', x: r.left + 10, y: r.top - 50 * q, s: q } }
+      if (sy < endTop + vh * .3) { const r = gm.getBoundingClientRect(); return { k: 'home', x: r.left, y: r.top, s: 1 } }
+      let best = null; for (const l of leaves) { const r = l.el.getBoundingClientRect(); if (r.top < H * .74 && r.bottom > 170) best = { r, l } }
+      if (!best) return { k: 'home', x: W - 90, y: H - 100, s: 1 };
+      const { r, l } = best, id = l.p.id || (l.el.classList.contains('end') ? 'end' : 'final'), beside = r.top < 118; side = 'l';
+      if (!beside && !seen[id] && r.top < H * .6 && !small) { seen[id] = 1; setTimeout(() => { if (!open) speak(id) }, 350) }
+      if (beside) hush();
+      return beside && W - r.right > 96 ? { k: id + 'b', x: r.right + 14, y: 112, s: 1 } : { k: id, x: r.right - (small ? 74 : 120), y: r.top - 53 * (small ? 1 : 1.25), s: small ? 1 : 1.25 };
+    }
+    const FACE = { ride: 'celebrating', pricing: 'pro', setup: 'installing', watch: 'celebrating', faq: 'thinking', end: 'hello', compare: 'reading', flow: 'found', final: 'hello' };
+    function step(t) {
+      run = 0; const dt = Math.min(2.4, (t - last) / 16.7 || 1); last = t; const g = spot();
+      if (g.k !== from) { if (g.k === 'ride' || (from && !open && g.k === 'home')) hush(); if (from && Math.hypot(g.x - x, g.y - y) > 60) hop = 0; from = g.k; const f = FACE[g.k.replace(/b$/, '')]; if (f && !open) put(f); else if (g.k === 'home' && !asleep) put(P[at] && P[at].kind === 'scan' ? 'searching' : 'hello') }
+      if (RM) { x = g.x; y = g.y; s = g.s; hop = 1 } else { const K = g.k === 'ride' ? .06 : .05, D = Math.pow(.76, dt); vx = (vx + (g.x - x) * K * dt) * D; vy = (vy + (g.y - y) * K * dt) * D; x += vx * dt; y += vy * dt; s += (g.s - s) * Math.min(1, .12 * dt); if (hop < 1) { hop = Math.min(1, hop + .03 * dt); if (hop === 1) sq = 1 } sq *= Math.pow(.86, dt) }
+      const pe = g.k === 'card' || g.k === 'ride' || Math.hypot(g.x - x, g.y - y) > 30 ? 'none' : 'auto'; if (el.style.pointerEvents !== pe) el.style.pointerEvents = pe;   // never in the way of a word
+      const up = Math.sin(hop * Math.PI) * 74, st = clamp(Math.abs(vy) / 60, 0, .16) - Math.sin(sq * Math.PI) * .16;
+      el.style.transform = `translate3d(${x.toFixed(1)}px,${(y - up).toFixed(1)}px,0) scale(${s.toFixed(3)}) rotate(${clamp(vx * .9, -24, 24).toFixed(1)}deg) scale(${(1 - st).toFixed(3)},${(1 + st).toFixed(3)})`;
+      if (note.classList.contains('on')) { const w = note.offsetWidth, h = note.offsetHeight, S = 64 * g.s, nx = side === 'r' ? g.x + S + 8 : side === 'l' ? g.x - w - 10 : g.x + S - w, ny = side === 't' ? g.y - h - 6 : g.y + (open ? (g.y < box.getBoundingClientRect().top ? 34 : 6) : -8); note.style.transform = `translate(${clamp(nx, 10, W - w - 10).toFixed(0)}px,${clamp(ny, 74, H - h - 10).toFixed(0)}px)`; note.dataset.s = side }
+      if (g.k === 'ride' || hop < 1 || sq > .02 || Math.abs(vx) + Math.abs(vy) > .05 || Math.hypot(g.x - x, g.y - y) > .4 || Math.abs(g.s - s) > .004) wake();
+    }
+    const wake = () => { if (!run) { run = requestAnimationFrame(step) } };
+    if (!touch) addEventListener('pointermove', e => { nap(); if (state !== 'sleeping' && typeof GlanceAI !== 'undefined' && GlanceAI.look) GlanceAI.look(body, clamp((e.clientX - x - 32) / 260, -1, 1), clamp((e.clientY - y - 32) / 260, -1, 1)) }, { passive: true });
+    addEventListener('scroll', nap, { passive: true });
+    el.addEventListener('click', () => { nap(); hop = 0; pokes++; side = x > W / 2 ? 'l' : 'r'; if (!open) { put('celebrating'); speak(pokes % 2 ? 'poke' : 'poke2') } wake() });
+    nap(); return { wake, face: st => { if (!asleep) put(st) } };
+  })();
+
+  const start = () => { measure(); size(); pal.wake() };
+  start(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); addEventListener('load', start);
 })();
 </script>
 <script>
