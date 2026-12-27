@@ -67,6 +67,12 @@ footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; pa
 .w:hover, .w[aria-expanded=true] { background: var(--sun); color: var(--sunInk); border-radius: 4px } .w:focus-visible { outline: 3px solid var(--sun2); outline-offset: 2px; border-radius: 4px }
 @media (prefers-color-scheme: dark) { .w { background: linear-gradient(transparent 55%, rgba(245,211,74,.42) 55%, rgba(245,211,74,.42) 92%, transparent 92%) } }
 .passage { position: relative }
+.w.x { background: none; border-bottom: 2px dotted color-mix(in srgb, var(--ink) 38%, transparent); padding-bottom: 0 } .w.x[aria-expanded=true] { background: var(--sun) }
+.touch .passage { line-height: 1.95; -webkit-touch-callout: none } .is-mobile .acts .sun { display: none } .is-mobile .acts .ghost { background: var(--sun); color: var(--sunInk); box-shadow: 0 6px 0 var(--sun2) }
+.pop .from { display: block; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4; color: var(--ink2) }
+.press { position: absolute; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 14px; background: var(--sheet); box-shadow: 0 0 0 1px var(--line), var(--shadow); font: 700 15px/1.2 var(--ui); color: var(--ink); white-space: nowrap; pointer-events: none } .press[hidden] { display: none }
+.press .key { height: 34px; min-width: 34px; padding: 0 10px; font-size: 15px; border-radius: 8px } .press.down .key { transform: translateY(2px); box-shadow: none; background: var(--sun); color: var(--sunInk) }
+@media (prefers-reduced-motion: no-preference) { .press .key { transition: transform .1s, box-shadow .1s, background .1s } }
 .pop .face { float: right; width: 34px; height: 34px; margin: -4px -4px 0 8px }
 .ask { position: absolute; z-index: 6; width: 48px; height: 48px; padding: 5px; border: 0; border-radius: 50%; background: var(--sheet); box-shadow: 0 0 0 1px var(--line), var(--shadow); cursor: pointer; touch-action: manipulation } .ask[hidden] { display: none } .ask svg { pointer-events: none }
 .pop { position: absolute; z-index: 5; width: min(340px, calc(100% - 24px)); padding: 18px 20px; background: var(--sheet); border-radius: 18px; box-shadow: 0 0 0 1px var(--line), var(--shadow); font: 400 17px/1.5 var(--ui) }
@@ -101,8 +107,8 @@ details { margin-top: 20px } summary { cursor: pointer; font-weight: 700; paddin
   </nav>
   <main>
     <h1>Hard words in Don Quixote, chapters 1 to 4</h1>
-    <p class="sub">Tap a yellow word to see what it means in that sentence.</p>
-    <p class="more" id="more">Stuck on another word? Select it and tap the Glance face.</p>
+    <p class="sub" id="how">Select a word, tap one key, and see what it means in that sentence. This is how Glance works, and you can try it here.</p>
+    <p class="more" id="more">On a phone, just tap an underlined word.</p>
 
     <section class="ch"><h2>Chapter 1: The gentleman and his books</h2>
     <div class="passage" data-x="{&quot;La Mancha&quot;: &quot;A dry, flat part of central Spain.&quot;, &quot;call to mind&quot;: &quot;Remember.&quot;, &quot;not long since&quot;: &quot;Not long ago.&quot;, &quot;gentlemen&quot;: &quot;Here, men of low noble rank, who didn’t have to work.&quot;, &quot;lance&quot;: &quot;A long spear used on horseback.&quot;, &quot;lance-rack&quot;: &quot;A stand for keeping lances.&quot;, &quot;greyhound&quot;: &quot;A thin, very fast hunting dog.&quot;, &quot;mutton&quot;: &quot;Meat from a grown sheep.&quot;, &quot;scraps&quot;: &quot;Leftover bits of food.&quot;, &quot;lentils&quot;: &quot;Small, flat dried beans.&quot;, &quot;pigeon&quot;: &quot;A bird. Here, it is dinner.&quot;, &quot;made away with&quot;: &quot;Used up.&quot;, &quot;income&quot;: &quot;The money he got each year.&quot;}"><p>In a village of La Mancha, the name of which I have no desire to call to mind, there lived not long since one of those gentlemen that keep a lance in the lance-rack, an old <button type="button" class="w" data-m="A small round shield, held in one hand.">buckler</button>, a lean <button type="button" class="w" data-m="An ordinary, worn-out horse. Nothing to do with computers.">hack</button>, and a greyhound for <button type="button" class="w" data-m="Hunting hares with fast dogs.">coursing</button>. An <button type="button" class="w" data-m="A Spanish stew. Beef was cheaper than mutton, so this tells you he wasn&#x27;t rich.">olla</button> of rather more beef than mutton, a salad on most nights, scraps on Saturdays, lentils on Fridays, and a pigeon or so extra on Sundays, made away with three-quarters of his income.</p></div>
@@ -128,13 +134,13 @@ details { margin-top: 20px } summary { cursor: pointer; font-weight: 700; paddin
     <div class="passage" data-x="{&quot;Fly not&quot;: &quot;Don’t run away. Fly meant flee.&quot;, &quot;cowards&quot;: &quot;People who run from danger.&quot;, &quot;stay&quot;: &quot;Stop and wait.&quot;, &quot;fault&quot;: &quot;Mistake, something to be blamed for.&quot;, &quot;stretched&quot;: &quot;Lying flat on the ground.&quot;}"><p>“Fly not, cowards and <button type="button" class="w" data-m="Old word for mean, cowardly people.">caitiffs</button>! stay, for not by my fault, but my horse’s, am I stretched here.”</p></div>
     <details><summary>All the words in chapter 4</summary><dl><dt>base</dt><dd>Low and without honour.</dd><dt>clown</dt><dd>A rude country man. Not someone in a circus.</dd><dt>flay</dt><dd>Take the skin off. In the old story, Saint Bartholomew was killed this way.</dd><dt>muleteers</dt><dd>People who drive mules carrying goods.</dd><dt>caitiffs</dt><dd>Old word for mean, cowardly people.</dd></dl></details></section>
 
-    <div class="own"><h2>Stuck on a word that isn’t here?</h2>
-    <p>I made this list, and I also made Glance. It does the same thing in your own books and PDFs on a computer: select a word, tap one key, and see what it means in that sentence. It’s free for 15 words a day, with no account.</p>
+    <div class="own" id="get"><h2>Do this in your own books</h2>
+    <p>I made this page to show how Glance works. It’s my app for Mac and Windows. In your PDFs, web pages and most other apps, select a word and tap one key, and it tells you what the word means in that sentence. It’s free for 15 words a day, with no account.</p>
     <div class="acts">
       <a class="btn sun" href="https://apps.microsoft.com/detail/9NB65XVPJS4R?referrer=site">Get it for Windows</a>
       <a class="btn ghost" href="https://glance-api.readwithglance.workers.dev/dl">Download for Mac</a>
     </div>
-    <p class="mob">On your phone? This page works here, but Glance needs a Mac or Windows computer.</p></div>
+    <p class="mob">This page works on your phone. The Glance app needs a Mac or Windows computer.</p></div>
     <p class="fine">Lines from John Ormsby’s translation, which is free to read on <a href="https://www.gutenberg.org/ebooks/996">Project Gutenberg</a>. Other translations may use other words.</p>
   </main>
   <footer>
@@ -148,23 +154,55 @@ details { margin-top: 20px } summary { cursor: pointer; font-weight: 700; paddin
 <script>
 (function () {
   var mac = /Mac/.test(navigator.platform) && !navigator.maxTouchPoints, touch = matchMedia('(pointer: coarse)').matches, key = mac ? 'Alt' : 'Control';
-  if (!touch) document.getElementById('more').innerHTML = 'Stuck on another word? Select it and tap <span class="key">' + (mac ? '⌥' : 'Ctrl') + '</span>' + (mac ? ' Option' : '') + ', or click the Glance face.';
+  if (touch) { document.getElementById('how').textContent = 'Stuck on a word? Tap it to see what it means in that sentence.'; document.getElementById('more').textContent = 'Every underlined word works. The yellow ones are the hardest.' }
+  else document.getElementById('more').innerHTML = 'Double-click a hard word below, then tap <span class="key">' + (mac ? '⌥' : 'Ctrl') + '</span>' + (mac ? ' Option.' : '.') + ' The yellow ones are the hardest.';
   var STOP = /^(with|that|this|from|were|here|have|which|what|will|your|been|some|there|their)$/;
-  var pop = document.createElement('div'), ask = document.createElement('button'), on = null, sent = false, alone = false, hover = null;
+  var pop = document.createElement('div'), ask = document.createElement('button'), on = null, sent = false, alone = false, hover = null, press = document.createElement('div'), timers = [], taught = 0, touched = false;
+  press.className = 'press'; press.hidden = true; press.setAttribute('aria-hidden', 'true');
   pop.className = 'pop'; pop.id = 'pop'; pop.setAttribute('role', 'status'); pop.hidden = true;
   ask.className = 'ask'; ask.type = 'button'; ask.hidden = true; ask.setAttribute('aria-label', 'Explain the selected word'); ask.innerHTML = GlanceAI.svg({ state: 'idle', size: '100%', id: 'ask' });
-  function close() { if (on) { on.setAttribute('aria-expanded', 'false'); on = null } pop.hidden = true }
+  // On phones a plain tap does it: the extra words become buttons too, and the app's button sends a link to the computer.
+  if (touch) {
+    document.querySelectorAll('.passage').forEach(function (box) {
+      var x = JSON.parse(box.dataset.x), ks = Object.keys(x).sort(function (a, b) { return b.length - a.length });
+      ks.forEach(function (k) {
+        var tw = document.createTreeWalker(box, 4), n, re = new RegExp('(^|[^\p{L}-])' + k + '(?![\p{L}-])', 'u');
+        while ((n = tw.nextNode())) {
+          var m = !n.parentElement.closest('.w') && re.exec(n.data); if (!m) continue;
+          var at = n.splitText(m.index + m[1].length), b = document.createElement('button'); at.splitText(k.length);
+          b.type = 'button'; b.className = 'w x'; b.dataset.m = x[k]; b.textContent = k; at.replaceWith(b); return;
+        }
+      });
+    });
+    document.documentElement.classList.add('touch');
+    if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)) { var sc = document.createElement('script'); sc.src = 'js/send.js'; document.body.append(sc) }
+  }
+  function close() { if (on) { on.setAttribute('aria-expanded', 'false'); on = null } pop.hidden = true; press.hidden = true; timers.forEach(clearTimeout); timers = [] }
   document.querySelectorAll('.w').forEach(function (w) { w.setAttribute('aria-expanded', 'false') });
-  function show(box, r, word, text) {
-    var f = document.createElement('span'), b = document.createElement('b'), t = document.createElement('span');
+  function show(box, r, word, text, quiet) {
+    var f = document.createElement('span'), b = document.createElement('b'), t = document.createElement('span'), g = document.createElement('span'), a = document.createElement('a');
+    g.className = 'from'; a.href = '#get'; a.textContent = touch ? 'Send it to my computer' : 'See the app'; g.append(touch ? 'Glance does this in your own PDFs and books, on a computer. ' : 'Glance does this in your own PDFs and books, on Mac and Windows. ', a);
+    press.hidden = true;
     f.className = 'face'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = GlanceAI.svg({ state: 'idle', size: '100%', id: 'pf' }); b.textContent = word; t.textContent = text;
-    pop.replaceChildren(f, b, t); box.append(pop); pop.hidden = false; ask.hidden = true;
+    pop.replaceChildren(f, b, t, g); box.append(pop); pop.hidden = false; ask.hidden = true;
     var p = box.getBoundingClientRect();
     pop.style.left = Math.max(12, Math.min(r.left - p.left - 12, p.width - pop.offsetWidth - 12)) + 'px'; pop.style.top = r.bottom - p.top + 8 + 'px';
-    var over = pop.getBoundingClientRect().bottom + 12 - innerHeight; if (over > 0) scrollBy({ top: over, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    if (!sent && window.glanceSend) { sent = true; glanceSend('demo') }
+    var over = pop.getBoundingClientRect().bottom + 12 - innerHeight; if (over > 0 && !quiet) scrollBy({ top: over, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (!quiet && !sent && window.glanceSend) { sent = true; glanceSend('demo') }
   }
-  function yellow(w) { close(); on = w; w.setAttribute('aria-expanded', 'true'); show(w.closest('.passage'), w.getBoundingClientRect(), w.textContent, w.dataset.m) }
+  function open(w, quiet) { timers.forEach(clearTimeout); timers = []; show(w.closest('.passage'), w.getBoundingClientRect(), w.textContent, w.dataset.m, quiet) }
+  // The first two times, show the real move: the word is selected, then the key goes down, then the card opens.
+  function yellow(w, quiet) {
+    close(); getSelection().removeAllRanges(); on = w; w.setAttribute('aria-expanded', 'true');
+    if ((taught > 1 || touch) && !quiet) return open(w);
+    if (!quiet) taught++;
+    var box = w.closest('.passage'), k = document.createElement('span'); k.className = 'key'; k.textContent = mac ? '⌥ Option' : 'Ctrl';
+    press.replaceChildren(document.createTextNode('Now tap'), k); press.classList.remove('down'); box.append(press); press.hidden = false;
+    var r = w.getBoundingClientRect(), p = box.getBoundingClientRect();
+    press.style.left = Math.max(8, Math.min(r.left - p.left - 12, p.width - press.offsetWidth - 8)) + 'px'; press.style.top = r.bottom - p.top + 8 + 'px';
+    var wait = quiet ? 650 : 1300;
+    timers = [setTimeout(function () { press.classList.add('down') }, wait), setTimeout(function () { open(w, quiet) }, wait + 220)];
+  }
   function picked() {
     var s = getSelection(); if (!s.rangeCount || s.isCollapsed) return null;
     var g = s.getRangeAt(0), n = g.startContainer, box = (n.nodeType === 1 ? n : n.parentElement).closest('.passage'), t = s.toString().replace(/\s+/g, ' ').replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
@@ -178,12 +216,12 @@ details { margin-top: 20px } summary { cursor: pointer; font-weight: 700; paddin
     return hit && [hit, all[hit]];
   }
   function explain() {
-    var p = picked(); if (!p) { if (hover) yellow(hover); return }
+    var p = picked(); if (!p) { if (on && pop.hidden) open(on); else if (hover) { close(); on = hover; on.setAttribute('aria-expanded', 'true'); open(on) } return }
     close(); var h = p.t.length < 41 && find(p.box, p.t);
     if (h) show(p.box, p.r, h[0], h[1]);
     else show(p.box, p.r, p.t.length > 28 ? 'That’s a long piece' : p.t, p.t.length > 28 ? 'Select just one word here.' : 'This one isn’t on my list yet. The Glance app looks up any word, on a Mac or Windows computer.');
   }
-  document.addEventListener('selectionchange', function () {
+  if (!touch) document.addEventListener('selectionchange', function () {
     clearTimeout(ask.t); ask.t = setTimeout(function () {
       var p = picked(); if (!p) { ask.hidden = true; return } if (!pop.hidden) return;
       p.box.append(ask); ask.hidden = false; var b = p.box.getBoundingClientRect();
@@ -197,9 +235,15 @@ details { margin-top: 20px } summary { cursor: pointer; font-weight: 700; paddin
     var w = e.target.closest('.w'); if (w) { if (w === on) close(); else yellow(w); return }
     if (!e.target.closest('.pop') && !(e.detail > 1)) close();
   });
-  document.addEventListener('pointerdown', function (e) { alone = false; if (!e.target.closest('.pop, .ask, .w')) close() });
+  document.addEventListener('pointerdown', function (e) { touched = true; alone = false; if (!e.target.closest('.pop, .ask, .w')) close() });
   document.addEventListener('keydown', function (e) { alone = e.key === key && !e.repeat && !e.shiftKey && !e.metaKey; if (e.key === 'Escape') close() });
   document.addEventListener('keyup', function (e) { if (e.key === key && alone) { e.preventDefault(); explain() } alone = false });
+  // One quiet showing on its own, only if the word is on screen and nobody has touched the page yet.
+  if (!touch) setTimeout(function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var w = document.querySelectorAll('.w')[1], r = w.getBoundingClientRect(); if (!touched && !on && getSelection().isCollapsed && r.top > 0 && r.bottom < innerHeight - 60) yellow(w, true);
+  }, 1600);
+  document.addEventListener('keydown', function () { touched = true });
   addEventListener('blur', function () { alone = false });
   var vw = innerWidth; addEventListener('resize', function () { if (innerWidth !== vw) { vw = innerWidth; close(); ask.hidden = true } });
 })();
