@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Read a PDF and Tap Any Word for Its Meaning | Glance</title>
+<meta name="description" content="Open a PDF in your browser and tap any word to see what it means in that sentence. Your file is never uploaded. Free, no account, works on phones.">
+<link rel="canonical" href="https://readwithglance.app/read.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,500&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/page.css">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Glance">
+<meta property="og:url" content="https://readwithglance.app/read.html">
+<meta property="og:title" content="Read a PDF and Tap Any Word for Its Meaning | Glance">
+<meta property="og:description" content="Open a PDF in your browser and tap any word to see what it means in that sentence. Your file is never uploaded. Free, no account, works on phones.">
+<meta property="og:image" content="https://readwithglance.app/img/og-card-3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Read a PDF and Tap Any Word for Its Meaning | Glance">
+<meta name="twitter:description" content="Open a PDF in your browser and tap any word to see what it means in that sentence. Your file is never uploaded. Free, no account, works on phones.">
+<meta name="twitter:image" content="https://readwithglance.app/img/og-card-3.jpg">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" aria-label="Main">
+    <a class="brand" href="/"><span class="ga" data-ga="idle"></span>Glance</a>
+    <div class="links"><a href="read.html">Read a PDF</a><a href="/#pricing">Pricing</a><a href="install.html">Set up</a></div>
+  </nav>
+  <main>
+    <h1>Read your PDF without stopping for words</h1>
+    <p class="sub">Open a PDF or paste some text. Tap any word, and a card tells you what it means in that sentence. You never lose your line.</p>
+    <div class="drop"><div class="pad"><h2>Open what you’re reading</h2><p>Drop a PDF here, open one, or paste an article.</p>
+      <textarea aria-label="Paste text" placeholder="Paste an article, an email or a page here"></textarea>
+      <div class="acts"><button type="button" class="btn sun" id="pick">Open a PDF</button><button type="button" class="btn ghost" id="paste">Read the pasted text</button></div>
+      <input type="file" id="file" accept="application/pdf,.pdf" hidden><p class="err" role="status"></p>
+      <p class="fine">Your file stays in this browser and is never uploaded. When you ask about a word, only that word and the text around it are sent to get the answer, and they aren’t stored.</p></div></div>
+    <div class="tools" hidden><b></b><button type="button" class="marks">Hide marks</button><button type="button" class="mode">Text only</button><button type="button" class="shut">Close</button></div>
+    <div id="view"></div>
+    <h2>How it works</h2>
+    <p class="hint only-touch">Tap any word. The marked ones are the hardest.</p>
+    <p class="hint only-mouse">Click a marked word, or double-click any other word and tap <span class="key" data-key>Ctrl</span>.</p>
+    <div class="passage leafy"><p class="t" data-p>The committee <span role="button" tabindex="0" class="w" data-m="Put off until later." data-s="The committee will look at the plan again in spring.">tabled</span> the plan until spring, and its critics called the delay a <span role="button" tabindex="0" class="w" data-m="Understood, but not said out loud." data-s="Critics said the delay showed they knew the plan had failed.">tacit</span> <span role="button" tabindex="0" class="w" data-m="Saying that something bad is true." data-s="They were agreeing, without words, that it hadn’t worked.">admission</span> of failure.</p></div>
+
+    <h2>What to know first</h2>
+    <ul><li>You get 20 live answers a day here, for free, with no account.</li><li>Pages that are only pictures, like scans, can’t be read here yet. The Glance app on a computer can read them.</li><li>AI can be wrong. Check anything that matters, like medicine or law.</li></ul>
+    <div class="mine" hidden><h3>Words you looked up</h3><ul></ul><div class="acts"><button type="button" class="btn ghost">Copy the list</button></div></div>
+    <div class="own" id="get"><h2>Want it everywhere you read?</h2>
+    <p>Glance is the app version of this page. It works in your PDF reader, your browser, Word and most other apps on Mac and Windows. Select a word, tap one key, and keep reading. It’s free for 15 words a day.</p>
+    <div class="acts"><a class="btn sun" href="https://apps.microsoft.com/detail/9NB65XVPJS4R?referrer=site">Get it for Windows</a><a class="btn ghost" href="https://glance-api.readwithglance.workers.dev/dl">Download for Mac</a></div>
+    <p class="mob">On a phone this page is all you need. The Glance app is for Mac and Windows computers.</p></div>
+  </main>
+  <footer>
+    <a class="brand" href="/"><span class="ga" data-ga="idle"></span>Glance</a>
+    <a href="install.html">Set up</a><a href="read.html">Read a PDF</a><a href="don-quixote-words.html">Don Quixote</a><a href="look-up-words-in-pdf.html">Look up words in a PDF</a><a href="popup-dictionary.html">Popup dictionary</a><a href="editorial-vocabulary.html">Editorial vocabulary</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a>
+  </footer>
+</div>
+<script src="js/glanceai.js"></script>
+<script>document.querySelectorAll('[data-ga]').forEach(function (el, n) { el.innerHTML = GlanceAI.svg({ state: el.dataset.ga, size: '100%', id: 'c' + n }) })</script>
+<script src="js/reader.js"></script>
+<script src="js/open.js"></script>
+<script src="js/m.js" defer></script>
+</body>
+</html>

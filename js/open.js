@@ -1,0 +1,73 @@
+// Opens a PDF or pasted text inside this tab. The file is read by the browser and never uploaded.
+(function () {
+  var drop = document.querySelector('.drop'), view = document.getElementById('view'), tools = document.querySelector('.tools'); if (!drop) return;
+  var $ = function (s) { return document.querySelector(s) }, file = $('#file'), area = drop.querySelector('textarea'), err = drop.querySelector('.err'), touch = document.documentElement.classList.contains('touch');
+  var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e };
+  var hard = null, doc = null, mode = 'page', io = null, turn = 0, pages = [], name = '';
+  var say = function (t) { err.textContent = t || '' };
+  function loadHard() { return hard || (hard = fetch('data/hard-words.txt').then(function (r) { if (!r.ok) throw 0; return r.text() }).then(function (t) { return new Set(t.split('\n')) }).catch(function () { hard = null; return new Set() })) }
+
+  // One paragraph; hard words become buttons.
+  function para(text, set) {
+    var p = el('p', 't'), re = /[\p{L}]+(?:[’'-][\p{L}]+)*/gu, m, i = 0; p.dataset.p = '';
+    while ((m = re.exec(text))) { var w = m[0], l = w.toLowerCase(), name = /^\p{Lu}/u.test(w) && m.index > 0 && !/[.!?:“"]\s*$/.test(text.slice(0, m.index)); if (l.length < 4 || name || !set.has(l)) continue; p.append(text.slice(i, m.index)); var b = el('span', 'w', w); b.setAttribute('role', 'button'); b.tabIndex = 0; b.setAttribute('aria-expanded', 'false'); p.append(b); i = m.index + w.length }
+    p.append(text.slice(i)); return p;
+  }
+  function start(title) {
+    turn++; GlanceReader.close(); GlanceReader.set({ source: title, foot: ['Glance does this in most apps on your computer.', 'Get Glance', '#get'] }); name = title; tools.querySelector('b').textContent = title; view.replaceChildren(); drop.hidden = true; tools.hidden = false; pages = []; if (io) io.disconnect();
+    tools.querySelector('.mode').hidden = !doc; tools.scrollIntoView({ block: 'start' }); if (window.glanceSend) glanceSend('demo'); return turn;
+  }
+  async function showText(paras, title) {
+    var my = start(title), set = await loadHard(); if (my !== turn) return; var s = el('div', 'sheet'); view.append(s);
+    for (var i = 0; i < paras.length; i++) { s.append(para(paras[i], set)); if (i % 60 === 59) { await new Promise(function (r) { setTimeout(r) }); if (my !== turn) return } }
+  }
+  function split(t) { t = t.replace(/\r/g, ''); var a = /\n\s*\n/.test(t) ? t.split(/\n\s*\n/) : t.split('\n'); return a.map(function (x) { return x.replace(/\s+/g, ' ').trim() }).filter(Boolean) }
+
+  // PDF text comes as loose pieces; put the lines and paragraphs back together.
+  function paragraphs(items) {
+    var lines = [], cur = null;
+    items.forEach(function (it) { if (typeof it.str !== 'string') return; var y = it.transform[5], h = Math.abs(it.height || it.transform[3]) || 10; if (!cur) cur = { t: '', y: y, h: h, x: it.transform[4], e: 0 }; cur.t += it.str; if (it.str.trim()) { cur.h = h; cur.e = it.transform[4] + it.width } if (it.hasEOL) { if (cur.t.trim()) lines.push(cur); cur = null } }); if (cur && cur.t.trim()) lines.push(cur);
+    var wide = lines.map(function (l) { return l.e - l.x }).sort(function (a, b) { return a - b })[Math.floor(lines.length * .8)] || 0, out = [], prev = null;
+    lines.forEach(function (l) {
+      var gap = prev ? prev.y - l.y : 0, fresh = !prev || gap > prev.h * 1.9 || gap < -prev.h || Math.abs(prev.h - l.h) > 2 || (prev.e - prev.x < wide * .8 && /[.!?:”"]$/.test(prev.t.trim())); var t = l.t.replace(/\s+/g, ' ').trim();
+      if (fresh) out.push(t); else { var k = out.length - 1; out[k] = /\p{Ll}-$/u.test(out[k]) && /^\p{Ll}/u.test(t) ? out[k].slice(0, -1) + t : out[k] + ' ' + t } prev = l;
+    }); return out;
+  }
+  var lib = null; function pdfjs() { return lib || (lib = import(new URL('vendor/pdfjs/pdf.min.mjs', document.baseURI).href).then(function (m) { m.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/pdf.worker.min.mjs', document.baseURI).href; return m }).catch(function (e) { lib = null; throw e })) }
+
+  async function openPDF(f) {
+    say('Opening…');
+    try {
+      var P = await pdfjs(), d = await P.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false }).promise; if (doc) doc.destroy(); doc = d; mode = touch || innerWidth < 700 ? 'text' : 'page'; say(''); await show(f.name.replace(/\.pdf$/i, ''));
+    } catch (e) { say(e && e.name === 'PasswordException' ? 'This PDF has a password. Save a copy without it, then open that.' : 'This file didn’t open. Check that it’s a PDF, or paste the text instead.') }
+  }
+  async function show(title) {
+    var P = await pdfjs(), my = start(title); tools.querySelector('.mode').textContent = mode === 'page' ? 'Text only' : 'Real pages'; tools.querySelector('.marks').hidden = mode === 'page'; document.body.classList.toggle('wide', mode === 'page');
+    if (mode === 'text') {
+      var set = await loadHard(), s = el('div', 'sheet'), any = false; view.append(s);
+      for (var i = 1; i <= doc.numPages; i++) { var t = await (await doc.getPage(i)).getTextContent(); if (my !== turn) return; paragraphs(t.items).forEach(function (x) { any = true; s.append(para(x, set)) }) }
+      if (!any) s.append(el('p', '', 'These pages are pictures, so there’s no text to tap here. The Glance app can read scanned pages on a Mac or Windows computer.')); return;
+    }
+    var first = (await doc.getPage(1)).getViewport({ scale: 1 }), W = Math.min(view.clientWidth, 1000);
+    io = new IntersectionObserver(function (es) { es.forEach(function (x) { var p = x.target.pg; if (x.isIntersecting) paint(p); else if (p.done) wipe(p) }) }, { rootMargin: '1400px 0px' });
+    for (var n = 1; n <= doc.numPages; n++) { var e = el('div', 'pg'); e.style.width = W + 'px'; e.style.aspectRatio = first.width + ' / ' + first.height; e.setAttribute('role', 'group'); e.setAttribute('aria-label', 'Page ' + n); e.pg = { n: n, e: e, W: W, my: my }; view.append(e); io.observe(e) }
+    async function paint(p) {
+      if (p.busy || p.done) return; p.busy = true;
+      try {
+        var g = await doc.getPage(p.n), v = g.getViewport({ scale: p.W / g.getViewport({ scale: 1 }).width }), dpr = Math.min(devicePixelRatio || 1, 2), c = el('canvas'), t = el('div', 'tl'); if (p.my !== turn) return;
+        p.e.style.aspectRatio = v.width + ' / ' + v.height; c.width = v.width * dpr; c.height = v.height * dpr; await g.render({ canvas: c, viewport: v, transform: [dpr, 0, 0, dpr, 0, 0] }).promise;
+        var tc = await g.getTextContent(); t.dataset.p = ''; t.style.setProperty('--total-scale-factor', v.scale); t.style.setProperty('--scale-factor', v.scale); p.e.replaceChildren(c, t); await new P.TextLayer({ textContentSource: tc, container: t, viewport: v }).render();
+        t.querySelectorAll('br').forEach(function (b) { b.before(' ') }); if (!tc.items.some(function (i) { return i.str && i.str.trim() })) p.e.append(el('div', 'none', 'This page is a picture, so its words can’t be selected here. The Glance app can read scanned pages on your computer.')); p.done = true;
+      } catch (e) { p.e.replaceChildren(el('div', 'none', 'This page couldn’t be drawn.')) } finally { p.busy = false }
+    }
+    function wipe(p) { p.done = false; p.e.replaceChildren() }
+  }
+  $('#pick').addEventListener('click', function () { file.click() }); file.addEventListener('change', function () { if (file.files[0]) openPDF(file.files[0]); file.value = '' });
+  $('#paste').addEventListener('click', function () { var t = area.value.trim(); if (t.length < 20) { say('Paste at least one sentence first.'); area.focus(); return } if (doc) { doc.destroy(); doc = null } document.body.classList.remove('wide'); say(t.length > 200000 ? 'That’s very long, so only the first part is shown.' : ''); tools.querySelector('.marks').hidden = false; showText(split(t.slice(0, 200000)), 'Your text') });
+  ['dragenter', 'dragover'].forEach(function (n) { document.addEventListener(n, function (e) { if (!drop.hidden) { e.preventDefault(); drop.classList.add('over') } }) });
+  document.addEventListener('dragleave', function (e) { if (!e.relatedTarget) drop.classList.remove('over') });
+  document.addEventListener('drop', function (e) { drop.classList.remove('over'); if (drop.hidden) return; var f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); openPDF(f) } });
+  tools.querySelector('.mode').addEventListener('click', function () { mode = mode === 'page' ? 'text' : 'page'; show(name) });
+  tools.querySelector('.marks').addEventListener('click', function () { var q = view.classList.toggle('quiet'); this.textContent = q ? 'Mark hard words' : 'Hide marks' });
+  tools.querySelector('.shut').addEventListener('click', function () { turn++; GlanceReader.close(); if (io) io.disconnect(); if (doc) { doc.destroy(); doc = null } view.replaceChildren(); tools.hidden = true; drop.hidden = false; document.body.classList.remove('wide'); say('') });
+})();
