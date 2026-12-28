@@ -14,8 +14,8 @@
   // How many live answers this visitor has left today. The server counts them; this only shows its number.
   var MOST = 60, day = new Date().toISOString().slice(0, 10), left = null; try { var was = (sessionStorage.getItem('left') || '').split(' '); if (was[0] === day && was[1]) left = +was[1] } catch (e) {}
   function count(v, n) {
-    if (n != null) { left = n; try { sessionStorage.setItem('left', day + ' ' + n) } catch (e) {} } if (left === null) return;
-    v.n.textContent = left ? left + ' of ' + MOST + ' live answers left today' : 'No live answers left today'; v.n.hidden = false;
+    if (n != null) { left = n; try { sessionStorage.setItem('left', day + ' ' + n) } catch (e) {} }
+    v.n.textContent = left === null ? 'You get ' + MOST + ' live answers a day' : left ? left + ' of ' + MOST + ' live answers left today' : 'No live answers left today'; v.n.hidden = false;
     var a = el('a', '', 'Download Glance'); a.href = opt.foot ? opt.foot[2] : '#get'; v.g.replaceChildren('Want more words? The app on your computer gives you 200 a day for the first 7 days. ', a);
   }
   function close() {
