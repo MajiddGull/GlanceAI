@@ -62,6 +62,7 @@
     if (my !== job) return; if (!k) return live(v, t, around(full, at, t.length), my);
     v.b.textContent = k.show; underline(p, k.parts); var one = el('button', 'one', 'Only “' + t + '”'); one.type = 'button'; v.g.before(one); v.g.firstChild.data = 'The Glance app explains words in most apps on your computer. ';
     one.addEventListener('click', function () { if (stop) stop.abort(); if (clean) { clean(); clean = null } one.remove(); v.b.textContent = t; v.s.hidden = true; v.m.replaceChildren(el('span', 'wait')); live(v, t, around(full, at, t.length), ++job) });
+    var own = opt.saved && opt.saved[k.text.toLowerCase()]; if (own) { keep(k.show, fill(v, own)); v.fit(); return }
     v.fit(); return live(v, k.text, around(full, k.at, k.len), my);
   }
   // The word's own paragraph, cut to the part around it.
