@@ -120,3 +120,36 @@ main .sub { max-width: 40rem }
 .pg .hl { position: absolute; background: rgba(245,211,74,.5); mix-blend-mode: multiply; border-radius: 3px; pointer-events: none } .pg .none { position: absolute; inset: auto 12px 12px; padding: 12px 16px; border-radius: 14px; background: #FFFBF2; color: #2B2117; box-shadow: var(--shadow); font-size: 15px; line-height: 1.45 }
 .wide main { max-width: 900px } .acts + .fine, .acts + .mob { margin-top: 18px } @media (max-width: 640px) { .drop::before { transform: translate(4px, 7px) rotate(.4deg) } .drop::after { transform: translate(8px, 13px) rotate(.9deg) } }
 .drop .fine { margin-top: 20px } @media (max-width: 640px) { .tools { padding: 6px; justify-content: space-between } .tools b { display: none } .tools button { padding: 0 12px; flex: 1 } }
+/* ---- Jane Eyre and The Canterbury Tales ---- */
+.deep.window { background: #CFD3CC } .deep.spring { background: linear-gradient(#DCEBE6, #F7F1DA 70%) }
+.drape { position: absolute; top: 0; bottom: 0; z-index: 2; width: clamp(58px, 15vw, 190px); filter: drop-shadow(0 0 12px rgba(40,10,5,.35)); animation: draw 1.5s cubic-bezier(.3,.7,.2,1) both } .deep .drape svg { height: 100%; filter: none }
+.drape.l { left: -2px; transform-origin: 0 0 } .drape.r { right: -2px; transform: scaleX(-1); transform-origin: 50% 0; animation-name: drawr }
+@keyframes draw { from { transform: scaleX(2.6) } } @keyframes drawr { from { transform: translateX(-80%) scaleX(-2.6) } }
+.rain { animation: rain 1.1s linear infinite } @keyframes rain { from { transform: translate(7px, -26px); opacity: .2 } 40% { opacity: .75 } to { transform: translate(-3px, 12px); opacity: .2 } }
+.bob { animation: bob 1.7s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100% } @keyframes bob { 50% { transform: translateY(-3.5px) rotate(-1.1deg) } }
+.along .btn { margin-top: 14px }
+.who { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px } .who button { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--sheet); box-shadow: 0 0 0 1px var(--line); color: var(--ink); font: 700 15px/1 var(--ui); cursor: pointer } .who button:hover { background: color-mix(in srgb, var(--sun) 34%, var(--sheet)) }
+@media (max-width: 640px) { .who { flex-wrap: nowrap; overflow-x: auto; margin-inline: -22px; padding: 4px 22px 8px; scrollbar-width: none } }
+.bars { position: sticky; top: 10px; z-index: 8; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 34px } .bars .chaps { position: static; margin: 0 } .bars .easy { box-shadow: 0 0 0 1px var(--line), 0 10px 30px rgba(60,40,10,.14); background: var(--sheet) } .bars .easy[aria-pressed=true] { background: var(--sun); color: var(--sunInk) }
+@media (max-width: 420px) { .bars .chaps button { padding: 0 11px } }
+.sheet h3 { margin: 1.9em 0 .7em; font: 400 24px/1.25 var(--display); scroll-margin-top: 130px; outline: none } .sheet .what + h3 { margin-top: .4em }
+.t { white-space: pre-line } .verse-book .cup { margin: 0 0 1.05em } .verse-book .cup .t { margin: 0; text-wrap: wrap } .plain { display: none }
+.both .plain { display: block; font: 400 16.5px/1.6 var(--ui); color: var(--ink2); margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--sun) 17%, transparent); animation: rise .35s cubic-bezier(.2,.8,.2,1) both } @keyframes rise { from { opacity: 0; transform: translateY(-6px) } }
+@media (min-width: 860px) { .both .cup { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: start } .both .cup .t { font-size: 18px } .both .plain { margin-top: 2px } }
+.show { margin-top: 64px } .show .say p { margin-top: 10px; max-width: 60ch } .stage { position: relative; margin-top: 24px; padding: clamp(24px, 5vw, 44px); min-height: 330px; border-radius: 28px; background: var(--sheet); box-shadow: var(--shadow); perspective: 900px }
+.stage .line { font: 400 clamp(21px, 3.4vw, 30px)/1.5 var(--read); color: var(--ink) } .stage mark { color: inherit; background: linear-gradient(var(--sun), var(--sun)) 0 0 / 100% 100% no-repeat; border-radius: 5px; padding: 0 .08em }
+.tapkey { position: absolute; right: clamp(20px, 5vw, 44px); bottom: 28px; height: 44px; padding: 0 16px; font-size: 16px; border-radius: 12px }
+.mini { position: relative; width: min(390px, 100%); margin-top: 22px; padding: 16px 20px 16px 72px; border-radius: 20px; background: var(--paper); box-shadow: 0 0 0 1px var(--line), 0 24px 54px rgba(60,40,10,.22); transform-origin: 30% 0; font-size: 17px } .mini .ga { position: absolute; left: 14px; top: 14px; width: 46px; height: 46px } .mini b { font: 400 21px/1.2 var(--display) } .mini p { margin-top: 4px; color: var(--ink) } .mini .in { margin-top: 10px; color: var(--ink2) } .mini i { font-style: normal; font-weight: 800; color: var(--ink) }
+.show .cap { margin-top: 16px } .again { min-height: 44px; border: 0; background: none; padding: 0 4px; color: inherit; font: 700 1em var(--ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
+@media (max-width: 640px) { .stage { padding-bottom: 92px } .tapkey { right: auto; left: 24px; bottom: 26px } }
+@media (prefers-reduced-motion: no-preference) {
+  .show:not(.done) mark { background-size: 0 100% } .show:not(.done) .mini { opacity: 0 }
+  .show.go mark { animation: pick .5s .5s ease-out both } .show.go .tapkey { animation: tapk .34s 1.35s ease-in-out both } .show.go .mini { animation: hinge .62s 1.6s cubic-bezier(.2,.9,.25,1.15) both }
+}
+@keyframes pick { from { background-size: 0 100% } to { background-size: 100% 100% } } @keyframes tapk { 50% { transform: translateY(4px) scale(.95); background: var(--sun); color: var(--sunInk) } } @keyframes hinge { from { opacity: 0; transform: rotateX(-78deg) translateY(-14px) } 45% { opacity: 1 } to { opacity: 1; transform: none } }
+@media (prefers-reduced-motion: reduce) { .drape, .rain, .bob, .both .plain { animation: none } }
+.nb, .gcard .from a { white-space: nowrap }
+@media (pointer: coarse) { .tapkey { display: none } .stage { min-height: 0; padding-bottom: clamp(24px, 5vw, 44px) !important } }
+@media (max-width: 640px) { .bars { display: contents } .bars .chaps { width: fit-content; margin: 26px auto 0 } .bars .easy { position: sticky; top: 10px; z-index: 8; display: flex; width: fit-content; margin: 12px auto 14px }
+  .verse-book .sheet { padding-inline: 18px 14px } .verse-book .cup .t { font-size: 16.5px; line-height: 1.75 } .sheet h3 { scroll-margin-top: 78px } }
+@media (max-width: 380px) { nav.top .links a { white-space: nowrap } nav.top .links a:last-child { display: none } }
