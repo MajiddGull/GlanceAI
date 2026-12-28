@@ -14,7 +14,7 @@
     p.append(text.slice(i)); return p;
   }
   function start(title) {
-    turn++; GlanceReader.close(); GlanceReader.set({ source: title, foot: ['Glance does this in most apps on your computer.', 'Get Glance', '#get'] }); name = title; tools.querySelector('b').textContent = title; view.replaceChildren(); drop.hidden = true; tools.hidden = false; pages = []; if (io) io.disconnect();
+    turn++; GlanceReader.close(); GlanceReader.set({ ours: ours, source: title, foot: ['Glance does this in most apps on your computer.', 'Get Glance', '#get'] }); name = title; tools.querySelector('b').textContent = title; view.replaceChildren(); drop.hidden = true; tools.hidden = false; pages = []; if (io) io.disconnect();
     tools.querySelector('.mode').hidden = !doc; tools.scrollIntoView({ block: 'start' }); if (window.glanceSend) glanceSend('demo'); return turn;
   }
   async function showText(paras, title) {
@@ -35,7 +35,7 @@
   }
   var lib = null; function pdfjs() { return lib || (lib = import(new URL('vendor/pdfjs/pdf.min.mjs', document.baseURI).href).then(function (m) { m.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/pdf.worker.min.mjs', document.baseURI).href; return m }).catch(function (e) { lib = null; throw e })) }
 
-  var from = 1;
+  var from = 1, ours = false;
   async function openPDF(f) {
     say('Opening…');
     try {
@@ -64,16 +64,17 @@
     }
     function wipe(p) { p.done = false; p.e.replaceChildren() }
   }
-  $('#pick').addEventListener('click', function () { file.click() }); file.addEventListener('change', function () { if (file.files[0]) { from = 1; openPDF(file.files[0]) }; file.value = '' });
-  $('#paste').addEventListener('click', function () { var t = area.value.trim(); if (t.length < 20) { say('Paste at least one sentence first.'); area.focus(); return } if (doc) { doc.destroy(); doc = null } document.body.classList.remove('wide'); say(t.length > 200000 ? 'That’s very long, so only the first part is shown.' : ''); tools.querySelector('.marks').hidden = false; showText(split(t.slice(0, 200000)), 'Your text') });
+  $('#pick').addEventListener('click', function () { file.click() }); file.addEventListener('change', function () { if (file.files[0]) { ours = false; from = 1; openPDF(file.files[0]) }; file.value = '' });
+  $('#paste').addEventListener('click', function () { var t = area.value.trim(); ours = false; if (t.length < 20) { say('Paste at least one sentence first.'); area.focus(); return } if (doc) { doc.destroy(); doc = null } document.body.classList.remove('wide'); say(t.length > 200000 ? 'That’s very long, so only the first part is shown.' : ''); tools.querySelector('.marks').hidden = false; showText(split(t.slice(0, 200000)), 'Your text') });
   ['dragenter', 'dragover'].forEach(function (n) { document.addEventListener(n, function (e) { if (!drop.hidden) { e.preventDefault(); drop.classList.add('over') } }) });
   document.addEventListener('dragleave', function (e) { if (!e.relatedTarget) drop.classList.remove('over') });
-  document.addEventListener('drop', function (e) { drop.classList.remove('over'); if (drop.hidden) return; var f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); from = 1; openPDF(f) } });
+  document.addEventListener('drop', function (e) { drop.classList.remove('over'); if (drop.hidden) return; var f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); ours = false; from = 1; openPDF(f) } });
   tools.querySelector('.mode').addEventListener('click', function () { mode = mode === 'page' ? 'text' : 'page'; show(name) });
   tools.querySelector('.marks').addEventListener('click', function () { var q = view.classList.toggle('quiet'); this.textContent = q ? 'Mark hard words' : 'Hide marks' });
   tools.querySelector('.shut').addEventListener('click', function () { turn++; GlanceReader.close(); if (io) io.disconnect(); if (doc) { doc.destroy(); doc = null } view.replaceChildren(); tools.hidden = true; drop.hidden = false; document.body.classList.remove('wide'); say('') });
   // read.html?try=chunks opens a short text to try chunks on.
   if (new URLSearchParams(location.search).get('try') === 'chunks') {
+    ours = true;
     GlanceReader.set({ saved: {"put the meeting off": "Move something to a later time.\nIn this sentence: They moved the meeting to *another day* because it was raining hard.", "heavy rain": "A lot of rain falling fast. We say heavy rain, not strong rain.\nIn this sentence: It was *raining very hard*, so the meeting had to wait.", "made the best of": "Did as well as you can in a bad situation.\nIn this sentence: They weren’t happy, but they *did what they could*.", "make a decision": "Choose what to do. We make a decision, we don’t do one.\nIn this sentence: Before you *choose*, think about how other people feel.", "take everyone’s feelings into account": "Think about something before you decide.\nIn this sentence: *Think about how everyone feels* before you choose.", "change their minds": "Start to think or want something different.\nIn this sentence: People sometimes *decide differently later*, and that’s okay.", "bear in mind": "Remember something, because it matters.\nIn this sentence: *Remember* that a quick answer can bring many problems later.", "cause a lot of trouble": "Make many problems happen.\nIn this sentence: A quick answer can *bring many problems* later.", "a lot": "A large amount.\nIn this sentence: A quick answer can bring *many* problems later.", "in the long run": "After a long time, not right now.\nIn this sentence: A quick answer can bring many problems *later on*.", "ran out of": "Used all of something, so nothing is left.\nIn this sentence: She had *no time left*, so she stopped trying.", "gave up on": "Stopped trying, because you no longer think it will work.\nIn this sentence: She had no time left, so she *stopped working on* the plan.", "by the time": "When something happened, another thing was already done.\nIn this sentence: *When* he finally cancelled it, they had already lost a lot.", "called it off": "Cancelled something that was planned.\nIn this sentence: When he *cancelled it*, they had already lost a lot.", "paid a high price": "Lost or suffered a lot because of something.\nIn this sentence: They had already *lost a lot* because of the plan.", "high price": "A big cost. It isn’t always money.\nIn this sentence: The plan had already *cost them a lot*.", "as a matter of fact": "In fact. We say it to add something true, often a surprise.\nIn this sentence: *In fact*, everyone could already see how it would end.", "foregone conclusion": "A result that everyone can see before it happens.\nIn this sentence: Everyone *already knew how it would end*."} });
     showText(['Our team had to put the meeting off because of heavy rain. Nobody was happy about it, but we made the best of it.', 'Before you make a decision, take everyone’s feelings into account. People change their minds, and that’s fine. Bear in mind that a quick answer can cause a lot of trouble in the long run.', 'She ran out of time and gave up on the plan. By the time he called it off, they had already paid a high price for it. As a matter of fact, it was a foregone conclusion.'], 'Tap one word, see the whole chunk');
   }
@@ -81,6 +82,6 @@
   var q = new URLSearchParams(location.search), b = q.get('book');
   if (b && /^[a-z-]{3,60}$/.test(b)) {
     from = Math.max(1, parseInt(q.get('page'), 10) || 1); say('Opening the book…');
-    fetch('pdf/' + b + '.pdf').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer() }).then(function (a) { return openPDF({ name: b.replace(/-/g, ' ').replace(/(^|\s)(?!of\b|and\b)([a-z])/g, function (m, x, y) { return x + y.toUpperCase() }) + '.pdf', arrayBuffer: function () { return Promise.resolve(a) } }) }).catch(function () { say('This book didn’t open. Check your connection and load the page again.') });
+    fetch('pdf/' + b + '.pdf').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer() }).then(function (a) { ours = true; return openPDF({ name: b.replace(/-/g, ' ').replace(/(^|\s)(?!of\b|and\b)([a-z])/g, function (m, x, y) { return x + y.toUpperCase() }) + '.pdf', arrayBuffer: function () { return Promise.resolve(a) } }) }).catch(function () { say('This book didn’t open. Check your connection and load the page again.') });
   }
 })();

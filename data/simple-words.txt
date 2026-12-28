@@ -1,0 +1,224 @@
+the|Points to one thing we already know about.
+a|One, any one.
+an|One, any one. Used before a vowel sound.
+and|Joins two things together.
+or|Shows a choice between things.
+but|Shows that something different comes next.
+because|Gives the reason.
+although|Even if something is true, the other thing is true too.
+if|Only when something happens or is true.
+when|At the time that something happens.
+where|In which place.
+who|Which person.
+whom|Which person, when something is done to them.
+whose|Belonging to which person.
+why|For what reason.
+how|In what way.
+he|A man or boy we already know about.
+she|A woman or girl we already know about.
+it|A thing we already know about.
+they|People or things we already know about.
+we|Me and other people.
+you|The person being spoken to.
+me|The person speaking.
+him|A man or boy, when something is done to him.
+them|People or things, when something is done to them.
+us|Me and other people, when something is done to us.
+my|Belonging to me.
+your|Belonging to you.
+his|Belonging to him.
+their|Belonging to them.
+our|Belonging to us.
+its|Belonging to it.
+myself|Me, the same person.
+himself|The same man or boy.
+herself|The same woman or girl.
+itself|The same thing.
+themselves|The same people or things.
+yourself|You, the same person.
+ourselves|Us, the same people.
+this|The thing here.
+that|The thing there, or the one just named.
+these|The things here.
+those|The things there.
+is|Tells what something is now.
+are|Tells what people or things are now.
+was|Tells what something was before.
+were|Tells what people or things were before.
+been|Tells what was true up to now.
+has|Owns something, or did something before now.
+had|Owned something, or did something earlier.
+have|Own something, or did something before now.
+did|Made something happen in the past.
+does|Makes something happen.
+can|Is able to.
+could|Was able to, or maybe will.
+would|Talks about something imagined, or that often happened.
+should|It's a good idea to do it.
+might|Maybe will.
+must|Has to.
+cannot|Isn't able to.
+not|Makes the meaning the opposite.
+never|Not at any time.
+always|Every time.
+often|Many times.
+sometimes|At some times, but not always.
+usually|Most of the time.
+again|One more time.
+already|Before now.
+soon|In a short time.
+now|At this time.
+today|On this day.
+tomorrow|On the day after today.
+yesterday|On the day before today.
+before|Earlier than something.
+after|Later than something.
+until|Up to that time.
+during|While something is happening.
+with|Together, or using something.
+without|Not having something.
+from|Shows where something starts.
+into|Moving to the inside.
+under|Lower than something.
+between|In the middle of two things.
+among|In the middle of many things.
+behind|At the back of something.
+beside|Next to something.
+near|Not far away.
+inside|In something, not outside.
+outside|Not in something.
+very|Makes the next word stronger.
+too|Also, or more than is good.
+also|As well.
+only|Just this, and nothing more.
+many|A large number.
+much|A large amount.
+more|A larger number or amount.
+most|The largest number or amount.
+less|A smaller amount.
+few|A small number.
+some|A number or amount, not all.
+any|One or some, it doesn't matter which.
+all|Every one, the whole thing.
+every|Each one, with none left out.
+each|Every one, one at a time.
+both|The two together.
+other|A different one.
+another|One more, or a different one.
+same|Not different.
+one|The number 1.
+two|The number 2.
+three|The number 3.
+four|The number 4.
+five|The number 5.
+six|The number 6.
+seven|The number 7.
+eight|The number 8.
+nine|The number 9.
+ten|The number 10.
+hundred|The number 100.
+thousand|The number 1,000.
+something|A thing, but we don't say which.
+nothing|Not one thing.
+everything|All things.
+anything|Any thing, it doesn't matter which.
+someone|A person, but we don't say who.
+somebody|A person, but we don't say who.
+nobody|No person.
+everybody|All the people.
+everyone|All the people.
+anyone|Any person, it doesn't matter who.
+anybody|Any person, it doesn't matter who.
+people|More than one person.
+man|A grown-up male person.
+men|More than one man.
+woman|A grown-up female person.
+women|More than one woman.
+child|A young person, not grown up.
+children|Young people, not grown up.
+boy|A male child.
+girl|A female child.
+mother|A woman who has a child.
+father|A man who has a child.
+brother|A boy or man with the same parents as you.
+sister|A girl or woman with the same parents as you.
+daughter|Someone's female child.
+son|Someone's male child.
+wife|The woman someone is married to.
+husband|The man someone is married to.
+friend|A person you know and like.
+house|A building where people live.
+home|The place where you live.
+room|A part of a house with its own walls.
+door|What you open to go into a room or a house.
+window|The glass part of a wall that lets light in.
+bed|What you sleep on.
+chair|What you sit on.
+garden|Land by a house with plants and flowers.
+street|A road in a town.
+city|A very big town.
+village|A small place where people live, smaller than a town.
+school|A place where children learn.
+water|What you drink, and what fills rivers and seas.
+bread|Food made from flour and baked.
+food|What people and animals eat.
+milk|The white drink that comes from cows.
+tree|A tall plant with a trunk and branches.
+flower|The pretty, colourful part of a plant.
+sun|The bright thing in the sky that gives us light and heat.
+moon|The bright round thing you see in the sky at night.
+sky|What you see above you when you're outside.
+rain|Water that falls from the clouds.
+snow|Soft, white, frozen water that falls when it's cold.
+night|The dark part of the day.
+morning|The early part of the day.
+evening|The end of the day, before night.
+week|Seven days.
+month|About 30 days, one of 12 in a year.
+year|12 months.
+dog|An animal that barks and often lives with people.
+cat|A small animal that people keep at home.
+horse|A big animal that people ride.
+bird|An animal with feathers and wings.
+fish|An animal that lives in water.
+mouth|The part of the face you eat and speak with.
+eyes|The two parts of the face you see with.
+hair|What grows on your head.
+red|The colour of blood.
+white|The colour of snow.
+black|The darkest colour, like the night.
+green|The colour of grass.
+yellow|The colour of a lemon.
+big|Large, not small.
+small|Little, not big.
+long|Not short.
+old|Not young or not new.
+young|Not old.
+new|Not old, just made or just started.
+happy|Feeling good.
+sad|Not happy.
+angry|Feeling mad at someone or something.
+beautiful|Very nice to look at.
+easy|Not hard to do.
+difficult|Hard to do.
+bad|Not good.
+better|More good than before, or than another.
+best|Better than all the others.
+said|Spoke these words.
+says|Speaks these words.
+asked|Said a question.
+answered|Said something back.
+eat|Put food in your mouth and swallow it.
+drink|Take water or something like it into your mouth.
+sleep|Close your eyes and rest, like at night.
+walked|Went on foot.
+sitting|Resting on a chair or on the ground.
+laughed|Made a happy sound because something was funny.
+cried|Had tears, or shouted.
+heard|Got a sound through the ears.
+saw|Looked and noticed with the eyes.
+loved|Liked very, very much.
+wrote|Put words on paper.
+reading|Looking at words and understanding them.
+book|Pages with words, put together to read.
+letter|A message on paper that you send to someone.

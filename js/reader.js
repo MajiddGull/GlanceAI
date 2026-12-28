@@ -1,5 +1,5 @@
 // Glance's reading pages: tap a word on a phone, or select it and tap Option or Ctrl on a computer.
-// Saved answers sit in the page. Any other word is sent, with the text around it, to GlanceAI's server, which stores none of it.
+// Every word is sent, with the text around it, to GlanceAI's server, which stores none of it. Answers written in the page are only the backup.
 (function () {
   var API = (/^(localhost|127\.)/.test(location.hostname) ? '' : 'https://glance-api.readwithglance.workers.dev') + '/v1/web', L = 'In this sentence:';
   var mac = /Mac/.test(navigator.platform) && !navigator.maxTouchPoints, touch = matchMedia('(pointer: coarse)').matches, KEY = mac ? 'Alt' : 'Control';
@@ -26,6 +26,7 @@
     return { m: m, s: s, b: b, g: g, fit: function () { if (small()) { var top = card.offsetHeight + 24, o = r.bottom - (innerHeight - top); if (o > 0) glide(Math.min(o, r.top - 90)) } else { var b = parseFloat(card.style.top) - scrollY + card.offsetHeight + 14 - innerHeight; if (b > 0) glide(Math.min(b, r.top - 70)) } } };
   }
   function fill(v, text) {
+    if (/^\s*C(h|hu|hun|hunk|hunk:.*)?$/.test(text)) return ''; text = text.replace(/^\s*Chunk:.*\n+/, '');
     var i = text.indexOf(L), a = (i < 0 ? text : text.slice(0, i)).trim(), b = i < 0 ? '' : text.slice(i + L.length).trim();
     a = a.replace(/\*/g, ''); var k = a.search(/[.!?] +(?=[“‘"A-Z])/); if (/\b(Mr|Mrs|Ms|Dr|St)\.$/.test(a.slice(0, k + 1))) k = -1;
     if (a) { v.m.replaceChildren(el('b', '', k < 0 ? a : a.slice(0, k + 1))); if (k > 0) v.m.append(el('span', 'more', a.slice(k + 2))) }
@@ -36,42 +37,78 @@
     if (!words.some(function (w) { return w[0].toLowerCase() === word.toLowerCase() })) { words.push([word, text.split('\n')[0]]); if (opt.onWord) opt.onWord(words) }
     if (!sent && window.glanceSend) { sent = true; glanceSend('demo') }
   }
-  async function live(v, text, context, my, again) {
-    var k = text + '|' + context; if (memo[k]) { fill(v, memo[k]); v.fit(); return }
-    var c = stop = new AbortController(), late = setTimeout(function () { c.abort() }, 20000), full = '', buf = '', shown = '';
+  var used = false; // true when this network's live answers are finished for today
+  // o: { t, c, k: 1 when Glance should also find the chunk, chunk: called with it, back: shows a written answer and returns true }
+  async function live(v, o, my, again) {
+    var key = (o.k || 0) + o.t + '|' + o.c, full = memo[key]; if (full) { if (o.chunk) o.chunk(full); fill(v, full); v.fit(); return }
+    if (used && o.back && await o.back()) return; if (my !== job) return;
+    var c = stop = new AbortController(), late = setTimeout(function () { c.abort() }, o.sure ? 7000 : 20000), buf = '', shown = '', told = false; full = '';
     try {
-      var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: c.signal, body: JSON.stringify({ t: text, c: context, s: opt.source }) });
-      if (!r.ok) { var j = await r.json().catch(function () { return {} }); throw Object.assign(new Error(j.message || ''), { say: j.message, wait: r.status === 502 || j.error === 'busy' || j.error === 'upstream' }) }
+      var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: c.signal, body: JSON.stringify({ t: o.t, c: o.c, s: opt.source, k: o.k, o: o.o }) });
+      if (!r.ok) { var j = await r.json().catch(function () { return {} }); if (/^(daily_limit|web_done)$/.test(j.error)) used = true; throw Object.assign(new Error(j.message || ''), { say: j.message, wait: r.status === 502 || j.error === 'busy' || j.error === 'upstream' }) }
       var rd = r.body.getReader(), dec = new TextDecoder();
       for (;;) {
         var x = await rd.read(); buf += x.done ? '\n' : dec.decode(x.value, { stream: true }); var n;
         while ((n = buf.indexOf('\n')) >= 0) { var line = buf.slice(0, n).trim(); buf = buf.slice(n + 1); if (line.indexOf('data:') === 0 && line.slice(5).trim() !== '[DONE]') try { var d = JSON.parse(line.slice(5)).choices[0].delta.content; if (d) full += d } catch (e) {} }
-        if (my !== job) return; if (full.trim()) shown = fill(v, full); if (x.done) break;
+        if (my !== job) return; if (o.chunk && !told && /^\s*Chunk:.*\n/.test(full)) { told = true; o.chunk(full) } if (full.trim()) shown = fill(v, full) || shown; if (x.done) break;
       }
-      if (!full.trim()) throw Object.assign(new Error(''), { wait: true, say: 'Glance is busy right now. Try again in a minute.' }); memo[k] = full; keep(text, shown); v.fit();
-    } catch (e) { if ((e.wait || !e.say) && !again && my === job) { clearTimeout(late); await new Promise(function (k) { setTimeout(k, 3000) }); if (my === job) return live(v, text, context, my, true); return } if (my === job) v.m.textContent = e.say || 'Glance couldn’t get an answer. Check your internet and try again.' }
-    finally { clearTimeout(late) }
+      if (!shown) throw Object.assign(new Error(''), { wait: true, say: 'Glance is busy right now. Try again in a minute.' }); memo[key] = full; keep(v.b.textContent, shown); v.fit();
+    } catch (e) {
+      if (my !== job) return; clearTimeout(late); if (o.back && await o.back()) return; if (my !== job) return;
+      if ((e.wait || !e.say) && !again) { await new Promise(function (k) { setTimeout(k, 3000) }); if (my === job) return live(v, o, my, true); return } v.m.textContent = e.say || 'Glance couldn’t get an answer. Check your internet and try again.'
+    } finally { clearTimeout(late) }
   }
   // Teachers say it well: words come in chunks. If the word is part of one, underline and explain the whole chunk.
   var chunker = null;
   function getChunker() { return chunker || (chunker = new Promise(function (ok, no) { if (window.GlanceChunks) return ok(GlanceChunks); var c = document.createElement('script'); c.src = 'js/chunks.js'; c.onload = function () { ok(GlanceChunks) }; c.onerror = function () { chunker = null; no() }; document.head.append(c) }).then(function (g) { return g.load().then(function () { return g }) })) }
   function span(p, a, b) { var w = document.createTreeWalker(p, 4), n, i = 0, g = document.createRange(), on = false; while ((n = w.nextNode())) { var e = i + n.data.length; if (!on && a < e) { g.setStart(n, a - i); on = true } if (on && b <= e) { g.setEnd(n, b - i); return g } i = e } }
   function underline(p, parts) { if (!window.Highlight || !CSS.highlights) return; CSS.highlights.set('chunk', new (Function.prototype.bind.apply(Highlight, [null].concat(parts.map(function (x) { return span(p, x[0], x[1]) }).filter(Boolean))))()); clean = function () { CSS.highlights.delete('chunk') } }
-  async function lookup(v, p, t, at, my) {
-    var full = p.textContent, k = null; if (/^[\p{L}\p{N}’'-]+$/u.test(t)) try { k = await Promise.race([getChunker().then(function (g) { return g.find(full, at, t.length) }), new Promise(function (r) { setTimeout(r, 1500) })]) } catch (e) {}
-    if (my !== job) return; if (!k) return live(v, t, around(full, at, t.length), my);
-    v.b.textContent = k.show; underline(p, k.parts); var one = el('button', 'one', 'Only “' + t + '”'); one.type = 'button'; v.g.before(one); v.g.firstChild.data = 'The Glance app explains words in most apps on your computer. ';
-    one.addEventListener('click', function () { if (stop) stop.abort(); if (clean) { clean(); clean = null } one.remove(); v.b.textContent = t; v.s.hidden = true; v.m.replaceChildren(el('span', 'wait')); live(v, t, around(full, at, t.length), ++job) });
-    var own = opt.saved && opt.saved[k.text.toLowerCase()]; if (own) { keep(k.show, fill(v, own)); v.fit(); return }
-    v.fit(); return live(v, k.text, around(full, k.at, k.len), my);
+  // Where Glance's chunk ("take ... into account") sits around the tapped word: [[from, to], ...] or null.
+  function locate(text, at, len, line) {
+    var W = line.toLowerCase().replace(/’/g, "'").match(/[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*/gu) || []; if (W.length < 2 || W.length > 8) return null;
+    var T = [], re = /[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu, a = Math.max(0, at - 160), m, me = -1, s = text.slice(a, at + len + 160); while ((m = re.exec(s))) { var f = a + m.index; if (f <= at && at < f + m[0].length) me = T.length; T.push([f, f + m[0].length, m[0].toLowerCase().replace(/’/g, "'")]) }
+    var best = null; for (var i = Math.max(0, me - 14); i <= me; i++) { var h = [], q = i; for (var n = 0; n < W.length; n++) { var top = n ? Math.min(T.length, q + 8) : i + 1; while (q < top && T[q][2] !== W[n]) q++; if (q >= top) break; h.push(q++) } if (h.length === W.length && h.indexOf(me) >= 0 && (!best || h[h.length - 1] - h[0] < best[best.length - 1] - best[0])) best = h }
+    if (!best) return null; var parts = []; best.forEach(function (n, q) { if (q && n === best[q - 1] + 1) parts[parts.length - 1][1] = T[n][1]; else parts.push([T[n][0], T[n][1]]) }); return parts;
+  }
+  // Paragraphs that came with the page are ours, so the server may keep the answer for the next reader. Pasted text and people's own files never count.
+  var ours = new Map(); document.querySelectorAll('[data-p]').forEach(function (p) { ours.set(p, p.textContent) });
+  function isOurs(p) { return ours.get(p) === p.textContent || !!(opt.ours && p.closest('#view')) ? 1 : undefined }
+  // Very simple words have a ready answer, so nobody spends a live one on "house".
+  var easy = null; function simple() { return easy || (easy = fetch('data/simple-words.txt').then(function (r) { if (!r.ok) throw 0; return r.text() }).then(function (t) { return new Map(t.split('\n').map(function (l) { return l.split('|') })) }).catch(function () { easy = null; return new Map() })) }
+  // w: the marked word with a written answer, if there is one.
+  function lookup(v, p, t, at, my, w) {
+    var full = p.textContent, cut = Math.max(0, at - 420), one = /^[\p{L}\p{N}’'-]+$/u.test(t), alone = null;
+    function show(parts) {
+      if (clean) { clean(); clean = null } if (alone) { alone.remove(); alone = null } if (!parts) { v.b.textContent = t; return }
+      v.b.textContent = parts.map(function (x) { return full.slice(x[0], x[1]).replace(/\s+/g, ' ') }).join(' … '); underline(p, parts); alone = el('button', 'one', 'Only “' + t + '”'); alone.type = 'button'; v.g.before(alone);
+      alone.addEventListener('click', function (e) { e.stopPropagation(); if (stop) stop.abort(); show(null); v.s.hidden = true; v.m.replaceChildren(el('span', 'wait')); live(v, { t: t, c: around(full, at, t.length) }, ++job) });
+    }
+    var saved = w && w.dataset.m ? w.dataset.m + (w.dataset.s ? '\n' + L + ' ' + w.dataset.s : '') : '';
+    async function back() {
+      if (saved) { show(null); keep(t, fill(v, saved)); v.fit(); return true } if (!opt.saved || !one) return false;
+      try { var k = await getChunker().then(function (g) { return g.find(full, at, t.length) }), a = k && opt.saved[k.text.toLowerCase()]; if (my !== job) return true; if (a) { show(k.parts); keep(k.show, fill(v, a)); v.fit(); return true } } catch (e) {} return false;
+    }
+    function go(my) {
+      if (!one) return live(v, { t: t, c: around(full, at, t.length), o: isOurs(p), back: back, sure: !!saved }, my);
+      var c = full.slice(cut, at) + '⟦' + full.slice(at, at + t.length) + '⟧' + full.slice(at + t.length, at + t.length + 420);
+      return live(v, { t: t, c: c, k: 1, o: isOurs(p), back: back, sure: !!saved, chunk: function (x) { var m = /^\s*Chunk:\s*(.*)/.exec(x); show(m && locate(full, at, t.length, m[1])) } }, my);
+    }
+    // A ready answer comes first and costs nothing. The button asks Glance live.
+    function ready(text) {
+      keep(t, fill(v, text)); if (!used) { var b = alone = el('button', 'one', 'Ask Glance live'); b.type = 'button'; v.g.before(b); b.addEventListener('click', function (e) { e.stopPropagation(); b.remove(); alone = null; v.s.hidden = true; v.m.replaceChildren(el('span', 'wait')); go(++job) }) } v.fit();
+    }
+    if (saved) return ready(saved); if (!one) return go(my);
+    return (async function () {
+      var a = null; try { a = (await simple()).get(t.toLowerCase()); if (a && await getChunker().then(function (g) { return g.find(full, at, t.length) })) a = null } catch (e) {}
+      if (my !== job) return; return a ? ready(a) : go(my);
+    })();
   }
   // The word's own paragraph, cut to the part around it.
   function around(full, at, len) { return full.length < 900 ? full : full.slice(Math.max(0, at - 420), at + len + 420) }
 
   function openWord(w) {
     timers.forEach(clearTimeout); timers = []; var r = w.getClientRects(); r = r[r.length - 1]; var t = w.textContent.replace(/\s+/g, ' '), p = w.closest('[data-p]'), full = p.textContent, g = document.createRange(); g.setStart(p, 0); g.setEndBefore(w); var at = g.toString().length, v = draw(r, t);
-    if (w.dataset.m) { keep(t, fill(v, w.dataset.m + (w.dataset.s ? '\n' + L + ' ' + w.dataset.s : ''))); v.fit(); return }
-    v.fit(); lookup(v, p, t, at, job);
+    v.fit(); lookup(v, p, t, at, job, w);
   }
   function tapWord(w) {
     if (w === on) return close(); close(); getSelection().removeAllRanges(); on = w; w.setAttribute('aria-expanded', 'true');
@@ -88,9 +125,8 @@
     var p = picked(); if (!p) { if (on && card.hidden) openWord(on); return false }
     close(); var hit = null; p.p.querySelectorAll('.w[data-m]').forEach(function (w) { if (w.textContent.replace(/\s+/g, ' ').toLowerCase() === p.t.toLowerCase()) hit = hit || w });
     var v = draw(p.r, p.t.length > 60 ? p.t.slice(0, 58) + '…' : p.t); v.fit();
-    if (hit) { keep(p.t, fill(v, hit.dataset.m + (hit.dataset.s ? '\n' + L + ' ' + hit.dataset.s : ''))); v.fit(); return true }
     if (p.t.length > 300) { v.m.textContent = 'That’s a long piece. Select a word or one sentence.'; return true }
-    lookup(v, p.p, p.t, p.at + p.off, job); return true;
+    lookup(v, p.p, p.t, p.at + p.off, job, hit); return true;
   }
   // The word under a finger or a click, for text that has no marks.
   function wordAt(x, y) {
