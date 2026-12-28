@@ -16,7 +16,7 @@
   function count(v, n) {
     if (n != null) { left = n; try { sessionStorage.setItem('left', day + ' ' + n) } catch (e) {} }
     v.n.textContent = left === null ? 'You get ' + MOST + ' live answers a day' : left ? left + ' of ' + MOST + ' live answers left today' : 'No live answers left today'; v.n.hidden = false;
-    var a = el('a', '', 'Download Glance'); a.href = opt.foot ? opt.foot[2] : '#get'; v.g.replaceChildren('Want more words? The app on your computer gives you 200 a day for the first 7 days. ', a);
+    var a = el('a', '', 'Download Glance'); a.href = opt.foot ? opt.foot[2] : '#get'; v.g.replaceChildren('Want more? The app on your computer gives you unlimited words, free for your first 7 days. ', a);
   }
   function close() {
     if (on) { on.setAttribute('aria-expanded', 'false'); on = null } if (clean) { clean(); clean = null }
@@ -52,7 +52,7 @@
     if (used && o.back && await o.back()) return; if (my !== job) return;
     var c = stop = new AbortController(), late = setTimeout(function () { c.abort() }, o.sure ? 7000 : 20000), buf = '', shown = '', told = false; full = '';
     try {
-      var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: c.signal, body: JSON.stringify({ t: o.t, c: o.c, s: opt.source, k: o.k, o: o.o }) });
+      var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: c.signal, body: JSON.stringify({ t: o.t, c: o.c, s: opt.source, k: o.k, o: o.o, h: o.h }) });
       if (!r.ok) { var j = await r.json().catch(function () { return {} }); if (/^(daily_limit|web_done)$/.test(j.error)) { used = true; count(v, 0) } throw Object.assign(new Error(j.message || ''), { say: j.message, wait: r.status === 502 || j.error === 'busy' || j.error === 'upstream' }) }
       var h = r.headers.get('x-glance-remaining'); if (h !== null && h !== '') count(v, +h);
       var rd = r.body.getReader(), dec = new TextDecoder();
@@ -76,7 +76,8 @@
   function locate(text, at, len, line) {
     var W = line.toLowerCase().replace(/’/g, "'").match(/[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*/gu) || []; if (W.length < 2 || W.length > 8) return null;
     var T = [], re = /[\p{L}\p{N}]+(?:[’'-][\p{L}\p{N}]+)*/gu, a = Math.max(0, at - 160), m, me = -1, s = text.slice(a, at + len + 160); while ((m = re.exec(s))) { var f = a + m.index; if (f <= at && at < f + m[0].length) me = T.length; T.push([f, f + m[0].length, m[0].toLowerCase().replace(/’/g, "'")]) }
-    var best = null; for (var i = Math.max(0, me - 14); i <= me; i++) { var h = [], q = i; for (var n = 0; n < W.length; n++) { var top = n ? Math.min(T.length, q + 8) : i + 1; while (q < top && T[q][2] !== W[n]) q++; if (q >= top) break; h.push(q++) } if (h.length === W.length && h.indexOf(me) >= 0 && (!best || h[h.length - 1] - h[0] < best[best.length - 1] - best[0])) best = h }
+    // Glance may write "come" where the text says "came", so the first word may differ a little on the second try.
+    var best = null; for (var loose = 0; loose < 2 && !best; loose++) for (var i = Math.max(0, me - 14); i <= me; i++) { var h = [], q = i; for (var n = 0; n < W.length; n++) { var top = n ? Math.min(T.length, q + 8) : i + 1; while (q < top && T[q][2] !== W[n] && !(loose && !n && T[q][2][0] === W[0][0] && Math.abs(T[q][2].length - W[0].length) < 4)) q++; if (q >= top) break; h.push(q++) } if (h.length === W.length && h.indexOf(me) >= 0 && (!best || h[h.length - 1] - h[0] < best[best.length - 1] - best[0])) best = h }
     if (!best) return null; var parts = []; best.forEach(function (n, q) { if (q && n === best[q - 1] + 1) parts[parts.length - 1][1] = T[n][1]; else parts.push([T[n][0], T[n][1]]) }); return parts;
   }
   // Paragraphs that came with the page are ours, so the server may keep the answer for the next reader. Pasted text and people's own files never count.
@@ -93,6 +94,8 @@
       alone.addEventListener('click', function (e) { e.stopPropagation(); if (stop) stop.abort(); show(null); v.s.hidden = true; v.m.replaceChildren(el('span', 'wait')); live(v, { t: t, c: around(full, at, t.length) }, ++job) });
     }
     var saved = w && w.dataset.m ? w.dataset.m + (w.dataset.s ? '\n' + L + ' ' + w.dataset.s : '') : '';
+    // Our own modern line under an old text, and our written meaning, keep the live answer right.
+    var plain = p.nextElementSibling, notes = [plain && plain.matches('.plain') ? 'Modern version: ' + plain.textContent.trim() : '', w && w.dataset.m ? t + ' means: ' + w.dataset.m : ''].filter(Boolean).join(' ').slice(0, 500);
     async function back() {
       if (saved) { show(null); keep(t, fill(v, saved)); v.fit(); return true } if (!opt.saved || !one) return false;
       try { var k = await getChunker().then(function (g) { return g.find(full, at, t.length) }), a = k && opt.saved[k.text.toLowerCase()]; if (my !== job) return true; if (a) { show(k.parts); keep(k.show, fill(v, a)); v.fit(); return true } } catch (e) {} return false;
@@ -100,7 +103,7 @@
     function go(my) {
       if (!one) return live(v, { t: t, c: around(full, at, t.length), o: isOurs(p), back: back, sure: !!saved }, my);
       var c = full.slice(cut, at) + '⟦' + full.slice(at, at + t.length) + '⟧' + full.slice(at + t.length, at + t.length + 420);
-      return live(v, { t: t, c: c, k: 1, o: isOurs(p), back: back, sure: !!saved, chunk: function (x) { var m = /^\s*Chunk:\s*(.*)/.exec(x); show(m && locate(full, at, t.length, m[1])) } }, my);
+      return live(v, { t: t, c: c, k: 1, o: isOurs(p), h: notes || undefined, back: back, sure: !!saved, chunk: function (x) { var m = /^\s*Chunk:\s*(.*)/.exec(x); show(m && locate(full, at, t.length, m[1])) } }, my);
     }
     // A ready answer comes first and costs nothing. The button asks Glance live.
     function ready(text) {
