@@ -39,7 +39,7 @@
     <section class="sum"><h2>How much do you pay on the first day?</h2><form><label>Rent for one month<input name="r" inputmode="decimal" value="1000"></label><label>Deposit, in months of rent<input name="d" inputmode="decimal" value="2"></label><label>Months paid in advance<input name="a" inputmode="decimal" value="1"></label><label>Agent and other fees<input name="f" inputmode="decimal" value="0"></label></form><p class="ans" role="status"></p><p class="fine">Use any currency. The numbers stay on this page.</p></section>
     <section class="say1" data-src="a rental agreement for a home"><h2>Paste the sentence you don’t understand</h2><p>One sentence from the contract. Take out names and addresses first.</p>
       <label class="sr" for="line">Paste the sentence you don’t understand</label><textarea id="line" maxlength="300" rows="3" placeholder="The tenant shall indemnify the landlord against all losses arising from any breach."></textarea>
-      <div class="acts"><button type="button" class="btn sun go">Put it in plain words</button><button type="button" class="btn ghost eg" data-eg="The tenant shall indemnify the landlord against all losses arising from any breach of this agreement.">Try an example</button></div>
+      <div class="acts"><button type="button" class="btn sun go">Put it in plain words</button><button type="button" class="btn ghost eg" data-eg="The tenant shall indemnify the landlord against all losses arising from any breach of this agreement." data-a="If you break a rule in this contract and the owner loses money, you must pay for it.">Try an example</button></div>
       <p class="out" role="status" hidden></p>
       <p class="fine">Up to 300 letters at a time, and 20 free answers a day. Your text is sent to get the answer, and it isn’t stored. AI can be wrong, so check anything important.</p></section>
 
@@ -77,7 +77,7 @@
 </style>
 <script>
 (function () {
-  var b = document.querySelector('.say1'); if (!b) return; var t = b.querySelector('textarea'), o = b.querySelector('.out'), go = b.querySelector('.go'), job = 0, sent = 0, API = (/^(localhost|127\.)/.test(location.hostname) ? '' : 'https://glance-api.readwithglance.workers.dev') + '/v1/web';
+  var b = document.querySelector('.say1 textarea'); if (!b) return; b = b.closest('.say1'); var t = b.querySelector('textarea'), o = b.querySelector('.out'), go = b.querySelector('.go'), job = 0, sent = 0, API = (/^(localhost|127\.)/.test(location.hostname) ? '' : 'https://glance-api.readwithglance.workers.dev') + '/v1/web';
   function show(x) { o.hidden = false; o.textContent = x }
   async function ask(again) {
     var q = t.value.replace(/\s+/g, ' ').trim(), my = ++job, full = '', buf = ''; if (!q) { show('Type or paste a line first.'); t.focus(); return } show('Reading your line…'); go.disabled = true;
@@ -90,7 +90,7 @@
       if (!full.trim()) throw new Error(''); if (!sent && window.glanceSend) { sent = 1; glanceSend('demo') }
     } catch (e) { if (e.wait && again !== 1 && my === job) { clearTimeout(late); await new Promise(function (k) { setTimeout(k, 4000) }); if (my === job) return ask(1); return } if (my === job) show(e.say || 'Glance couldn’t get an answer. Try again in a minute.') } finally { clearTimeout(late); if (my === job) go.disabled = false }
   }
-  go.onclick = function () { ask() }; b.querySelector('.eg').onclick = function () { t.value = this.dataset.eg; ask() }; t.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } };
+  go.onclick = function () { ask() }; b.querySelector('.eg').onclick = function () { job++; go.disabled = false; t.value = this.dataset.eg; show(this.dataset.a) }; t.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } };
 })();
 </script>
 <script>

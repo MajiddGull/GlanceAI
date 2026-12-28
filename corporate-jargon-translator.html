@@ -41,7 +41,7 @@
     <div class="acts"><button type="button" class="btn sun honest" aria-pressed="false">Show what it really says</button></div></section>
     <section class="say1" data-src="a work email full of office jargon"><h2>Paste a line from your own email</h2><p>You get it back in plain words. Take out names and anything secret first.</p>
       <label class="sr" for="line">Paste a line from your own email</label><textarea id="line" maxlength="300" rows="3" placeholder="Let’s leverage our synergies going forward."></textarea>
-      <div class="acts"><button type="button" class="btn sun go">Put it in plain words</button><button type="button" class="btn ghost eg" data-eg="We need to leverage our core synergies to move the needle going forward.">Try an example</button></div>
+      <div class="acts"><button type="button" class="btn sun go">Put it in plain words</button><button type="button" class="btn ghost eg" data-eg="We need to leverage our core synergies to move the needle going forward." data-a="From now on, we need to use what we’re good at and get results.">Try an example</button></div>
       <p class="out" role="status" hidden></p>
       <p class="fine">Up to 300 letters at a time, and 20 free answers a day. Your text is sent to get the answer, and it isn’t stored. AI can be wrong, so check anything important.</p></section>
 
@@ -74,7 +74,7 @@
 </style>
 <script>
 (function () {
-  var b = document.querySelector('.say1'); if (!b) return; var t = b.querySelector('textarea'), o = b.querySelector('.out'), go = b.querySelector('.go'), job = 0, sent = 0, API = (/^(localhost|127\.)/.test(location.hostname) ? '' : 'https://glance-api.readwithglance.workers.dev') + '/v1/web';
+  var b = document.querySelector('.say1 textarea'); if (!b) return; b = b.closest('.say1'); var t = b.querySelector('textarea'), o = b.querySelector('.out'), go = b.querySelector('.go'), job = 0, sent = 0, API = (/^(localhost|127\.)/.test(location.hostname) ? '' : 'https://glance-api.readwithglance.workers.dev') + '/v1/web';
   function show(x) { o.hidden = false; o.textContent = x }
   async function ask(again) {
     var q = t.value.replace(/\s+/g, ' ').trim(), my = ++job, full = '', buf = ''; if (!q) { show('Type or paste a line first.'); t.focus(); return } show('Reading your line…'); go.disabled = true;
@@ -87,7 +87,7 @@
       if (!full.trim()) throw new Error(''); if (!sent && window.glanceSend) { sent = 1; glanceSend('demo') }
     } catch (e) { if (e.wait && again !== 1 && my === job) { clearTimeout(late); await new Promise(function (k) { setTimeout(k, 4000) }); if (my === job) return ask(1); return } if (my === job) show(e.say || 'Glance couldn’t get an answer. Try again in a minute.') } finally { clearTimeout(late); if (my === job) go.disabled = false }
   }
-  go.onclick = function () { ask() }; b.querySelector('.eg').onclick = function () { t.value = this.dataset.eg; ask() }; t.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } };
+  go.onclick = function () { ask() }; b.querySelector('.eg').onclick = function () { job++; go.disabled = false; t.value = this.dataset.eg; show(this.dataset.a) }; t.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } };
 })();
 </script>
 <script>

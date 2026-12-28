@@ -43,6 +43,9 @@
       <div class="stage"><p class="line">He kept an old buckler, a lean <mark>hack</mark>, and a greyhound for coursing.</p><span class="tapkey key" data-key aria-hidden="true">Ctrl</span>
         <div class="mini"><span class="ga" data-ga="idle"></span><b>hack</b><p>An ordinary, worn-out horse.</p><p class="in"><i>In this sentence</i> He had <mark>a thin old horse</mark>, and a fast dog for hunting.</p></div></div>
       <p class="cap">Every marked word on this page opens a card like that. <button type="button" class="again">Play it again</button></p></section>
+    <section class="say1 help" data-src="Don Quixote by Miguel de Cervantes, 1605, translated by John Ormsby, said again in simple modern English"><h2>Stuck? Get help</h2><div class="picks"><button type="button" aria-expanded="false" aria-controls="help-line">Explain a line</button><button type="button" aria-expanded="false" aria-controls="help-people">Who is who</button><button type="button" aria-expanded="false" aria-controls="help-story">What happens here</button></div><div class="panel" id="help-line" hidden><p>Paste any line, from any chapter. Your own copy works too. If it’s a short line, paste the one before it as well.</p><label class="sr" for="line">The line you’re stuck on</label><textarea id="line" maxlength="300" rows="3" placeholder="Fortune is arranging matters for us better than we could have shaped our desires ourselves."></textarea>
+      <div class="acts"><button type="button" class="btn sun go">Put it in plain English</button><button type="button" class="btn ghost eg" data-eg="Fortune is arranging matters for us better than we could have shaped our desires ourselves." data-a="Luck is giving us more than we could ever have wished for.">Try an example</button></div><p class="out" role="status" hidden></p>
+      <p class="fine">Up to 300 letters, and 20 free answers a day. Your text is sent to get the answer, and it isn’t stored. AI can be wrong, mostly about who’s speaking.</p></div><div class="panel" id="help-people" hidden><dl><dt>Don Quixote</dt><dd>A poor gentleman of about fifty. He read so many stories about knights that he now thinks he is one.</dd><dt>Rocinante</dt><dd>His old, thin horse.</dd><dt>Dulcinea</dt><dd>The lady he says he loves. She’s really a farm girl, Aldonza Lorenzo, and she knows nothing about it.</dd><dt>The innkeeper</dt><dd>Don Quixote takes his inn for a castle. He finds it funny and plays along.</dd><dt>Andres</dt><dd>A boy who’s being beaten by his master.</dd><dt>Sancho Panza</dt><dd>His famous helper isn’t here yet. He comes in chapter 7.</dd></dl></div><div class="panel" id="help-story" hidden><p>Read this first, or after a part that lost you. It doesn’t tell you what comes later.</p><dl><dt>Chapter 1</dt><dd>He sells land to buy books, stops sleeping, and loses his mind. He cleans some old armour and gives new names to his horse, to himself and to a girl from the next village.</dd><dt>Chapter 2</dt><dd>He rides out alone in the heat. In the evening he reaches an inn, and sees a castle. His helmet won’t come off, so others have to help him eat and drink.</dd><dt>Chapter 3</dt><dd>He guards his armour all night, and hits two men who move it. The innkeeper wants him gone, so he makes him a “knight” with a joke ceremony.</dd><dt>Chapter 4</dt><dd>He saves Andres and rides away proudly. Then the boy gets beaten even harder. Next he tells some traders to say that Dulcinea is the most beautiful woman. He falls off his horse, and one of their men beats him.</dd></dl></div></section>
     <div class="reader"><div class="chaps" role="group" aria-label="Chapter"><button type="button" data-go="0" aria-pressed="true">Chapter 1</button><button type="button" data-go="1" aria-pressed="false">2</button><button type="button" data-go="2" aria-pressed="false">3</button><button type="button" data-go="3" aria-pressed="false">4</button></div>
     <div class="book">
     <section class="sheet" id="chapter-1" aria-labelledby="h1"><h2 id="h1">How a quiet man became Don Quixote</h2><p class="what">Chapter 1. He reads too many books about knights, loses his mind, and gets ready to ride.</p>
@@ -165,5 +168,37 @@
 })();
 </script>
 <script src="js/m.js" defer></script>
+<style>
+.say1,.sum{margin:36px 0 0;padding:26px 28px 18px;border-radius:22px;background:var(--sheet);box-shadow:0 0 0 1px var(--line),var(--shadow)}
+.say1 h2,.sum h2{margin:0 0 8px}.say1 textarea{display:block;width:100%;box-sizing:border-box;margin:14px 0;padding:14px 16px;font:400 19px/1.55 var(--read);color:var(--ink);background:var(--paper);border:1.5px solid var(--ink3);border-radius:14px;resize:vertical}
+.say1 textarea:focus-visible,.sum input:focus-visible{outline:3px solid var(--sun2);outline-offset:1px}.say1 .out{font:400 23px/1.45 "Young Serif",serif;margin:20px 0 10px;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lines{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.lines .passage{margin:0;padding:22px 24px}.lines .t{white-space:pre-line}.lines .pl{font:600 16px/1.5 Nunito,sans-serif;margin-top:10px}.lines .wh{font:400 14px/1.4 Nunito,sans-serif;margin-top:8px;color:var(--ink2,#6B5B45)}
+.mail p+p{margin-top:12px}.mail .hon{display:none}.mail.on .hon{display:block}.mail.on .cor{display:none}
+.sum form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.sum label{font:600 15px/1.4 Nunito,sans-serif}.sum input{display:block;width:100%;box-sizing:border-box;margin-top:5px;padding:12px 14px;font:600 18px/1.3 Nunito,sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink3);border-radius:12px}.sum .ans{font:400 23px/1.4 "Young Serif",serif;margin:22px 0 8px}
+@media(max-width:720px){.lines{grid-template-columns:1fr}}@media(max-width:560px){.say1,.sum{padding:20px 18px 14px}.sum form{grid-template-columns:1fr}}
+</style>
+<style>.help{margin:32px 0}.help .panel{margin-top:18px}.help .panel .out{font:400 23px/1.45 "Young Serif",serif;margin:20px 0 10px}.help dl{margin:0;display:grid;grid-template-columns:minmax(130px,auto) 1fr;gap:12px 22px}.help dt{margin:0;font:700 17px/1.45 Nunito,sans-serif}.help dd{margin:0;font:400 17px/1.5 Nunito,sans-serif}
+.picks{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}.picks button{font:600 16px/1.3 Nunito,sans-serif;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink3);border-radius:14px;padding:12px 16px;cursor:pointer}.picks button[aria-expanded=true]{background:var(--sun);color:#2B2117;border-color:var(--sun)}.picks button:focus-visible{outline:3px solid var(--sun2);outline-offset:2px}
+@media(max-width:560px){.help dl{grid-template-columns:1fr;gap:2px}.help dd{margin-bottom:12px}}</style>
+<script>
+(function () {
+  var b = document.querySelector('.say1 textarea'); if (!b) return; b = b.closest('.say1'); var t = b.querySelector('textarea'), o = b.querySelector('.out'), go = b.querySelector('.go'), job = 0, sent = 0, API = (/^(localhost|127\.)/.test(location.hostname) ? '' : 'https://glance-api.readwithglance.workers.dev') + '/v1/web';
+  function show(x) { o.hidden = false; o.textContent = x }
+  async function ask(again) {
+    var q = t.value.replace(/\s+/g, ' ').trim(), my = ++job, full = '', buf = ''; if (!q) { show('Type or paste a line first.'); t.focus(); return } show('Reading your line…'); go.disabled = true;
+    var c = new AbortController(), late = setTimeout(function () { c.abort() }, 25000);
+    try {
+      var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: c.signal, body: JSON.stringify({ t: q, c: '', s: b.dataset.src }) });
+      if (!r.ok) { var j = await r.json().catch(function () { return {} }); throw Object.assign(new Error(''), { say: j.message, wait: j.error === 'busy' || j.error === 'upstream' }) }
+      var rd = r.body.getReader(), d = new TextDecoder();
+      for (;;) { var x = await rd.read(), n; buf += x.done ? '\n' : d.decode(x.value, { stream: true }); while ((n = buf.indexOf('\n')) >= 0) { var l = buf.slice(0, n).trim(); buf = buf.slice(n + 1); if (l.indexOf('data:') === 0 && l.slice(5).trim() !== '[DONE]') try { full += JSON.parse(l.slice(5)).choices[0].delta.content || '' } catch (e) {} } if (my === job && full.trim()) show(full.replace(/\*/g, '').trim()); if (x.done) break }
+      if (!full.trim()) throw new Error(''); if (!sent && window.glanceSend) { sent = 1; glanceSend('demo') }
+    } catch (e) { if (e.wait && again !== 1 && my === job) { clearTimeout(late); await new Promise(function (k) { setTimeout(k, 4000) }); if (my === job) return ask(1); return } if (my === job) show(e.say || 'Glance couldn’t get an answer. Try again in a minute.') } finally { clearTimeout(late); if (my === job) go.disabled = false }
+  }
+  go.onclick = function () { ask() }; b.querySelector('.eg').onclick = function () { job++; go.disabled = false; t.value = this.dataset.eg; show(this.dataset.a) }; t.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } };
+})();
+</script>
+<script>(function () { var h = document.querySelector('.help'); h.querySelector('.picks').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var open = b.getAttribute('aria-expanded') !== 'true'; h.querySelectorAll('.picks button').forEach(function (x) { var on = x === b && open; x.setAttribute('aria-expanded', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on }) }) })();</script>
 </body>
 </html>

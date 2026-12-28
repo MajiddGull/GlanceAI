@@ -38,7 +38,7 @@
     <div class="deep pic"><div class="cam"><img src="img/books/sp-hero.webp" srcset="img/books/sp-hero-900.webp 900w, img/books/sp-hero.webp 1536w" sizes="(max-width: 1120px) 100vw, 1076px" width="1536" height="864" alt="A paper theatre full of people. On the stage, Juliet leans over her balcony and Romeo looks up at her" fetchpriority="high"></div></div>
     <section class="say1" data-src="a play by William Shakespeare, about 1600, said again line by line in simple modern English"><h2>Paste your line</h2><p>One line, or up to about four.</p>
       <label class="sr" for="line">Paste your line</label><textarea id="line" maxlength="300" rows="3" placeholder="But soft, what light through yonder window breaks?"></textarea>
-      <div class="acts"><button type="button" class="btn sun go">Put it in plain English</button><button type="button" class="btn ghost eg" data-eg="But soft, what light through yonder window breaks?">Try an example</button></div>
+      <div class="acts"><button type="button" class="btn sun go">Put it in plain English</button><button type="button" class="btn ghost eg" data-eg="But soft, what light through yonder window breaks?" data-a="Wait, what’s that light in the window over there?">Try an example</button></div>
       <p class="out" role="status" hidden></p>
       <p class="fine">Up to 300 letters at a time, and 20 free answers a day. Your text is sent to get the answer, and it isn’t stored. AI can be wrong, so check anything important.</p></section>
 
@@ -106,7 +106,7 @@ Made <span role="button" tabindex="0" class="w nb" data-m="Wonderful." data-s="E
 </style>
 <script>
 (function () {
-  var b = document.querySelector('.say1'); if (!b) return; var t = b.querySelector('textarea'), o = b.querySelector('.out'), go = b.querySelector('.go'), job = 0, sent = 0, API = (/^(localhost|127\.)/.test(location.hostname) ? '' : 'https://glance-api.readwithglance.workers.dev') + '/v1/web';
+  var b = document.querySelector('.say1 textarea'); if (!b) return; b = b.closest('.say1'); var t = b.querySelector('textarea'), o = b.querySelector('.out'), go = b.querySelector('.go'), job = 0, sent = 0, API = (/^(localhost|127\.)/.test(location.hostname) ? '' : 'https://glance-api.readwithglance.workers.dev') + '/v1/web';
   function show(x) { o.hidden = false; o.textContent = x }
   async function ask(again) {
     var q = t.value.replace(/\s+/g, ' ').trim(), my = ++job, full = '', buf = ''; if (!q) { show('Type or paste a line first.'); t.focus(); return } show('Reading your line…'); go.disabled = true;
@@ -119,7 +119,7 @@ Made <span role="button" tabindex="0" class="w nb" data-m="Wonderful." data-s="E
       if (!full.trim()) throw new Error(''); if (!sent && window.glanceSend) { sent = 1; glanceSend('demo') }
     } catch (e) { if (e.wait && again !== 1 && my === job) { clearTimeout(late); await new Promise(function (k) { setTimeout(k, 4000) }); if (my === job) return ask(1); return } if (my === job) show(e.say || 'Glance couldn’t get an answer. Try again in a minute.') } finally { clearTimeout(late); if (my === job) go.disabled = false }
   }
-  go.onclick = function () { ask() }; b.querySelector('.eg').onclick = function () { t.value = this.dataset.eg; ask() }; t.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } };
+  go.onclick = function () { ask() }; b.querySelector('.eg').onclick = function () { job++; go.disabled = false; t.value = this.dataset.eg; show(this.dataset.a) }; t.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } };
 })();
 </script>
 <script src="js/m.js" defer></script>
