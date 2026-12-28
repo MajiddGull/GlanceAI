@@ -11,6 +11,13 @@
   ask.innerHTML = GlanceAI.svg({ state: 'idle', size: '100%', id: 'ask' }); document.body.append(card, ask, press);
   var on = null, clean = null, job = 0, stop = null, timers = [], taught = 0, alone = false, sent = false, words = [], memo = {}, opt = { source: document.title };
 
+  // How many live answers this visitor has left today. The server counts them; this only shows its number.
+  var MOST = 60, day = new Date().toISOString().slice(0, 10), left = null; try { var was = (sessionStorage.getItem('left') || '').split(' '); if (was[0] === day && was[1]) left = +was[1] } catch (e) {}
+  function count(v, n) {
+    if (n != null) { left = n; try { sessionStorage.setItem('left', day + ' ' + n) } catch (e) {} } if (left === null) return;
+    v.n.textContent = left ? left + ' of ' + MOST + ' live answers left today' : 'No live answers left today'; v.n.hidden = false;
+    var a = el('a', '', 'Download Glance'); a.href = opt.foot ? opt.foot[2] : '#get'; v.g.replaceChildren('Want more words? The app on your computer gives you 200 a day for the first 7 days. ', a);
+  }
   function close() {
     if (on) { on.setAttribute('aria-expanded', 'false'); on = null } if (clean) { clean(); clean = null }
     job++; if (stop) { stop.abort(); stop = null } timers.forEach(clearTimeout); timers = []; card.hidden = press.hidden = ask.hidden = true;
@@ -21,9 +28,10 @@
     var f = el('span', 'face'), m = el('p', 'm'), s = el('p', 's'), g = el('p', 'from'); f.setAttribute('aria-hidden', 'true'); f.innerHTML = GlanceAI.svg({ state: 'idle', size: '100%', id: 'cf' });
     m.append(el('span', 'wait')); m.setAttribute('aria-live', 'polite'); s.hidden = true;
     var a = el('a', '', opt.foot ? opt.foot[1] : 'See the app'); a.href = opt.foot ? opt.foot[2] : '#get'; g.append(opt.foot ? opt.foot[0] + ' ' : 'Glance does this in your own books and PDFs. ', a);
-    var b = el('b', 'word', word); card.replaceChildren(f, b, m, s, g); card.hidden = true; void card.offsetWidth; card.hidden = false; press.hidden = ask.hidden = true;
+    var b = el('b', 'word', word); var n = el('p', 'left'); n.hidden = true; card.replaceChildren(f, n, b, m, s, g); card.hidden = true; void card.offsetWidth; card.hidden = false; press.hidden = ask.hidden = true;
     if (!small()) place(card, r); else card.style.left = card.style.top = '';
-    return { m: m, s: s, b: b, g: g, fit: function () { if (small()) { var top = card.offsetHeight + 24, o = r.bottom - (innerHeight - top); if (o > 0) glide(Math.min(o, r.top - 90)) } else { var b = parseFloat(card.style.top) - scrollY + card.offsetHeight + 14 - innerHeight; if (b > 0) glide(Math.min(b, r.top - 70)) } } };
+    var v = { m: m, s: s, b: b, g: g, n: n, fit: function () { if (small()) { var top = card.offsetHeight + 24, o = r.bottom - (innerHeight - top); if (o > 0) glide(Math.min(o, r.top - 90)) } else { var b = parseFloat(card.style.top) - scrollY + card.offsetHeight + 14 - innerHeight; if (b > 0) glide(Math.min(b, r.top - 70)) } } };
+    count(v); return v;
   }
   function fill(v, text) {
     if (/^\s*C(h|hu|hun|hunk|hunk:.*)?$/.test(text)) return ''; text = text.replace(/^\s*Chunk:.*\n+/, '');
@@ -45,7 +53,8 @@
     var c = stop = new AbortController(), late = setTimeout(function () { c.abort() }, o.sure ? 7000 : 20000), buf = '', shown = '', told = false; full = '';
     try {
       var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: c.signal, body: JSON.stringify({ t: o.t, c: o.c, s: opt.source, k: o.k, o: o.o }) });
-      if (!r.ok) { var j = await r.json().catch(function () { return {} }); if (/^(daily_limit|web_done)$/.test(j.error)) used = true; throw Object.assign(new Error(j.message || ''), { say: j.message, wait: r.status === 502 || j.error === 'busy' || j.error === 'upstream' }) }
+      if (!r.ok) { var j = await r.json().catch(function () { return {} }); if (/^(daily_limit|web_done)$/.test(j.error)) { used = true; count(v, 0) } throw Object.assign(new Error(j.message || ''), { say: j.message, wait: r.status === 502 || j.error === 'busy' || j.error === 'upstream' }) }
+      var h = r.headers.get('x-glance-remaining'); if (h !== null && h !== '') count(v, +h);
       var rd = r.body.getReader(), dec = new TextDecoder();
       for (;;) {
         var x = await rd.read(); buf += x.done ? '\n' : dec.decode(x.value, { stream: true }); var n;
