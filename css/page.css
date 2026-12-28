@@ -153,3 +153,16 @@ main .sub { max-width: 40rem }
 @media (max-width: 640px) { .bars { display: contents } .bars .chaps { width: fit-content; margin: 26px auto 0 } .bars .easy { position: sticky; top: 10px; z-index: 8; display: flex; width: fit-content; margin: 12px auto 14px }
   .verse-book .sheet { padding-inline: 18px 14px } .verse-book .cup .t { font-size: 16.5px; line-height: 1.75 } .sheet h3 { scroll-margin-top: 78px } }
 @media (max-width: 380px) { nav.top .links a { white-space: nowrap } nav.top .links a:last-child { display: none } }
+/* ---- pictures, and the card that shows the sentence ---- */
+.deep.pic { height: auto; aspect-ratio: 16 / 8.2; background: var(--sheet) } .deep.pic .cam { inset: -3.5%; transform: translate3d(calc(var(--mx, 0) * -1.3%), calc(var(--my, 0) * -1.1%), 0) }
+.deep.pic .cam > img { position: static; display: block; width: 100%; height: 100%; margin: 0; transform: none; object-fit: cover; object-position: 50% 62% }
+@media (max-width: 640px) { .deep.pic { aspect-ratio: 4 / 3; margin-inline: -8px; border-radius: 24px } }
+.plate { margin: 22px 0 34px; border-radius: 18px; overflow: hidden; background: var(--line); box-shadow: 0 2px 5px rgba(60,40,10,.14), 0 20px 44px rgba(60,40,10,.2) } .plate img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover }
+@media (max-width: 640px) { .plate { margin: 18px -8px 26px; border-radius: 14px } }
+.plate + .t:not(.verse)::first-letter { float: left; font: 400 4.1em/.8 var(--display); padding: .07em .09em 0 0; color: #A8372B }
+@media (prefers-color-scheme: dark) { .deep.pic, .plate { background: var(--sheet) } .deep.pic img, .plate img { filter: brightness(.9) } .plate + .t:not(.verse)::first-letter { color: #E98A72 } }
+@media (prefers-reduced-motion: no-preference) { .deep.pic .cam > img { animation: settle 2.2s cubic-bezier(.2,.7,.2,1) both } @keyframes settle { from { transform: scale(1.12) } } }
+.gcard .m b { font-weight: 700 } .gcard .more { display: block; margin-top: 3px; font-size: 16px; line-height: 1.45; color: var(--ink2) }
+.gcard .s { padding: 12px 15px 14px } .gcard .s > span { display: block } .gcard .q { margin: 3px 0 10px; font: 400 17px/1.5 var(--read); color: var(--ink2) } .gcard .q u { text-decoration: none; color: var(--ink); border-bottom: 2px solid var(--sun) } .gcard .p { font-size: 18px; line-height: 1.42; font-weight: 600 }
+.gcard mark, .mini mark { color: var(--sunInk); background: var(--sun); border-radius: 4px; padding: 0 .16em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+.show { margin-top: 44px } .mini .in { color: var(--ink) } .mini .in i { display: block; font-size: 14px; color: var(--ink2) }
