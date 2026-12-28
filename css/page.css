@@ -163,9 +163,9 @@ main .sub { max-width: 40rem }
 @media (prefers-color-scheme: dark) { .deep.pic, .plate { background: var(--sheet) } .deep.pic img, .plate img { filter: brightness(.9) } .plate + .t:not(.verse)::first-letter { color: #E98A72 } }
 @media (prefers-reduced-motion: no-preference) { .deep.pic .cam > img { animation: settle 2.2s cubic-bezier(.2,.7,.2,1) both } @keyframes settle { from { transform: scale(1.12) } } }
 .gcard .m b { font-weight: 700 } .gcard .more { display: block; margin-top: 3px; font-size: 16px; line-height: 1.45; color: var(--ink2) }
-.gcard .s { padding: 12px 15px 14px } .gcard .s > span { display: block } .gcard .q { margin: 3px 0 10px; font: 400 17px/1.5 var(--read); color: var(--ink2) } .gcard .q u { text-decoration: none; color: var(--ink); border-bottom: 2px solid var(--sun) } .gcard .p { font-size: 18px; line-height: 1.42; font-weight: 600 }
-.gcard mark, .mini mark { color: var(--sunInk); background: var(--sun); border-radius: 4px; padding: 0 .16em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
-.show { margin-top: 44px } .mini .in { color: var(--ink) } .mini .in i { display: block; font-size: 14px; color: var(--ink2) }
+.gcard .s { padding: 0; background: none; color: var(--ink2) } .gcard .s i { display: inline; margin-right: 4px; font-weight: 700 } .gcard .p { font: 400 18px/1.45 var(--read) }
+.mini mark { color: inherit; background: none }
+.show { margin-top: 44px } .mini .in { color: var(--ink2) } .mini .in i { margin-right: 4px; font-size: 14px; font-weight: 700; color: var(--ink2) }
 .shelf { margin-top: 56px } .shelf ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px 24px } .shelf li { margin: 0; max-width: 540px }
 .shelf a { display: block; color: var(--ink); text-decoration: none } .shelf img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; margin-bottom: 14px; box-shadow: 0 2px 5px rgba(60,40,10,.14), 0 16px 34px rgba(60,40,10,.18) } .shelf b { display: block; font: 400 22px/1.25 var(--display) } .shelf a:hover b { text-decoration: underline; text-underline-offset: 4px } .shelf span { display: block; font-weight: 400; font-size: 16px; line-height: 1.45; color: var(--ink2) }
 @media (prefers-color-scheme: dark) { .shelf img { filter: brightness(.9) } } @media (prefers-reduced-motion: no-preference) { .shelf img { transition: transform .35s cubic-bezier(.2,.8,.2,1) } .shelf a:hover img { transform: translateY(-5px) } }

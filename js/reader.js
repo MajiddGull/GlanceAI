@@ -17,29 +17,19 @@
   }
   function place(e, r) { e.style.left = Math.max(12, Math.min(r.left - 14, document.documentElement.clientWidth - e.offsetWidth - 12)) + scrollX + 'px'; e.style.top = r.bottom + scrollY + 10 + 'px' }
   function glide(y) { if (Math.abs(y) > 2) scrollBy({ top: y, behavior: calm.matches ? 'auto' : 'smooth' }) }
-  // The line of the page the word sits in: [before, word, after].
-  function quote(full, at, len) {
-    if (len > 60) return null; var a, b, verse = full.indexOf('\n') >= 0;
-    if (verse) { a = full.lastIndexOf('\n', at - 1) + 1; b = full.indexOf('\n', at + len); if (b < 0) b = full.length; return [full.slice(a, at), full.slice(at, at + len), full.slice(at + len, b)] }
-    var pre = full.slice(Math.max(0, at - 260), at), post = full.slice(at + len, at + len + 260), m, re = /[.!?][”’"]?\s+(?=[“‘"A-Z])/g, cut = 0; while (m = re.exec(pre)) if (!/\b(Mr|Mrs|Ms|Dr|St)\.\s+$/.test(pre.slice(0, re.lastIndex))) cut = re.lastIndex;
-    pre = pre.slice(cut); m = /[.!?][”’"]?(?=\s|$)/.exec(post); if (m && !/\b(Mr|Mrs|Ms|Dr|St)\.$/.test(post.slice(0, m.index + 1))) post = post.slice(0, m.index + m[0].length);
-    if (pre.length > 62) pre = '…' + pre.slice(-60).replace(/^\S*\s/, ''); if (post.length > 62) post = post.slice(0, 60).replace(/\s\S*$/, '') + '…'; return [pre, full.slice(at, at + len), post];
-  }
-  // *word* in an answer becomes a marked word.
-  function marked(e, t) { t.split('*').forEach(function (x, n, all) { if (x) e.append(n % 2 && n < all.length - 1 ? el('mark', '', x) : x) }); return e }
-  function draw(r, word, q) {
+  function draw(r, word) {
     var f = el('span', 'face'), m = el('p', 'm'), s = el('p', 's'), g = el('p', 'from'); f.setAttribute('aria-hidden', 'true'); f.innerHTML = GlanceAI.svg({ state: 'idle', size: '100%', id: 'cf' });
     m.append(el('span', 'wait')); m.setAttribute('aria-live', 'polite'); s.hidden = true;
     var a = el('a', '', opt.foot ? opt.foot[1] : 'See the app'); a.href = opt.foot ? opt.foot[2] : '#get'; g.append(opt.foot ? opt.foot[0] + ' ' : 'Glance does this in your own books and PDFs. ', a);
     card.replaceChildren(f, el('b', 'word', word), m, s, g); card.hidden = true; void card.offsetWidth; card.hidden = false; press.hidden = ask.hidden = true;
     if (!small()) place(card, r); else card.style.left = card.style.top = '';
-    return { m: m, s: s, q: q, fit: function () { if (small()) { var top = card.offsetHeight + 24, o = r.bottom - (innerHeight - top); if (o > 0) glide(Math.min(o, r.top - 90)) } else { var b = parseFloat(card.style.top) - scrollY + card.offsetHeight + 14 - innerHeight; if (b > 0) glide(Math.min(b, r.top - 70)) } } };
+    return { m: m, s: s, fit: function () { if (small()) { var top = card.offsetHeight + 24, o = r.bottom - (innerHeight - top); if (o > 0) glide(Math.min(o, r.top - 90)) } else { var b = parseFloat(card.style.top) - scrollY + card.offsetHeight + 14 - innerHeight; if (b > 0) glide(Math.min(b, r.top - 70)) } } };
   }
   function fill(v, text) {
     var i = text.indexOf(L), a = (i < 0 ? text : text.slice(0, i)).trim(), b = i < 0 ? '' : text.slice(i + L.length).trim();
     a = a.replace(/\*/g, ''); var k = a.search(/[.!?] +(?=[“‘"A-Z])/); if (/\b(Mr|Mrs|Ms|Dr|St)\.$/.test(a.slice(0, k + 1))) k = -1;
     if (a) { v.m.replaceChildren(el('b', '', k < 0 ? a : a.slice(0, k + 1))); if (k > 0) v.m.append(el('span', 'more', a.slice(k + 2))) }
-    v.s.hidden = !b; if (b) { v.s.replaceChildren(el('i', '', v.q ? 'In this sentence' : L)); if (v.q) { var q = el('span', 'q'); q.append(v.q[0], el('u', '', v.q[1]), v.q[2]); v.s.append(q, el('i', 'to', 'it means')) } v.s.append(marked(el('span', 'p'), b)) }
+    v.s.hidden = !b; if (b) { b = b.replace(/\*/g, ''); v.s.replaceChildren(el('i', '', 'In this sentence'), ' ', el('span', 'p', b)) }
     return b ? a + '\n' + L + ' ' + b : a;
   }
   function keep(word, text) {
@@ -66,7 +56,7 @@
   function around(full, at, len) { return full.length < 900 ? full : full.slice(Math.max(0, at - 420), at + len + 420) }
 
   function openWord(w) {
-    timers.forEach(clearTimeout); timers = []; var r = w.getClientRects(); r = r[r.length - 1]; var t = w.textContent.replace(/\s+/g, ' '), p = w.closest('[data-p]'), full = p.textContent, g = document.createRange(); g.setStart(p, 0); g.setEndBefore(w); var at = g.toString().length, v = draw(r, t, quote(full, at, w.textContent.length));
+    timers.forEach(clearTimeout); timers = []; var r = w.getClientRects(); r = r[r.length - 1]; var t = w.textContent.replace(/\s+/g, ' '), p = w.closest('[data-p]'), full = p.textContent, g = document.createRange(); g.setStart(p, 0); g.setEndBefore(w); var at = g.toString().length, v = draw(r, t);
     if (w.dataset.m) { keep(t, fill(v, w.dataset.m + (w.dataset.s ? '\n' + L + ' ' + w.dataset.s : ''))); v.fit(); return }
     v.fit(); live(v, t, around(full, at, t.length), job);
   }
@@ -84,7 +74,7 @@
   function explain() {
     var p = picked(); if (!p) { if (on && card.hidden) openWord(on); return false }
     close(); var hit = null; p.p.querySelectorAll('.w[data-m]').forEach(function (w) { if (w.textContent.replace(/\s+/g, ' ').toLowerCase() === p.t.toLowerCase()) hit = hit || w });
-    var v = draw(p.r, p.t.length > 60 ? p.t.slice(0, 58) + '…' : p.t, quote(p.p.textContent, p.at + p.off, p.len)); v.fit();
+    var v = draw(p.r, p.t.length > 60 ? p.t.slice(0, 58) + '…' : p.t); v.fit();
     if (hit) { keep(p.t, fill(v, hit.dataset.m + (hit.dataset.s ? '\n' + L + ' ' + hit.dataset.s : ''))); v.fit(); return true }
     if (p.t.length > 300) { v.m.textContent = 'That’s a long piece. Select a word or one sentence.'; return true }
     live(v, p.t, around(p.p.textContent, p.at, p.t.length), job); return true;
