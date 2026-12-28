@@ -72,6 +72,8 @@
   tools.querySelector('.mode').addEventListener('click', function () { mode = mode === 'page' ? 'text' : 'page'; show(name) });
   tools.querySelector('.marks').addEventListener('click', function () { var q = view.classList.toggle('quiet'); this.textContent = q ? 'Mark hard words' : 'Hide marks' });
   tools.querySelector('.shut').addEventListener('click', function () { turn++; GlanceReader.close(); if (io) io.disconnect(); if (doc) { doc.destroy(); doc = null } view.replaceChildren(); tools.hidden = true; drop.hidden = false; document.body.classList.remove('wide'); say('') });
+  // read.html?try=chunks opens a short text to try chunks on.
+  if (new URLSearchParams(location.search).get('try') === 'chunks') showText(['Our team had to put the meeting off because of heavy rain. Nobody was happy about it, but we made the best of it.', 'Before you make a decision, take everyone’s feelings into account. People change their minds, and that’s fine. Bear in mind that a quick answer can cause a lot of trouble in the long run.', 'She ran out of time and gave up on the plan. By the time he called it off, they had already paid a high price for it. As a matter of fact, it was a foregone conclusion.'], 'Tap one word, see the whole chunk');
   // read.html?book=jane-eyre&page=12 opens one of our own free books.
   var q = new URLSearchParams(location.search), b = q.get('book');
   if (b && /^[a-z-]{3,60}$/.test(b)) {

@@ -21,9 +21,9 @@
     var f = el('span', 'face'), m = el('p', 'm'), s = el('p', 's'), g = el('p', 'from'); f.setAttribute('aria-hidden', 'true'); f.innerHTML = GlanceAI.svg({ state: 'idle', size: '100%', id: 'cf' });
     m.append(el('span', 'wait')); m.setAttribute('aria-live', 'polite'); s.hidden = true;
     var a = el('a', '', opt.foot ? opt.foot[1] : 'See the app'); a.href = opt.foot ? opt.foot[2] : '#get'; g.append(opt.foot ? opt.foot[0] + ' ' : 'Glance does this in your own books and PDFs. ', a);
-    card.replaceChildren(f, el('b', 'word', word), m, s, g); card.hidden = true; void card.offsetWidth; card.hidden = false; press.hidden = ask.hidden = true;
+    var b = el('b', 'word', word); card.replaceChildren(f, b, m, s, g); card.hidden = true; void card.offsetWidth; card.hidden = false; press.hidden = ask.hidden = true;
     if (!small()) place(card, r); else card.style.left = card.style.top = '';
-    return { m: m, s: s, fit: function () { if (small()) { var top = card.offsetHeight + 24, o = r.bottom - (innerHeight - top); if (o > 0) glide(Math.min(o, r.top - 90)) } else { var b = parseFloat(card.style.top) - scrollY + card.offsetHeight + 14 - innerHeight; if (b > 0) glide(Math.min(b, r.top - 70)) } } };
+    return { m: m, s: s, b: b, g: g, fit: function () { if (small()) { var top = card.offsetHeight + 24, o = r.bottom - (innerHeight - top); if (o > 0) glide(Math.min(o, r.top - 90)) } else { var b = parseFloat(card.style.top) - scrollY + card.offsetHeight + 14 - innerHeight; if (b > 0) glide(Math.min(b, r.top - 70)) } } };
   }
   function fill(v, text) {
     var i = text.indexOf(L), a = (i < 0 ? text : text.slice(0, i)).trim(), b = i < 0 ? '' : text.slice(i + L.length).trim();
@@ -52,13 +52,25 @@
     } catch (e) { if ((e.wait || !e.say) && !again && my === job) { clearTimeout(late); await new Promise(function (k) { setTimeout(k, 3000) }); if (my === job) return live(v, text, context, my, true); return } if (my === job) v.m.textContent = e.say || 'Glance couldn’t get an answer. Check your internet and try again.' }
     finally { clearTimeout(late) }
   }
+  // Teachers say it well: words come in chunks. If the word is part of one, underline and explain the whole chunk.
+  var chunker = null;
+  function getChunker() { return chunker || (chunker = new Promise(function (ok, no) { if (window.GlanceChunks) return ok(GlanceChunks); var c = document.createElement('script'); c.src = 'js/chunks.js'; c.onload = function () { ok(GlanceChunks) }; c.onerror = function () { chunker = null; no() }; document.head.append(c) }).then(function (g) { return g.load().then(function () { return g }) })) }
+  function span(p, a, b) { var w = document.createTreeWalker(p, 4), n, i = 0, g = document.createRange(), on = false; while ((n = w.nextNode())) { var e = i + n.data.length; if (!on && a < e) { g.setStart(n, a - i); on = true } if (on && b <= e) { g.setEnd(n, b - i); return g } i = e } }
+  function underline(p, parts) { if (!window.Highlight || !CSS.highlights) return; CSS.highlights.set('chunk', new (Function.prototype.bind.apply(Highlight, [null].concat(parts.map(function (x) { return span(p, x[0], x[1]) }).filter(Boolean))))()); clean = function () { CSS.highlights.delete('chunk') } }
+  async function lookup(v, p, t, at, my) {
+    var full = p.textContent, k = null; if (/^[\p{L}\p{N}’'-]+$/u.test(t)) try { k = await Promise.race([getChunker().then(function (g) { return g.find(full, at, t.length) }), new Promise(function (r) { setTimeout(r, 1500) })]) } catch (e) {}
+    if (my !== job) return; if (!k) return live(v, t, around(full, at, t.length), my);
+    v.b.textContent = k.show; underline(p, k.parts); var one = el('button', 'one', 'Only “' + t + '”'); one.type = 'button'; v.g.before(one); v.g.firstChild.data = 'The Glance app explains words in most apps on your computer. ';
+    one.addEventListener('click', function () { if (stop) stop.abort(); if (clean) { clean(); clean = null } one.remove(); v.b.textContent = t; v.s.hidden = true; v.m.replaceChildren(el('span', 'wait')); live(v, t, around(full, at, t.length), ++job) });
+    v.fit(); return live(v, k.text, around(full, k.at, k.len), my);
+  }
   // The word's own paragraph, cut to the part around it.
   function around(full, at, len) { return full.length < 900 ? full : full.slice(Math.max(0, at - 420), at + len + 420) }
 
   function openWord(w) {
     timers.forEach(clearTimeout); timers = []; var r = w.getClientRects(); r = r[r.length - 1]; var t = w.textContent.replace(/\s+/g, ' '), p = w.closest('[data-p]'), full = p.textContent, g = document.createRange(); g.setStart(p, 0); g.setEndBefore(w); var at = g.toString().length, v = draw(r, t);
     if (w.dataset.m) { keep(t, fill(v, w.dataset.m + (w.dataset.s ? '\n' + L + ' ' + w.dataset.s : ''))); v.fit(); return }
-    v.fit(); live(v, t, around(full, at, t.length), job);
+    v.fit(); lookup(v, p, t, at, job);
   }
   function tapWord(w) {
     if (w === on) return close(); close(); getSelection().removeAllRanges(); on = w; w.setAttribute('aria-expanded', 'true');
@@ -77,7 +89,7 @@
     var v = draw(p.r, p.t.length > 60 ? p.t.slice(0, 58) + '…' : p.t); v.fit();
     if (hit) { keep(p.t, fill(v, hit.dataset.m + (hit.dataset.s ? '\n' + L + ' ' + hit.dataset.s : ''))); v.fit(); return true }
     if (p.t.length > 300) { v.m.textContent = 'That’s a long piece. Select a word or one sentence.'; return true }
-    live(v, p.t, around(p.p.textContent, p.at, p.t.length), job); return true;
+    lookup(v, p.p, p.t, p.at + p.off, job); return true;
   }
   // The word under a finger or a click, for text that has no marks.
   function wordAt(x, y) {
