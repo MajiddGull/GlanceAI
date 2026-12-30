@@ -1,0 +1,22 @@
+/* legalese-translator.html: Gerald in court. Uses read.css for the frame, the title and the entrances. */
+.court-room .room.deep, .court-room .deep { background: #CDB48A }
+.court-room .deep { height: 540px }
+.court-room .back img { object-position: 100% 46% } .court-room .back::after { background: linear-gradient(90deg, rgba(255,244,214,.5) 24%, rgba(255,244,214,0) 50%) }
+.court-room .sit { left: 38.5% !important; bottom: 4px !important; height: 74% !important; aspect-ratio: 700 / 960 } .court-room .sit::before { top: -20%; opacity: .6 }
+.court-room .desk { left: auto !important; right: -24px !important; bottom: -46px !important; width: 43% !important } .court-room .desk img { height: auto; filter: drop-shadow(-8px 6px 14px rgba(50,20,0,.36)) }
+@media (min-width: 961px) { .court-room .lead { top: 62px; width: 400px } }
+.court-room .cam > .plume { position: absolute; z-index: 1; width: 26px; height: 60px; left: calc(50% + var(--w) * 5%) !important; top: 24% !important; --d: 15; opacity: 0 }
+.plume svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 5px 4px rgba(50,20,0,.28)) }
+.court-room .say1 { margin-top: 28px }
+@media (max-width: 960px) {
+  .court-room .deep { aspect-ratio: auto; max-height: none; height: clamp(320px, 62vw, 520px) } .court-room .back img { object-position: 84% 40% }
+  .court-room .sit { left: 3% !important; bottom: 12px !important; height: 70% !important } .court-room .desk { left: auto !important; right: -14px !important; bottom: -20px !important; width: 50% !important }
+  .court-room .cam > .plume { left: calc(12% + var(--w) * 8%) !important }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .court-room .cam > .plume { animation: c-in .1s 1.6s both } @keyframes c-in { to { opacity: 1 } }
+  .plume svg { transform-origin: 50% 0; animation: c-fall 9s calc(1.8s + var(--w) * 2.7s) linear infinite both }
+  @keyframes c-fall { 0% { opacity: 0; transform: translate(0, 0) rotate(-30deg) } 6% { opacity: 1 } 25% { transform: translate(34px, 60px) rotate(38deg) } 50% { transform: translate(-22px, 125px) rotate(-34deg) } 75% { transform: translate(26px, 190px) rotate(30deg); opacity: 1 } 92%, 100% { transform: translate(-6px, 240px) rotate(-14deg); opacity: 0 } }
+  .court-room .sit img { animation: r-sit 1.1s .15s var(--ease) backwards, c-proud 4.8s 1.3s ease-in-out infinite alternate } @keyframes c-proud { to { transform: scale(1.006, 1.016) rotate(-.5deg) } }
+  .quietly.court-room .plume svg { animation-play-state: paused }
+}

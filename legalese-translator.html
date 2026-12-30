@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://readwithglance.app/legalese-translator.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,500&family=Nunito:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/page.css"><link rel="stylesheet" href="css/read.css"><link rel="stylesheet" href="css/court.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
@@ -44,15 +44,22 @@
     <div class="links"><a href="books.html">Books</a><a href="read.html">Read a PDF</a><a href="/#pricing">Pricing</a><a class="wide" href="install.html">Set up</a></div>
   </nav>
   <main>
-    <h1>Legalese translator, into plain <mark>English</mark></h1>
-    <p class="sub">For your first year of law, or the first contract you have to sign. Paste a sentence and read it like a normal person wrote it.</p>
+    <div class="room court-room"><div class="hero"><div class="lead"><h1>Legalese translator, into plain <mark>English</mark></h1>
+      <p class="sub">For your first year of law, or the first contract you have to sign. Paste a sentence and read it like a normal person wrote it.</p>
+      <div class="acts"><a class="btn sun" href="#line">Paste a sentence</a><a class="btn ghost" href="#gerald">Meet Gerald</a></div></div>
+      <div class="frame"><div class="deep" role="img" aria-label="A paper courtroom. A judge in a white wig looks down at Gerald, a goose in a bow tie, who stands in the dock. On the table in front is a pie with a piece missing."><div class="cam" aria-hidden="true">
+        <div class="back"><img src="img/court/room.webp" srcset="img/court/room-900.webp 900w, img/court/room.webp 1536w" sizes="(max-width: 960px) 180vw, 1076px" width="1536" height="864" alt="" fetchpriority="high"></div>
+        <div class="sit"><img src="img/court/gerald.webp" width="700" height="960" alt=""></div>
+        <div class="plume" style="--w:0"><svg viewBox="0 0 26 60"><path d="M13 58C11 44 1 36 3 20 4 9 9 3 14 1c6 5 10 14 9 25-1 13-9 19-10 32z" fill="#FFFDF6"/><path d="M13 58C13 40 13 22 14 6" fill="none" stroke="#D8CBB0" stroke-width="1.4"/></svg></div><div class="plume" style="--w:1"><svg viewBox="0 0 26 60"><path d="M13 58C11 44 1 36 3 20 4 9 9 3 14 1c6 5 10 14 9 25-1 13-9 19-10 32z" fill="#FFFDF6"/><path d="M13 58C13 40 13 22 14 6" fill="none" stroke="#D8CBB0" stroke-width="1.4"/></svg></div><div class="plume" style="--w:2"><svg viewBox="0 0 26 60"><path d="M13 58C11 44 1 36 3 20 4 9 9 3 14 1c6 5 10 14 9 25-1 13-9 19-10 32z" fill="#FFFDF6"/><path d="M13 58C13 40 13 22 14 6" fill="none" stroke="#D8CBB0" stroke-width="1.4"/></svg></div>
+        <div class="desk"><img src="img/court/table.webp" width="960" height="602" alt=""></div></div></div>
+      <button type="button" class="still" aria-pressed="false">Pause</button></div></div></div>
     <section class="say1" data-src="a legal text, such as a court decision or a contract"><h2>Paste the sentence you’re stuck on</h2><p>A line from a case, a contract or a letter. Take out names and anything private first.</p>
       <label class="sr" for="line">Paste the sentence you’re stuck on</label><textarea id="line" maxlength="300" rows="3" placeholder="The party of the first part shall indemnify and hold harmless the party of the second part."></textarea>
       <div class="acts"><button type="button" class="btn sun go">Put it in plain English</button><button type="button" class="btn ghost eg" data-eg="Notwithstanding the foregoing, either party may terminate this agreement without cause upon thirty days’ written notice." data-a="Even so, either side can end this agreement for any reason. They just have to tell the other side in writing 30 days before.">Try an example</button></div>
       <p class="out" role="status" hidden></p>
       <p class="fine">Up to 300 letters at a time, and 20 free answers a day. Your text is sent to get the answer, and it isn’t stored. AI can be wrong, so check anything important.</p></section>
 
-    <h2>Learn eight of them from one goose</h2>
+    <h2 id="gerald">Learn eight of them from one goose</h2>
     <p>I made up this case. Tap a marked word to see what it means there.</p>
     <div class="leaf court"><p class="cn">The State v. Gerald</p><p class="cor">The <span role="button" tabindex="0" class="w nb" data-m="The person the court says may have done it." data-s="Here, the one on trial is a goose.">accused</span> is a goose named Gerald.</p><p class="hon">The one in trouble is Gerald. He’s a goose.</p><p class="cor">A pie was taken from a window. The evidence is, <span role="button" tabindex="0" class="w nb" data-m="At first look." data-s="At first look, it seems he did it.">prima facie</span>, against him. There were crumbs on his beak.</p><p class="hon">At first look, he did it. He had crumbs on his beak.</p><p class="cor">But the <span role="button" tabindex="0" class="w nb" data-m="The guilty act." data-s="The act here is eating someone else’s pie.">actus reus</span> alone is not enough. We must also find <span role="button" tabindex="0" class="w nb" data-m="A guilty mind." data-s="Did the goose mean to do wrong?">mens rea</span>, and no witness could say what a goose intends.</p><p class="hon">Eating it isn’t enough. He must also have meant to do wrong, and nobody knows what a goose is thinking.</p><p class="cor"><span role="button" tabindex="0" class="w nb" data-m="A lawyer in court." data-s="Gerald’s lawyer said this.">Counsel</span> argued, <span role="button" tabindex="0" class="w nb" data-m="Among other things." data-s="This was one of several arguments.">inter alia</span>, that the pie had been left for him.</p><p class="hon">His lawyer said many things. One was that the pie was a present.</p><p class="cor">We add, <span role="button" tabindex="0" class="w nb" data-m="Said in passing, not part of the decision." data-s="The judges mention the smell, but it changes nothing.">obiter</span>, that it smelled very good.</p><p class="hon">This doesn’t change anything, but it smelled great.</p><p class="cor">The accused is <span role="button" tabindex="0" class="w nb" data-m="Found not guilty." data-s="Gerald is free to go.">acquitted</span>.</p><p class="hon">Not guilty. Gerald goes home.</p><div class="acts"><button type="button" class="btn honest" aria-pressed="false">Read it in plain English</button></div></div>
     <h2>20 Latin terms you meet in the first year</h2>
@@ -92,6 +99,7 @@
   go.onclick = function () { ask() }; b.querySelector('.eg').onclick = function () { job++; go.disabled = false; t.value = this.dataset.eg; show(this.dataset.a) }; t.onkeydown = function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask() } };
 
   var m = document.querySelector('.court'), hb = m.querySelector('.honest'); hb.onclick = function () { var on = m.classList.toggle('on'); hb.textContent = on ? 'Show the judge’s words again' : 'Read it in plain English'; hb.setAttribute('aria-pressed', on) };
+  var st = document.querySelector('.still'); st.onclick = function () { var q = document.querySelector('.room').classList.toggle('quietly'); st.textContent = q ? 'Play' : 'Pause'; st.setAttribute('aria-pressed', q) };
 })();
 </script>
 <script src="js/m.js" defer></script>
