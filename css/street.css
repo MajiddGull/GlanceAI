@@ -1,0 +1,86 @@
+/* First screen, the street of doors and the All pages page. Colours come from the page's own tokens. */
+.first { position: relative; z-index: 3; background: var(--paper); padding: 112px 0 44px }
+.first, .doors { pointer-events: auto }
+.first .wrap, .doors .wrap { width: 100%; max-width: 1160px }
+.first .top2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 56px; align-items: center }
+.first h1 { font-size: clamp(40px, 5vw, 64px); line-height: 1.04 }
+.first .say > p { margin-top: 18px; font-size: 20px; line-height: 1.5; color: var(--ink2) }
+.first .say b { color: var(--ink) }
+.first .acts { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px }
+.first .meta { font-size: 16px !important; color: var(--ink3) !important }
+.first .for-phone, .not-mac .first .for-pc { display: none } .not-mac .first .for-phone { display: inline-flex }
+/* the desk: one window, one key, one card */
+.desk { position: relative; height: 468px; border-radius: 28px; background: #1F3F45 url(../img/rooms/pdf-900.webp) 50% 30% / cover; box-shadow: var(--shadow); isolation: isolate; perspective: 1200px }
+.desk::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(rgba(14,30,34,.12), rgba(14,30,34,.42)); z-index: -1 }
+.win { position: absolute; left: 6%; right: 6%; top: 30px; background: #FFFBF2; color: #2B2117; border-radius: 16px; box-shadow: 0 24px 60px rgba(5,15,20,.45); padding: 0 26px 26px; transform: rotateX(calc(var(--my, 0) * -3deg)) rotateY(calc(var(--mx, 0) * 4deg)); transition: transform .4s ease-out }
+.bar { display: flex; gap: 6px; margin: 0 -26px; padding: 9px 12px; border-bottom: 1px solid rgba(43,33,23,.12) }
+.bar button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: none; color: #5A4D3E; font: 700 15px/1.2 var(--ui); cursor: pointer; transition: background .2s }
+.bar button:hover { background: rgba(43,33,23,.06) } .bar [aria-pressed=true] { background: #F6E9BC; color: #2B2117 }
+.win .line { margin: 20px 0 0; font: 400 21px/1.6 var(--read); min-height: 102px }
+.win .hit { position: relative; white-space: nowrap; border-radius: 5px; background: linear-gradient(#F5D34A, #F5D34A) 0 / 0% 100% no-repeat; padding: 2px 3px; margin: 0 -3px }
+.on1 .hit { background-size: 100% 100%; transition: background-size .45s cubic-bezier(.3,.7,.2,1) }
+.ans { position: absolute; left: 9%; right: 9%; bottom: 26px; display: flex; gap: 14px; align-items: flex-start; background: #FBF2DD; color: #2B2117; border-radius: 18px; padding: 17px 22px 18px; box-shadow: 0 24px 60px rgba(5,15,20,.5); opacity: 0; transform: translateY(24px) scale(.96) rotateX(-14deg); transform-origin: 50% 0 }
+.on3 .ans { opacity: 1; transform: none; transition: opacity .2s, transform .5s cubic-bezier(.2,1.35,.4,1) }
+.ans .ga { width: 38px; height: 38px; flex: none } .ans b { display: block; font: 400 23px/1.2 var(--display) } .ans p { margin: 5px 0 0; font-size: 17.5px; line-height: 1.42 }
+.press { position: absolute; right: 7%; bottom: 128px; z-index: 2; font: 800 18px/1 var(--ui); min-height: 52px; padding: 0 20px; border: 0; border-radius: 14px; background: #F5D34A; color: #2B2117; box-shadow: 0 6px 0 #D2A21F, 0 16px 30px rgba(5,15,20,.4); cursor: pointer; transition: transform .1s, box-shadow .1s }
+.on2 .press, .press:active { transform: translateY(5px); box-shadow: 0 1px 0 #D2A21F, 0 6px 12px rgba(5,15,20,.4) }
+.stop { position: absolute; right: 12px; bottom: -42px; min-height: 36px; padding: 0 8px; border: 0; background: none; color: var(--ink3); font: 700 14.5px var(--ui); cursor: pointer }
+/* what is different */
+.differ { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0 30px; align-items: center; margin-top: 62px }
+.differ h2 { grid-column: 1 / -1; font-size: clamp(27px, 3vw, 36px); line-height: 1.15; margin-bottom: 24px; text-align: center }
+.differ > div { border-radius: 22px; padding: 22px 28px 24px; min-height: 206px }
+.differ h3 { margin: 0 0 10px; font: 800 17px/1.3 var(--ui) }
+.dict { background: color-mix(in srgb, var(--ink) 6%, var(--paper)); color: var(--ink2); transform: rotate(-.6deg) } .dict ol { margin: 0; padding-left: 22px; font: 400 16.5px/1.62 var(--read) }
+.just { background: var(--sun); color: var(--sunInk); transform: rotate(.5deg); box-shadow: 0 8px 0 var(--sun2), var(--shadow) } .just p { font: 400 25px/1.35 var(--display) } .just .in { margin-top: 12px; font: 600 16px/1.5 var(--ui) }
+.differ .vs { width: 40px; height: 24px; color: var(--ink3) }
+/* the street */
+.doors { position: relative; z-index: 3; background: var(--paper); padding: 56px 0 70px }
+.doors h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1 } .doors .lead { margin-top: 12px; font-size: 19px; color: var(--ink2); max-width: 40rem }
+.street { position: relative; margin-top: 28px; border-radius: 28px; overflow: hidden; aspect-ratio: 16 / 7.7; background: #17383F; box-shadow: var(--shadow); isolation: isolate }
+.zoom { position: absolute; inset: 0; transform: scale(var(--z, 1.02)) translate(calc(var(--mx, 0) * -.7%), calc(var(--my, 0) * -.5%)); transform-origin: var(--x, 50%) 74%; transition: transform 1.1s cubic-bezier(.3,.8,.2,1), transform-origin 1.1s cubic-bezier(.3,.8,.2,1) }
+.zoom img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; display: block }
+.zoom i { position: absolute; left: calc(var(--x, 50%) - 9%); width: 18%; bottom: 4%; height: 62%; background: radial-gradient(closest-side, rgba(255,214,110,.5), transparent); mix-blend-mode: screen; transition: left .7s cubic-bezier(.3,.8,.2,1); pointer-events: none }
+.signs { position: absolute; inset: auto 0 0; display: flex; gap: 8px; padding: 14px }
+.signs button { flex: 1; min-height: 54px; padding: 6px 8px; border: 0; border-radius: 14px; background: #FFFBF2; color: #2B2117; font: 800 15.5px/1.2 var(--ui); cursor: pointer; box-shadow: 0 5px 0 #CDBE9E, 0 12px 24px rgba(5,15,20,.4); transition: transform .16s, box-shadow .16s, background .2s }
+.signs button:hover { transform: translateY(-4px); box-shadow: 0 9px 0 #CDBE9E, 0 18px 28px rgba(5,15,20,.4) }
+.signs [aria-selected=true] { background: #F5D34A; transform: translateY(3px); box-shadow: 0 2px 0 #D2A21F, 0 6px 14px rgba(5,15,20,.4) }
+.room { margin-top: 26px } .js .room[hidden] { display: none } .room > h3 { font: 400 28px/1.2 var(--display); margin: 0 0 16px } .js .doors .room > h3 { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+.cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; perspective: 1400px }
+.pc { position: relative; display: flex; flex-direction: column; border-radius: 20px; background: var(--sheet); color: var(--ink); text-decoration: none; font-weight: 400; box-shadow: var(--shadow); transform: rotateX(calc(var(--ty, 0) * 1deg)) rotateY(calc(var(--tx, 0) * 1deg)) translateY(var(--up, 0)); transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s }
+.pc:hover, .pc:focus-visible { --up: -6px; box-shadow: 0 26px 54px rgba(40,25,5,.26) }
+.pc .im { overflow: hidden; border-radius: 20px 20px 0 0; aspect-ratio: 4 / 3; background: #1F3F45 } .pc img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s cubic-bezier(.2,.8,.2,1) } .pc:hover img { transform: scale(1.07) }
+.pc b { display: block; padding: 15px 18px 0; font: 400 20.5px/1.2 var(--display); text-wrap: balance } .pc span { padding: 7px 18px 19px; font-size: 16px; line-height: 1.42; color: var(--ink2) }
+.every { display: flex; align-items: center; justify-content: center; margin-top: 36px }
+.every .btn { height: 60px; padding: 0 30px; font-size: 18px } .every svg { transition: transform .25s } .every .btn:hover svg { transform: translateX(6px) }
+.night .street, .night .pc img, .night .desk { filter: brightness(.86) } .night .just { --sun2: #B98D1B }
+.first .btn { white-space: nowrap }
+@media (prefers-reduced-motion: no-preference) {
+  .js .room.go .pc { animation: open .62s cubic-bezier(.2,.9,.25,1) both; animation-delay: calc(var(--n) * 70ms); transform-origin: 0 50% }
+  @keyframes open { from { opacity: 0; transform: rotateY(-58deg) translateX(-20px) } }
+  .js .rise { opacity: 0; transform: translateY(34px) } .js .rise.in { opacity: 1; transform: none; transition: opacity .6s, transform .8s cubic-bezier(.2,.8,.2,1) }
+  .js .differ.rise.in .just { animation: stamp .6s .35s cubic-bezier(.2,1.4,.4,1) both } @keyframes stamp { from { opacity: 0; transform: scale(1.18) rotate(3deg) } }
+}
+@media (prefers-reduced-motion: reduce) { .win, .zoom, .zoom i, .pc, .pc img, .press, .on1 .hit, .on3 .ans, .signs button { transition: none } .stop { display: none } }
+@media (max-width: 960px) {
+  .first { padding-top: 96px } .first .top2 { grid-template-columns: minmax(0, 1fr); gap: 34px } .cards { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .street { aspect-ratio: auto; overflow: visible; background: none; box-shadow: none; border-radius: 0 } .zoom { position: relative; inset: auto; overflow: hidden; border-radius: 24px; aspect-ratio: 16 / 10; transform: none } .zoom img { width: 160%; max-width: none; left: calc(var(--p, 0) * -60%); transition: left .9s cubic-bezier(.3,.8,.2,1) } .zoom i { left: calc(var(--x) * 1.6 - var(--p, 0) * 60% - 14%); width: 28% }
+  .signs { position: static; display: grid; grid-template-columns: repeat(3, 1fr); padding: 14px 0 0; gap: 12px 8px }
+}
+@media (max-width: 640px) {
+  .desk { height: 480px; margin-inline: -8px } .win { left: 4%; right: 4%; top: 14px; padding: 0 18px 18px } .bar { margin: 0 -18px; gap: 2px; padding: 7px } .bar button { font-size: 14.5px } .win .line { font-size: 18px; margin-top: 14px } .ans { left: 4%; right: 4%; bottom: 14px; padding: 15px 16px 16px } .press { bottom: 148px; right: 6% }
+  .differ { grid-template-columns: minmax(0, 1fr); gap: 16px } .differ .vs { display: none } .differ h2 { margin-bottom: 6px } .differ > div { min-height: 0; padding: 20px 22px 22px }
+  .cards { gap: 16px 12px } .pc b { padding: 12px 13px 0; font-size: 18px } .pc span { padding: 6px 13px 15px; font-size: 15px } .signs button { font-size: 14.5px }
+}
+/* All pages */
+.all main { max-width: 1160px } .all .find { position: sticky; top: 0; z-index: 9; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 26px 0 0; padding: 14px 0; background: var(--paper) }
+.all .find input { flex: 1 1 250px; min-width: 0; height: 52px; padding: 0 20px; border-radius: 999px; border: 1.5px solid var(--ink3); background: var(--sheet); color: var(--ink); font: 600 17px var(--ui) } .all .find input:focus-visible { outline: 3px solid var(--sun2); outline-offset: 2px }
+.jump { display: flex; flex-wrap: wrap; gap: 8px } .jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border-radius: 999px; background: var(--sheet); box-shadow: inset 0 0 0 1.5px var(--line); text-decoration: none; font-size: 15.5px } .jump a:hover { background: var(--sun); color: var(--sunInk) }
+.all section { padding-top: 48px; scroll-margin-top: 90px } .all section > h2 { font-size: clamp(28px, 3vw, 38px); margin: 0 0 6px } .all section > p { margin: 0 0 20px; color: var(--ink2); font-size: 18px }
+.lines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 28px; list-style: none; margin: 14px 0 0; padding: 0 } .lines a { display: flex; align-items: center; min-height: 48px; text-decoration: none; border-bottom: 1px solid var(--line) } .lines a:hover { text-decoration: underline }
+.none { margin-top: 40px; font-size: 19px } .all [hidden] { display: none !important }
+@media (max-width: 960px) { .lines { grid-template-columns: repeat(2, minmax(0, 1fr)) } } @media (max-width: 640px) { .lines { grid-template-columns: minmax(0, 1fr) } .all .jump { flex-wrap: nowrap; overflow-x: auto; margin-inline: -22px; padding-inline: 22px; scrollbar-width: none } .all .jump a { flex: none } }
+
+.first .say .mob { font-size: 16.5px; line-height: 1.5; margin-top: 20px }
+.doors h2, .differ h2, .own h2 { letter-spacing: -.015em }
+.first, .doors, .own { z-index: 19 !important }
+.own h2 { font-size: clamp(34px, 3.7vw, 48px); line-height: 1.1 }

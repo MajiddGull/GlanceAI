@@ -5,6 +5,7 @@
 - [Home](https://readwithglance.app/): what the app does and what it costs
 - [Set up](https://readwithglance.app/install.html): how to install it
 - [Read](https://readwithglance.app/read.html): read your own PDF or text in the browser
+- [All pages](https://readwithglance.app/all.html): every free page in one place
 - [All books](https://readwithglance.app/books.html): the full list
 
 ## Students

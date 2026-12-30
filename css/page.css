@@ -180,3 +180,5 @@ main .sub { max-width: 40rem }
 .gcard .one { margin: 10px 0 0; padding: 10px 0; border: 0; background: none; font: 600 14.5px/1.3 var(--ui); color: var(--ink2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
 .gcard .one:focus-visible { outline: 3px solid var(--sun2); outline-offset: 2px; border-radius: 4px }
 .gcard .left { margin: 2px 0 8px; font: 700 14.5px/1.35 var(--ui); color: #B3261E } @media (prefers-color-scheme: dark) { .gcard .left { color: #FF9A8C } }
+/* shorter picture on quiz and tool pages, so the quiz stays near the top */
+.deep.pic.low { aspect-ratio: 16 / 5.6 } .deep.pic.low .cam > img { object-position: 50% var(--py, 68%) } @media (max-width: 640px) { .deep.pic.low { aspect-ratio: 16 / 9.4 } nav .links { gap: 11px; font-size: 14px } } @media (max-width: 380px) { nav.top .links a[href="/#pricing"] { display: none } }
