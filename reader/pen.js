@@ -1,7 +1,7 @@
 // What you do to a book with a pen in your hand: highlight, underline, write in the margin, leave a ribbon, copy out a line you love.
 // Kept by letters in a chapter ({k:'h',c,a,b,t,p,n,d} for ink, {k:'r',c,a,t,d} for a ribbon), so another letter size still finds them.
 const INKS=[['y','Yellow'],['p','Pink'],['g','Green'],['b','Blue'],['u','Underline']];
-let pens=[],inked=new Map(),done_=null,lastInk='y',fresh=null;
+let pens=[],inked=new Map(),done_=null,lastInk='y',fresh=null,picked=null;
 const Pen={
   past:[],was:'[]',
   async load(){pens=[];inked.clear();laid.clear();Pen.past=[];try{const t=await Host.call('pens',{id:entry.id}),l=typeof t==='string'?JSON.parse(t):t;if(Array.isArray(l))pens=l.filter(x=>x&&Number.isInteger(x.c)&&Number.isInteger(x.a)&&(x.k!=='d'||Array.isArray(x.s)))}catch{}Pen.was=JSON.stringify(pens)},
@@ -17,9 +17,12 @@ const Pen={
     const page=f.closest('.page'),e=flow(g.endContainer),same=e&&e.closest('.page').dataset.c===page.dataset.c;let a=len(f,g.startContainer,g.startOffset),b=same?len(e,g.endContainer,g.endOffset):Pen.span(page)[1];
     const all=f.textContent;while(a<b&&/\s/.test(all[a]))a++;while(b>a&&/\s/.test(all[b-1]))b--;if(b<=a)return null;
     // Whole words, the way a hand would do it.
-    const L=/[\p{L}\p{N}]/u;while(a>0&&L.test(all[a])&&L.test(all[a-1]))a--;while(b<all.length&&L.test(all[b-1])&&L.test(all[b]))b++;while(b<all.length&&/[.,;:!?”’")]/.test(all[b]))b++;
+    // A title and the first line touch in the text, so a word never reaches out of its own paragraph.
+    const cell=i=>{const n=range(f,i,i+1)?.startContainer,p=n&&n.parentElement.closest('p,h2,h4,span');if(!p||!f.contains(p))return[0,all.length];const z=len(f,p,0);return[z,z+p.textContent.length]},lo=cell(a)[0],hi=cell(b-1)[1];
+    const L=/[\p{L}\p{N}]/u;while(a>lo&&L.test(all[a])&&L.test(all[a-1]))a--;while(b<hi&&L.test(all[b-1])&&L.test(all[b]))b++;while(b<hi&&/[.,;:!?”’")]/.test(all[b]))b++;
     const r=range(f,a,b);return{c:+page.dataset.c,a,b,t:(r?r.cloneContents():0)?words_(r):all.slice(a,b)};
   },
+  spotStart:(f,p)=>{const r=document.createRange();r.setStart(f,0);r.setEnd(p,0);return r.toString().length},
   over:s=>pens.find(x=>x.k==='h'&&x.c===s.c&&x.a<=s.a&&x.b>=s.b)||pens.find(x=>x.k==='h'&&x.c===s.c&&x.a<s.b&&x.b>s.a),
   ink(s,p,dry){
     const old=Pen.over(s);if(old&&old.a<=s.a&&old.b>=s.b){old.p=p;lastInk=p;fresh=dry?null:old;Pen.save();fresh=null;Pen.hear(p);return old}
@@ -44,6 +47,8 @@ const Pen={
         for(const r of g.getClientRects()){if(r.width<1||r.right<w.left||r.left>w.right)continue;const m=r.top+r.height/2,q=L.find(q=>Math.abs(q.m-m)<G.lh*.45);if(q){q.l=Math.min(q.l,r.left);q.r=Math.max(q.r,r.right)}else L.push({m,l:r.left,r:r.right})}
         // A big first letter stands beside its lines, so their ink starts under it.
         const z=L[0],by=z&&f.querySelector('p.cap')&&z.r-z.l<G.lh*2?L.filter(q=>q!==z&&q.l>=z.r-6&&q.l-z.r<G.lh*.6):[];if(by.length){L.shift();by.forEach(q=>q.l=z.l)}
+        // Safari counts the big letter to its middle line, so the lines beside it reach as far.
+        const cap=f.querySelector('p.cap'),top=cap&&cap.getClientRects()[0]?.top,side=cap?L.filter(q=>q.m>top&&q.m<top+G.lh*3):[],far=Math.min(...side.map(q=>q.l)),gap=Math.max(...side.map(q=>q.l))-far;if(side.length>1&&gap>8&&gap<G.lh*3&&Pen.spotStart(f,cap)>=x.a)side.forEach(q=>q.l=far);
         L.forEach((q,j)=>i.push(`<i class="p-${x.p}${x===fresh?' new':''}" data-pen="${pens.indexOf(x)}" style="left:${(q.l-w.left-2).toFixed(1)}px;top:${(q.m-w.top-G.fs*.66).toFixed(1)}px;width:${(q.r-q.l+4).toFixed(1)}px;height:${(G.fs*1.3).toFixed(1)}px;--j:${j}"></i>`));
         if(x.n&&x.a>=from_&&L[0])s.push(`<button class="slip p-${x.p}" data-pen="${pens.indexOf(x)}" aria-label="Your note" style="top:${(L[0].m-P.top-13).toFixed(1)}px"></button>`);
       }
@@ -59,23 +64,26 @@ const Pen={
   },
   // The row of inks and what else you can do with these words.
   tools(s,close_){
-    const box=el('div','tools'),row=el('div','inks'),more=el('div','more');let x=Pen.over(s);
+    // On a phone the pens below are the only place for colours.
+    const box=el('div','tools'),few=!close_||B.classList.contains('hand'),row=el('div','inks'),more=el('div','more');let x=Pen.over(s);
     const paint=()=>{x=Pen.over(s);row.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',!!x&&x.p===b.dataset.p));off.hidden=!x};
     for(const[p,name]of INKS){const b=el('button','p-'+p);b.dataset.p=p;b.title=name;b.setAttribute('aria-label',name);b.append(el('i'));b.onclick=()=>{if(x&&x.p===p)Pen.drop(x);else Pen.ink(s,p);if(close_)shut();else paint()};row.append(b)}
     const add=(t,f)=>{const b=el('button','',t);b.onclick=f;more.append(b);return b};
-    add(x?.n?'Your note':'Note',()=>Pen.note(x||Pen.ink(s,lastInk==='u'?'y':lastInk)));add('Copy',e=>{Host.call('copy',{text:(x?x.t:s.t)});e.target.textContent='Copied'});if((x?x.t:s.t).length<=420)add('Picture',()=>Pen.picture(x?x.t:s.t));
-    const off=add('Remove',()=>{Pen.drop(x);shut()});box.append(row,more);paint();return box;
+    add(x?.n?'Your note':'Note',()=>x?Pen.note(x):Pen.note(Pen.ink(s,'u'),null,true));add('Copy',e=>{Host.call('copy',{text:(x?x.t:s.t)});e.target.textContent='Copied'});if((x?x.t:s.t).length<=420)add('Picture',()=>Pen.picture(x?x.t:s.t));
+    const off=add('Remove',()=>{Pen.drop(x);shut()});off.className='off_';if(!few)box.append(row);box.append(more);paint();return box;
   },
   // You dragged over some words.
   pick(g){
-    const s=Pen.spot(g);if(!s)return;const rs=[...g.getClientRects()].filter(r=>r.width>1&&r.left>=0&&r.right<=innerWidth),r=rs[rs.length-1]||g.getBoundingClientRect(),c=$('#card'),ask=g.cloneRange();
-    c.replaceChildren(Pen.tools(s,true));if(s.t.length<=400){const b=el('button','ask','What does this mean?');b.onclick=()=>{shut();explain(ask)};c.append(b)}c.className='pick';c.hidden=false;put(c,r);pop(c);
+    const s=Pen.spot(g);if(!s)return;shut();picked=s;B.classList.add('picked');if(window.Highlight&&B.classList.contains('hand')){const f=g.startContainer.parentElement?.closest('.flow'),r=f&&range(f,s.a,s.b);CSS.highlights.set('now',new Highlight(r||g.cloneRange()))}const rs=[...g.getClientRects()].filter(r=>r.width>1&&r.left>=0&&r.right<=innerWidth),r=rs[rs.length-1]||g.getBoundingClientRect(),c=$('#card'),ask=g.cloneRange();
+    c.replaceChildren(Pen.tools(s,true));if(s.t.length<=400){const b=el('button','ask',B.classList.contains('hand')?'What is this?':'What does this mean?');b.onclick=()=>{shut();explain(ask)};B.classList.contains('hand')?c.prepend(b):c.append(b)}c.className='pick';c.hidden=false;put(c,r);pop(c);
   },
-  note(x,r){
+  // The pen you touch paints the words you picked, once, in that colour.
+  paint(t){const s=picked,x=Pen.over(s);getSelection().removeAllRanges();shut();if(t==='rub'){if(x)Pen.drop(x)}else Pen.ink(s,t)},
+  note(x,r,made){
     if(!r){const i=[...document.querySelectorAll('#book>.page .ink')].flatMap(k=>[...k.children]).find(i=>i.getBoundingClientRect().width&&i.className.includes('p-'+x.p));const b=$('#card').getBoundingClientRect();r=b.width?{left:b.left,width:b.width,top:b.top,bottom:b.top-10}:i?.getBoundingClientRect()}
     shut();const c=$('#card'),q=el('blockquote','',x.t.length>150?x.t.slice(0,148)+'…':x.t),t=el('textarea'),row=el('div','more'),ok=el('button','','Done'),off=el('button','','Remove note');t.value=x.n||'';t.placeholder='Write in the margin';t.maxLength=2000;t.rows=3;t.setAttribute('aria-label','Your note');
     ok.onclick=()=>shut();off.onclick=()=>{t.value='';shut()};row.append(ok);if(x.n)row.append(off);c.className='note';c.replaceChildren(q,t,row);c.hidden=false;put(c,r||{left:innerWidth/2,width:0,top:200,bottom:200});pop(c);t.focus({preventScroll:true});
-    done_=()=>{const n=t.value.trim();if(n!==(x.n||'')){x.n=n;Pen.save()}};
+    done_=()=>{const n=t.value.trim();if(made&&!n)Pen.drop(x);else if(n!==(x.n||'')){x.n=n;Pen.save()}};
   },
   // A line you love, as a picture in the place where you read it.
   async picture(t){
@@ -94,7 +102,7 @@ const Pen={
     // Strokes made close together are one drawing.
     for(const x of pens.filter(x=>x.k==='d').sort((a,b)=>a.c-b.c||a.a-b.a)){const l=art[art.length-1];if(l&&l.c===x.c&&x.a-l.z<500){l.z=x.a}else art.push({...x,z:x.a})}const n=ink.length+rib.length+saved.length+art.length;
     panel('Your notes',p=>{
-      if(!n){p.append(el('p','','Take a marker or the pen from the edge of the desk, or drag over a line to write a note. Click a word to see what it means. Click the top corner of a page to leave a ribbon. It all collects here.'));return}
+      if(!n){p.append(el('p','','Pick some words, then touch a marker to paint them. Or take the pen and draw. Tap a word to see what it means. Tap the top corner of a page to leave a ribbon. It all collects here.'));return}
       const sec=(t,items,one)=>{if(!items.length)return;p.append(el('h3','',t));const l=el('div','list');for(const x of items){const b=el('button');one(b,x);l.append(b)}p.append(l)},go=x=>{shut();goTo(x.c,x.a)};
       sec('Ribbons',rib,(b,x)=>{b.append(el('span','rib'),(x.t||'').slice(0,64)+'…');if(book.chapters[x.c]?.t)b.append(el('small','',book.chapters[x.c].t));b.onclick=()=>go(x)});
       sec('Highlights',ink,(b,x)=>{const m=el('span','hl p-'+x.p,x.t.length>180?x.t.slice(0,178)+'…':x.t);b.append(m);if(x.n)b.append(el('em','',x.n));b.onclick=()=>go(x)});

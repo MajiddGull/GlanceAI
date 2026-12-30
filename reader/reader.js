@@ -12,7 +12,7 @@ let G={};
 function measure(){
   const W=innerWidth,H=innerHeight;two=W>=940;B.classList.toggle('one',!two);
   const hand=W<600;B.classList.toggle('hand',hand);   // a phone: the page fills the screen
-  const ph=Math.round(hand?H-122:Math.min(H-(H<620?74:96),900)),pw=Math.floor(hand?W-20:Math.min(two?(W-96)/2:W-72,ph*.72)),top=hand?54:Math.round(Math.max(56,(H-ph)/2+8));
+  const ph=Math.round(hand?H-146:Math.min(H-(H<620?74:96),900)),pw=Math.floor(hand?W-20:Math.min(two?(W-96)/2:W-72,ph*.72)),top=hand?62:Math.round(Math.max(56,(H-ph)/2+8));
   const k=+getComputedStyle(B).getPropertyValue('--k')||1,fs=Math.round(prefs.size*Math.min(1,.82+pw/3200)*k*2)/2,lh=Math.round(fs*1.56/ (k>1.05?1.03:1)),mo=hand?25:Math.round(pw*.105),mi=hand?25:Math.round(pw*.12),mt=Math.round(ph*(hand?.05:.075)),mb=Math.round(ph*(hand?.07:.095)),tw=pw-mo-mi,th=Math.floor((ph-mt-mb)/lh)*lh;
   G={pw,ph,tw,th,lh,fs};for(const[n,v]of Object.entries({pw,ph,bw:two?pw*2:pw,top,tw,th,lh,fs,mo,mt,mb}))root.setProperty('--'+n,v+'px');
 }
@@ -168,9 +168,15 @@ function explain(g){
   if(word.length>400){m.replaceChildren(el('p','','That’s a long piece. Pick a word or one sentence.'));return}
   Friend.think();Host.call('explain',{job:my,word,sentence:sentence(full,a,b).slice(0,700),around:full.slice(Math.max(0,a-420),b+420),id:entry.id,title:book.title,author:book.author||'',page:null});
 }
-function put(c,r){const w=c.offsetWidth,h=c.offsetHeight,x=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12)),below=r.bottom+10+Math.max(c.querySelector('.wait')?h+96:h,190)<innerHeight-10;c.style.left=x+'px';c.style.top=below?r.bottom+10+'px':'';c.style.bottom=below?'':innerHeight-r.top+10+'px';c.style.setProperty('--ox',r.left+r.width/2-x+'px');c.style.setProperty('--oy',below?'0px':'100%')}
+// On a phone the meaning lies at the edge of the page that is further from the word.
+function dock(c,r){const H=innerHeight,top=parseFloat(getComputedStyle($('#book')).top),note=c.className==='note',low=!note&&(r.top+r.bottom)/2<H/2;c.style.left='';c.style.top=low?'':top+6+'px';c.style.bottom=low?'88px':'';c.style.maxHeight=note?'':Math.max(170,low?H-88-r.bottom-12:r.top-top-18)+'px';c.style.setProperty('--ox','50%');c.style.setProperty('--oy',low?'100%':'0px')}
+function put(c,r){c.style.maxHeight='';if(B.classList.contains('hand')){
+  if(c.className!=='pick')return dock(c,r);
+  // The iPhone puts its own menu by the words, so these wait right above the pens.
+  const top=parseFloat(getComputedStyle($('#book')).top),low=r.bottom>innerHeight-150;c.style.left='';c.style.top=low?top+10+'px':'';c.style.bottom=low?'':'92px';return}
+  const w=c.offsetWidth,h=c.offsetHeight,x=Math.max(12,Math.min(r.left+r.width/2-w/2,innerWidth-w-12)),below=r.bottom+10+Math.max(c.querySelector('.wait')?h+96:h,190)<innerHeight-10;c.style.left=x+'px';c.style.top=below?r.bottom+10+'px':'';c.style.bottom=below?'':innerHeight-r.top+10+'px';c.style.setProperty('--ox',r.left+r.width/2-x+'px');c.style.setProperty('--oy',below?'0px':'100%')}
 // The card grows with the answer. It stays on the screen, and off the word when there is room.
-function settle(c){const q=c.getBoundingClientRect(),r=lit&&lit.getBoundingClientRect(),h=c.offsetHeight,H=innerHeight-10;if(q.bottom<=H+1&&q.top>=9)return;c.style.bottom='';const up=r?r.top-10-h:0;c.style.top=(up>=10?up:Math.max(10,H-h))+'px'}
+function settle(c){if(B.classList.contains('hand'))return;const q=c.getBoundingClientRect(),r=lit&&lit.getBoundingClientRect(),h=c.offsetHeight,H=innerHeight-10;if(q.bottom<=H+1&&q.top>=9)return;c.style.bottom='';const up=r?r.top-10-h:0;c.style.top=(up>=10?up:Math.max(10,H-h))+'px'}
 // The app sends the answer piece by piece: {job, text, done, error, action, saved}
 function answer(a){
   if(a.job!==job||$('#card').hidden)return;const m=$('#card .mean');if(!m)return;
@@ -181,12 +187,12 @@ function answer(a){
   if(a.done)Friend.found();
   if(a.done&&a.saved){saved=saved.filter(w=>w.w.toLowerCase()!==a.saved.w.toLowerCase()||w.s!==a.saved.s);saved.unshift(a.saved);marks()}
 }
-// Words you saved keep a faint yellow in the book.
+// Words you looked up keep a thin dotted line in the book.
 function marks(){
   if(!book)return;for(const p of(two?[wins().l,wins().r]:[wins().r]))if(p.querySelector('.win'))Pen.draw(p,!busy||busy===true);
   if(!window.Highlight||!book)return;const h=new Highlight;for(const page of(two?[wins().l,wins().r]:[wins().r])){if(page.dataset.c==='')continue;const f=page.querySelector('.flow'),t=f.textContent;for(const w of saved){if(!w.s)continue;const i=t.indexOf(w.s);if(i<0)continue;const j=t.slice(i,i+w.s.length+2).toLowerCase().indexOf(w.w.toLowerCase());if(j<0)continue;const g=range(f,i+j,i+j+w.w.length);if(g)h.add(g)}}CSS.highlights.set('mine',h);
 }
-function shut(){job++;if(done_){const f=done_;done_=null;f()}$('#card').hidden=true;CSS.highlights?.delete('now');lit=null;if(!$('#panel').hidden){$('#panel').hidden=true;document.querySelectorAll('#bar [aria-expanded]').forEach(b=>b.removeAttribute('aria-expanded'))}}
+function shut(){job++;picked=null;B.classList.remove('picked');if(done_){const f=done_;done_=null;f()}$('#card').hidden=true;CSS.highlights?.delete('now');lit=null;if(!$('#panel').hidden){$('#panel').hidden=true;document.querySelectorAll('#bar [aria-expanded]').forEach(b=>b.removeAttribute('aria-expanded'))}}
 
 // ---------- Panels ----------
 // Browsers stop moving things when the window is covered. A book must still open, so the move jumps to its end instead of waiting.
@@ -221,7 +227,7 @@ function add(o={}){
   B.classList.toggle('win',!!o.win);seen(true);const a=$('#add'),f=el('form'),d=el('label','drop'),i=el('input'),t=el('textarea'),n=el('input'),err=el('p','err'),go=el('button','go','Make it a book'),no=el('button','no','Cancel'),ends=el('div','ends');
   i.type='file';i.accept='.epub,.pdf,.txt,application/pdf,application/epub+zip,text/plain';d.append(i,el('div','','Drop a book here, or click to choose'));d.lastChild.append(el('small','','EPUB, PDF or text file'));t.placeholder='Or paste a poem, a story or an article';n.type='text';n.placeholder='Its name';n.hidden=true;go.hidden=true;go.type='submit';no.type='button';ends.append(go,no);err.setAttribute('role','alert');
   t.oninput=()=>n.hidden=go.hidden=t.value.trim().length<20;f.append(el('h2','','Add a book'),el('p','','It stays on this computer. When you click a word, only that word and the lines around it are sent to get its meaning.'),d,t,n,err,ends);a.replaceChildren(f);a.hidden=false;
-  const work=async make=>{err.textContent='';d.lastChild.replaceChildren('Making your book…',el('small','',' '));f.inert=true;try{const b=await make(s=>d.lastChild.lastChild.textContent=s),cover=b.cover;delete b.cover;const e=await Host.call('store',{entry:{id:b.id,title:b.title,author:b.author,words:b.words,ch:0,at:0,read:0,when:Date.now()},book:JSON.stringify(b),cover});from=null;a.hidden=true;await open({entry:e,prefs,win:o.win,words:[]})}catch(e){f.inert=false;d.lastChild.replaceChildren('Drop a book here, or click to choose',el('small','','EPUB, PDF or text file'));err.textContent=e.say||'This file didn’t open. Try an EPUB, or paste the text.'}};
+  const work=async make=>{err.textContent='';d.lastChild.replaceChildren('Making your book…',el('small','',' '));f.inert=true;try{const b=await make(s=>d.lastChild.lastChild.textContent=s),cover=b.cover;delete b.cover;const e=await Host.call('store',{entry:{id:b.id,title:b.title,author:b.author,words:b.words,ch:0,at:0,read:0,when:Date.now()},book:JSON.stringify(b),cover});if(e.limit)throw{say:e.limit};from=null;a.hidden=true;await open({entry:e,prefs,win:o.win,words:[]})}catch(e){f.inert=false;d.lastChild.replaceChildren('Drop a book here, or click to choose',el('small','','EPUB, PDF or text file'));err.textContent=e.say||'This file didn’t open. Try an EPUB, or paste the text.'}};
   i.onchange=()=>i.files[0]&&work(s=>Import.file(i.files[0],s));f.onsubmit=e=>{e.preventDefault();work(()=>Import.text(t.value.slice(0,3e6),n.value.trim()))};no.onclick=()=>{a.hidden=true;seen(!!book);if(!book)Host.call('closed',{})};
   a.take=file=>work(s=>Import.file(file,s));if(!calm.matches){a.animate([{opacity:0},{opacity:1}],{duration:180});f.animate([{transform:'translateY(26px) rotate(-.6deg)'},{transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.9,.25,1)'})}
   if(o.blob)a.take(o.blob);if(o.url)fetch(o.url).then(r=>r.blob()).then(b=>a.take(new File([b],o.name)));

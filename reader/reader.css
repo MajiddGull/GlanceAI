@@ -67,8 +67,8 @@ body.one .block.r{left:0}
 body[data-place=candle] .flow h2,body[data-place=garden] .flow h2{font-style:italic;font-size:1.85em}body[data-place=library] .flow h2{font-size:1.95em}
 .flow p.f.cap::first-letter{-webkit-initial-letter:3;initial-letter:3;font-family:var(--head),Georgia,serif;font-weight:400;color:var(--accent);margin-right:.13em}
 .foot{position:absolute;bottom:calc(var(--mb)*.42);left:var(--mo);right:var(--mo);font:400 12.5px/1.2 var(--text),Georgia,serif;color:var(--soft);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;z-index:1}
-::highlight(live){background-color:var(--live)}::highlight(mine){background-color:color-mix(in srgb,var(--mark) 55%,transparent)}::highlight(now){background-color:var(--mark)}
-::selection{background:var(--mark)}
+::highlight(live){background-color:var(--live)}::highlight(mine){background-color:transparent;text-decoration:underline dotted 1.5px var(--soft)}::highlight(now){background-color:color-mix(in srgb,var(--accent) 24%,transparent)}
+::selection{background:color-mix(in srgb,var(--accent) 26%,transparent)}
 
 .leaf,.lid{position:absolute;top:0;right:0;width:var(--pw);height:var(--ph);z-index:3}
 .lid{transform-origin:left center;transform-style:preserve-3d}.lid>*{backface-visibility:hidden;-webkit-backface-visibility:hidden}.lid>*,.leaf>*{left:0!important;right:auto!important}.lid .back{transform:rotateY(180deg)}
@@ -98,10 +98,10 @@ body.first #prev{visibility:hidden}
 .row div{display:flex;gap:6px}.row div button{width:40px;height:34px;border-radius:9px;background:var(--chov)}.row div button:hover{background:var(--chov)}.row button.sw{width:auto;padding:0 14px}
 .list{margin:12px -10px -8px}.list button{display:block;width:100%;text-align:left;padding:9px 10px;border-radius:9px;font-size:15px;line-height:1.35}
 .list button:hover{background:var(--chov)}.list small{display:block;font-size:13px;color:var(--csoft);margin-top:1px}.list [aria-current]{background:var(--chov)}
-.list mark{background:linear-gradient(transparent 52%,var(--iy) 52%);color:inherit}
+.list mark{background:none;color:inherit;border-bottom:1.5px dotted var(--csoft)}
 
 #card{position:fixed;width:340px;max-width:calc(100vw - 24px);background:var(--card);color:var(--cink);border-radius:14px;padding:18px 20px 19px;box-shadow:0 1px 3px rgba(20,12,4,.3),0 18px 48px rgba(20,12,4,.42);z-index:7;transform-origin:var(--ox) var(--oy);max-height:70vh;overflow:auto;-webkit-user-select:text;user-select:text}
-#card h3{font:400 21px/1.25 Young,serif;margin:0 0 8px}#card h3 span{background:linear-gradient(transparent 58%,var(--iy) 58%,var(--iy) 94%,transparent 94%)}
+#card h3{font:400 21px/1.25 Young,serif;margin:0 0 8px}
 #card p{margin:0;font-size:16px;line-height:1.5}#card h4{font:500 13px/1.3 Literata,serif;color:var(--csoft);margin:13px 0 3px;padding-top:12px;border-top:1px solid var(--cline)}
 #card .go,#add .go{margin-top:14px;height:38px;padding:0 18px;border-radius:10px;background:var(--cgo);color:var(--cgot);font-size:15px}
 .wait{display:block;height:11px;border-radius:4px;background:var(--chov);margin:7px 0;animation:w 1s ease-in-out infinite alternate}.wait+.wait{width:64%}@keyframes w{to{opacity:.45}}
@@ -129,7 +129,7 @@ body[data-place=sea]{--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 .inks{display:flex;gap:6px}.inks button{width:38px;height:34px;border-radius:9px;display:grid;place-items:center}.inks button:hover{background:var(--chov)}.inks i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--cink) 30%,transparent)}.inks .p-u i{border-radius:0;height:17px;background:none;box-shadow:none;border-bottom:2.5px solid var(--cink);display:grid;place-items:center;font:italic 400 17px/17px Literata,serif}.inks .p-u i::before{content:"a"}.inks [aria-pressed=true]{background:var(--chov);box-shadow:inset 0 0 0 1.5px var(--cink)}
 .more{display:flex;gap:2px;margin:8px -8px 0;font-size:14.5px}.more button{height:32px;padding:0 9px;border-radius:8px}.more button:hover{background:var(--chov)}
 #card.pick{width:auto;padding:14px 16px}#card .ask{display:block;width:100%;height:38px;margin-top:10px;border-radius:10px;background:var(--cgo);color:var(--cgot);font-size:15px}#card .ask:hover{filter:brightness(1.12)}
-#card.note{width:320px}#card blockquote{margin:0 0 10px;padding-left:10px;border-left:3px solid var(--iy);font-size:14px;line-height:1.45;color:var(--csoft)}#card textarea{width:100%;border:0;padding:4px 2px;background:repeating-linear-gradient(transparent 0 29px,var(--cline) 29px 30px);font:500 24px/30px Hand,cursive;color:var(--cink);resize:none;display:block;-webkit-user-select:text;user-select:text}#card textarea::placeholder{color:var(--csoft)}
+#card.note{width:320px}#card blockquote{margin:0 0 10px;padding-left:10px;border-left:3px solid var(--accent);font-size:14px;line-height:1.45;color:var(--csoft)}#card textarea{width:100%;border:0;padding:4px 2px;background:repeating-linear-gradient(transparent 0 29px,var(--cline) 29px 30px);font:500 24px/30px Hand,cursive;color:var(--cink);resize:none;display:block;-webkit-user-select:text;user-select:text}#card textarea::placeholder{color:var(--csoft)}
 #card .mynote{font:500 23px/27px Hand,cursive;margin-top:12px;white-space:pre-wrap}
 #panel h3{font:500 14px/1.3 Literata,serif;color:var(--csoft);margin:20px 0 0}#panel h3+.list{margin-top:5px;margin-bottom:0}.list em{display:block;font:500 21px/25px Hand,cursive;margin-top:4px;white-space:pre-wrap}.hl{background:var(--c);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:1px 3px;border-radius:3px}.hl.p-u{background:none;text-decoration:underline 2px}
 .rib{display:inline-block;width:9px;height:16px;margin-right:8px;vertical-align:-2px;background:#A8322A;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
@@ -138,7 +138,7 @@ body[data-place=sea]{--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.o
 /* Pictures printed in the book */
 .flow p.pic{text-indent:0;text-align:center;margin:calc(var(--lh)/2) 0;break-inside:avoid}.flow p.pic+p{text-indent:0}.flow img{display:inline-block;vertical-align:middle;max-width:100%;height:auto;border-radius:2px;mix-blend-mode:multiply}body[data-place=candle] .flow img{mix-blend-mode:normal;filter:brightness(.82) sepia(.25)}
 /* A phone */
-body.hand #panel{right:10px;left:10px;top:54px;width:auto;max-width:none;max-height:calc(100% - 70px)}body.hand #card{max-height:60vh}body.hand .inks button{width:44px;height:42px}body.hand .more button{height:40px}body.hand #add form{padding:24px 20px;border-radius:16px}
+body.hand #add form{padding:24px 20px;border-radius:16px}
 #card textarea:focus-visible{outline:none}#panel input[type=search]:focus-visible{outline:none;border-color:var(--cink)}#panel input::-webkit-search-cancel-button{-webkit-appearance:none}
 body:has(#add:not([hidden])) #corner{display:none}
 
@@ -152,7 +152,7 @@ body[data-place=garden]{--rib:#A8476A;--ribl:#D07E9B;--ribd:#752645}body[data-pl
 #life{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1s}body.here #life{opacity:1}
 #desk{pointer-events:none}#book{pointer-events:auto}
 /* Index tabs, tucked in behind the pages */
-#bar{position:fixed;top:calc(var(--top) - 34px);left:max(calc(50% - var(--bw)/2 + 14px),88px);right:calc(50% - var(--bw)/2 + 74px);height:46px;display:flex;align-items:flex-end;gap:3px;opacity:0}body.win #bar{left:calc(50% - var(--bw)/2 + 14px)}#bar span{flex:1}
+#bar{position:fixed;top:calc(var(--top) - 34px);left:max(calc(50% - var(--bw)/2 + 14px),88px);right:calc(50% - var(--bw)/2 + 74px);height:46px;display:flex;align-items:flex-end;gap:3px;opacity:0}body.win #bar{left:calc(50% - var(--bw)/2 + 14px)}#bar>span{flex:1}#bar b{font-weight:inherit}#bar .ic{display:none}
 #bar button{height:46px;padding:0 15px 13px;border-radius:9px 9px 0 0;font-size:14.500px;background:linear-gradient(rgba(255,255,255,.22),transparent 40%),var(--tab);color:var(--tabi);box-shadow:0 -1px 0 rgba(255,255,255,.3) inset,0 1px 0 rgba(255,255,255,.35) inset,0 -2px 7px rgba(20,12,4,.28);transform:translateY(5px);transition:transform .22s cubic-bezier(.2,.9,.3,1.3);display:flex;align-items:center}
 #bar button:hover{transform:translateY(0)}#bar button[aria-expanded=true]{transform:translateY(-3px);background:var(--card);color:var(--cink)}#bar [data-do=close]{background:linear-gradient(rgba(255,255,255,.12),transparent 40%),var(--accent);color:var(--paper)}#bar [data-do=close]::before{content:"";width:8px;height:8px;border:solid;border-width:2px 0 0 2px;transform:rotate(-45deg);margin-right:8px}
 #bar [data-do=sound]{padding:0 12px 13px}#bar .no,#bar [aria-pressed=false] .on{display:none}#bar [aria-pressed=false] .no{display:block}
@@ -176,15 +176,39 @@ body[data-place=garden]{--rib:#A8476A;--ribl:#D07E9B;--ribd:#752645}body[data-pl
 #said{position:fixed;z-index:6;left:calc(50% + 34px);top:calc(var(--top) - 46px);pointer-events:none;margin:0;width:max-content;max-width:210px;padding:9px 13px;border-radius:13px 13px 13px 3px;background:var(--card);color:var(--cink);font-size:14px;line-height:1.35;box-shadow:0 3px 14px rgba(20,12,4,.4);opacity:0;visibility:hidden;transform:translateY(5px) scale(.94);transform-origin:0 100%;transition:.2s cubic-bezier(.2,.9,.3,1.3)}#said.on{opacity:1;visibility:visible;transform:none}
 .ga-pupil{transition:transform .12s}
 .switch{width:46px;height:27px;border-radius:14px;background:var(--cline);position:relative;transition:background .2s;flex:none}.switch i{position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:var(--cfield);box-shadow:0 1px 3px rgba(20,12,4,.4);transition:transform .22s cubic-bezier(.2,.9,.3,1.2)}.switch[aria-checked=true]{background:var(--cgo)}.switch[aria-checked=true] i{transform:translateX(19px);background:var(--cgot)}
-/* A phone: pens and page buttons share the edge below the book */
-body.hand #bar{left:14px;right:62px;gap:2px}body.hand #bar button{padding:0 10px 13px;font-size:13.500px}body.hand .turn{top:auto;height:62px;width:54px}body.hand .turn::before{width:42px;height:42px;margin-left:-21px;bottom:10px}body.hand .turn::after{bottom:26px}
-body.hand #tools{right:auto;left:54px;width:calc(100% - 108px);top:auto;bottom:0;height:54px;display:flex;justify-content:center}body.hand #tools>[data-tool]{width:38px;height:54px;flex:0 1 38px}body.hand #tools [data-tool] svg{left:50%;top:0;width:96px;height:29px;transform-origin:0 0;transform:translate(14px,8px) rotate(90deg)}body.hand #tools [data-tool]:hover svg{transform:translate(14px,8px) rotate(90deg)}body.hand #tools [aria-pressed=true] svg{transform:translate(14px,-10px) rotate(90deg)!important}
-body.hand #tools .wells,body.hand #tools .undo{position:absolute;bottom:68px;margin:0}body.hand #tools .wells{flex-direction:row;width:auto;padding:0 5px;right:0}body.hand #tools .wells button{width:40px;height:40px}body.hand #tools .undo{left:0;height:40px;padding:0 14px}
 body.one #friend{left:calc(50% - var(--bw)/2 - 40px);top:calc(var(--top) + var(--ph)*.42);transform:rotate(-20deg)}body.one #said{left:calc(50% - var(--bw)/2 + 26px);top:calc(var(--top) + var(--ph)*.42)}
-body.hand #friend{left:50px;width:46px;height:46px;top:calc(var(--top) - 34px);transform:none}body.hand #friend button{width:46px;height:46px}body.hand #bar [data-do=close]{width:36px;padding:0 0 13px;font-size:0;justify-content:center}body.hand #bar [data-do=close]::before{margin:0 0 0 4px}
 body.hand #said{left:56px;top:calc(var(--top) + 12px)}body.hand .ribbon{right:-17px}body.hand #corner{left:calc(50% + var(--bw)/2 - 35px)}.slip{z-index:1}body.flying #corner{visibility:hidden}
 #panel .tab{font-size:14.500px;height:38px;padding:0 16px;border-radius:10px;background:var(--chov);color:var(--cink)}#panel .tab.ink_{background:var(--cgo);color:var(--cgot)}
 body:has(#add:not([hidden])) :is(#tools,#friend,.turn){display:none}
 @media (prefers-reduced-motion:reduce){#place b{animation:none!important;opacity:.8!important}#bar button,.turn::before,.turn::after,#tools svg,.switch i{transition:none!important}}
 /* A slow computer: no soft shadow, no moving background */
 body.lite .leaf .flap{filter:none;opacity:.25!important}body.lite #life{display:none}body.lite #place b{animation:none!important}
+
+/* ---------- A phone, from the Figma design ---------- */
+/* Every button is a paper key that goes down under your finger. The pens stand in a stitched pocket. */
+body{--key:#FFF9EC;--keye:#C9B892;--keyi:#2B2117;--po:#33485A;--po2:#263848;--st:#93A7B5}
+body[data-place=candle]{--key:#5A432B;--keye:#2B1C10;--keyi:#F6E7CB;--po:#4A2F1C;--po2:#352012;--st:#A98455}
+body[data-place=garden]{--po:#6E8160;--po2:#566A4A;--st:#DCE5C8}body[data-place=library]{--key:#F3E3BC;--keye:#B0935A;--po:#5C2A20;--po2:#431C15;--st:#C99A6A}
+body[data-place=sea]{--po:#2F7C82;--po2:#205F65;--st:#B9DEDC}body[data-place=plain]{--po:#B79F74;--po2:#9C845A;--st:#F3E8CF}
+body.hand :is(#bar button,.more button,#card .ask,#card .go,#tools .undo),body.hand .turn::before{background:url(paper.webp) 0 0/170px,var(--key);background-blend-mode:var(--grain);color:var(--keyi);border-radius:13px;box-shadow:0 4px 0 var(--keye),0 7px 9px rgba(20,12,4,.32);transform:none;transition:transform .09s,box-shadow .09s;-webkit-tap-highlight-color:transparent}
+body.hand :is(#bar button,.more button,#card .ask,#card .go,#tools .undo):active,body.hand .turn:active::before,body.hand #bar button[aria-expanded=true]{transform:translateY(3px);box-shadow:0 1px 0 var(--keye),0 2px 4px rgba(20,12,4,.3)}
+body.hand #bar button[aria-expanded=true],body.hand #card :is(.ask,.go){background:#FFD84D;color:#2B2117}body.hand #card :is(.ask,.go){box-shadow:0 4px 0 #C99A1E,0 7px 9px rgba(20,12,4,.22)}
+body.hand #bar{left:12px;right:12px;top:8px;height:48px;gap:8px;align-items:flex-start}body.hand #bar button,body.hand #bar [data-do=sound]{width:44px;height:42px;padding:0;justify-content:center;flex:none}
+body.hand #bar b{display:none}body.hand #bar .ic{display:block}body.hand #bar span.ic{flex:none;font:400 18px/1 Young,serif}
+body.hand #bar [data-do=close]{font-size:0}body.hand #bar [data-do=close]::before{width:10px;height:10px;border-width:2.2px 0 0 2.2px;margin:0 0 0 4px}
+body.hand .turn{top:auto;bottom:0;width:64px;height:78px}body.hand .turn::before{left:9px;right:9px;bottom:20px;width:46px;height:44px;margin:0}body.hand #next::before{left:auto}
+body.hand .turn::after{bottom:36px;width:10px;height:10px;border-color:var(--keyi);border-width:2.2px 2.2px 0 0}body.hand #prev::after{left:29px;margin:0}body.hand #next::after{left:auto;right:29px;margin:0}
+body.hand #next:hover::after{transform:rotate(45deg)}body.hand #prev:hover::after{transform:rotate(-135deg)}body.hand .turn:hover::before{transform:none}body.hand .turn:active::after{translate:0 3px}
+body.hand #tools{right:64px;left:64px;width:auto;top:auto;bottom:0;height:80px;display:flex;justify-content:center;padding:0 8px}
+body.hand #tools::after{content:"";position:absolute;inset:auto 0 0;height:40px;border-radius:15px 15px 0 0;background:linear-gradient(90deg,var(--st) 58%,transparent 0) 10px 7px/11px 1.6px repeat-x content-box,url(paper.webp) 0 0/200px,linear-gradient(var(--po),var(--po2));background-blend-mode:normal,multiply,normal;box-shadow:0 -2px 7px rgba(20,12,4,.42),inset 0 1px 0 rgba(255,255,255,.2);pointer-events:none;padding:0 10px}
+body.hand #tools>[data-tool]{width:44px;height:80px;flex:0 1 44px}body.hand #tools [data-tool] svg{left:50%;top:0;width:96px;height:29px;transform-origin:0 0;transform:translate(14px,12px) rotate(90deg)}body.hand #tools [data-tool]:hover svg{transform:translate(14px,12px) rotate(90deg)}body.hand #tools [aria-pressed=true] svg{transform:translate(14px,-8px) rotate(90deg)!important}
+/* Words are picked: the markers come up to be touched. */
+body.hand.picked #tools .mk svg{transform:translate(14px,2px) rotate(90deg)!important}body.hand.picked #tools .mk{animation:up .34s cubic-bezier(.2,.9,.3,1.5) both}body.hand.picked #tools .mk:nth-child(2){animation-delay:.04s}body.hand.picked #tools .mk:nth-child(3){animation-delay:.08s}body.hand.picked #tools .mk:nth-child(4){animation-delay:.12s}@keyframes up{from{translate:0 9px}}
+body.hand #tools .wells,body.hand #tools .undo{position:absolute;bottom:92px;margin:0}body.hand #tools .wells{flex-direction:row;width:auto;padding:0 5px;right:0;border-radius:23px}body.hand #tools .wells button{width:44px;height:44px}body.hand #tools .wells i{width:20px;height:20px}body.hand #tools .undo{left:0;height:40px;padding:0 14px}
+body.hand #card{left:10px;right:10px;width:auto;max-width:none;border-radius:18px;padding:16px 20px 22px}body.hand #card h3{font-size:24px;margin-bottom:6px}body.hand #card p{font-size:17px}
+body.hand #card.pick{left:50%!important;right:auto;width:max-content;max-width:calc(100vw - 16px);translate:-50% 0;display:flex;gap:7px;padding:0;background:none;box-shadow:none;overflow:visible}body.hand.picked ::highlight(now){background-color:color-mix(in srgb,var(--accent) 15%,transparent)}body.hand #card.pick[hidden]{display:none}body.hand #card .ask{width:auto;height:42px;margin:0;padding:0 13px;font-size:15.5px;white-space:nowrap}
+body.hand .tools{border:0;padding:0;margin-top:14px}body.hand #card.pick .off_{display:none}body.hand #card.pick .more{flex-wrap:nowrap}body.hand .more{flex-wrap:wrap;gap:8px;margin:0;font-size:15.5px}body.hand .more button{height:42px;padding:0 13px}
+body.hand #panel{right:10px;left:10px;top:62px;width:auto;max-width:none;max-height:calc(100% - 150px)}
+body.hand #friend{left:66px;width:48px;height:48px;top:20px;transform:none}body.hand #friend button{width:48px;height:48px}
+@media (max-width:360px){body.hand #bar{gap:5px}body.hand #bar button,body.hand #bar [data-do=sound]{width:40px}body.hand #friend{display:none}body.hand #card.pick,body.hand #card.pick .more{gap:5px}body.hand #card .ask,body.hand .more button{padding:0 9px}body.hand #card.pick .more button:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){body.hand.picked #tools .mk{animation:none}}

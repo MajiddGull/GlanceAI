@@ -10,7 +10,7 @@ const Tools=(()=>{
   // The pointer becomes the tip you hold.
   const cursor=t=>{const v=n=>getComputedStyle(B).getPropertyValue(n).trim(),c=t==='pen'?v('--w'+wet):t==='rub'?'#F0A5A0':v('--i'+t),s=t==='rub'?`<rect x="3" y="7" width="22" height="16" rx="4" fill="${c}" stroke="#2B2117" stroke-width="1.6" transform="rotate(-24 14 15)"/>`:t==='pen'?`<path d="M2 30l5-13L21 3l8 8L15 25z" fill="#FFFBF2" stroke="#2B2117" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 30l5-13 8 8z" fill="${c}" stroke="#2B2117" stroke-width="1.2"/>`:`<path d="M3 29l3-10L20 4l9 9-14 14z" fill="#FFFBF2" stroke="#2B2117" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 29l3-10 9 8z" fill="${c}" stroke="#2B2117" stroke-width="1.2"/>`;
     return`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'>${s}</svg>`)}") ${t==='rub'?'13 15':'2 30'},crosshair`};
-  function take(t){tool=tool===t?null:t;shut();getSelection().removeAllRanges();B.classList.toggle('held',!!tool);root.setProperty('--tip',tool?cursor(tool):'auto');if(tool&&'ypgb'.includes(tool))root.setProperty('--live',`var(--i${tool})`);
+  function take(t){if(picked&&t!=='pen')return Pen.paint(t);tool=tool===t?null:t;shut();getSelection().removeAllRanges();B.classList.toggle('held',!!tool);root.setProperty('--tip',tool?cursor(tool):'auto');if(tool&&'ypgb'.includes(tool))root.setProperty('--live',`var(--i${tool})`);
     box().querySelectorAll('[data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===tool));box().querySelector('.wells').hidden=tool!=='pen';if(tool)Sound.one('mark2',.14,{rate:1.5,pan:.5});undoable()}
   function undoable(){const b=box()?.querySelector('.undo');if(b)b.hidden=!(tool&&Pen.past.length)}
 
