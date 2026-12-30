@@ -25,3 +25,4 @@
 @media print { nav, footer, .nextl, .top3 button, .deep, .related { display: none !important } .deed, .easy { box-shadow: none } }
 
 .first3 h2, .first3 p, .first3 .flags button { color: #2B2117 } main .easy p { margin: 0; color: #2B2117 } main .easy p.wait { color: #5A4D3E } main .easy dt { font: 800 16px/1.5 var(--ui); color: #2B2117 } main .easy dd { color: #43372A }
+main .easy p { white-space: pre-line }
