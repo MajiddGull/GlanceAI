@@ -1,4 +1,4 @@
-/* legalese-translator.html: Gerald in court. Uses read.css for the frame, the title and the entrances. */
+/* legalese-translator.html: Gerald in court. Uses scene.css for the frame, the title and the entrances. */
 .court-room .room.deep, .court-room .deep { background: #CDB48A }
 .court-room .deep { height: 540px }
 .court-room .back img { object-position: 100% 46% } .court-room .back::after { background: linear-gradient(90deg, rgba(255,244,214,.5) 24%, rgba(255,244,214,0) 50%) }
