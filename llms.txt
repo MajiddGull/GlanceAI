@@ -6,6 +6,7 @@
 - [Set up](https://readwithglance.app/install.html): how to install it
 - [Read](https://readwithglance.app/read.html): read your own PDF or text in the browser
 - [All pages](https://readwithglance.app/all.html): every free page in one place
+- [Read a contract in plain English](https://readwithglance.app/contract-in-plain-english.html): open a PDF, tap a line, read it in normal words
 - [All books](https://readwithglance.app/books.html): the full list
 
 ## Students
