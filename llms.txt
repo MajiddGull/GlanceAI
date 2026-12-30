@@ -4,7 +4,6 @@
 
 - [Home](https://readwithglance.app/): what the app does and what it costs
 - [Set up](https://readwithglance.app/install.html): how to install it
-- [Read your own book](https://readwithglance.app/read-your-book.html): open an EPUB, PDF or text as a book with turning pages, highlights, notes and a tap for any word
 - [Read](https://readwithglance.app/read.html): read your own PDF or text in the browser
 - [All books](https://readwithglance.app/books.html): the full list
 
@@ -12,6 +11,7 @@
 
 - [Exam command words: discuss, evaluate, examine explained](https://readwithglance.app/exam-command-words.html): What does “critically examine” want? Paste an exam question and see what to write. 22 command words in plain English, free to print.
 - [Legalese translator: legal jargon to plain English, free](https://readwithglance.app/legalese-translator.html): Paste a sentence from a case or contract and read it in plain English. Plus 20 Latin terms for law students, and one goose on trial.
+- [Case brief template you fill by highlighting, free](https://readwithglance.app/case-brief.html): Open a case or contract as a PDF. Mark facts, question, decision and reason in four colours, and your case brief fills itself. Laws and hard words collect too.
 
 ## Quizzes with friends
 
@@ -66,6 +66,7 @@
 
 ## Work, news and essays
 
+- [Read EPUB and PDF Books Online, Free | Glance](https://readwithglance.app/read-your-book.html): Open your own EPUB or PDF in a book you can turn, highlight and write in. Tap any word to see what it means. Your book stays in your browser. Free.
 - [Look Up Words in a PDF Without Losing Your Place | Glance](https://readwithglance.app/look-up-words-in-pdf.html): Open your PDF and tap any word to see what it means in that sentence. Four ways to look up words in a PDF on a phone, Mac or Windows, compared.
 - [Popup Dictionary for Windows and Mac, PDFs Too | Glance](https://readwithglance.app/popup-dictionary.html): A popup dictionary that works in your PDF reader, browser and Word, not only in Chrome. It gives the one meaning that fits your sentence. Try it here.
 - [Editorial Vocabulary: Paste It, Tap the Hard Words | Glance](https://readwithglance.app/editorial-vocabulary.html): Paste a newspaper editorial and the hard words are marked for you. Tap one to see what it means in that sentence. Free, for UPSC, CAT, CLAT and bank exams.

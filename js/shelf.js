@@ -43,6 +43,7 @@
     if (opened) return; opened = true; now = e; count(/^my-/.test(e.id) ? 'bring' : 'pdf'); var r = from && from.getBoundingClientRect(); history.pushState({ book: 1 }, '');
     Promise.all([get('shelf', e.id), get('words', e.id)]).then(function (x) { when(function () { frame.contentWindow.Reader.open({ entry: Object.assign({}, x[0] || e, { cover: new URL(picture(x[0] || e), location.href).href }), from: r ? { x: r.x, y: r.y, w: r.width, h: r.height } : null, prefs: prefs, words: x[1] || [], win: true, back: 'Close' }) }) });
   }
+  window.readBook = read;
   function add(file) { if (opened) return; opened = true; count('bring'); history.pushState({ book: 1 }, ''); when(function () { show(); frame.contentWindow.Reader.add({ win: true, blob: file }) }) }
   addEventListener('popstate', function () { if (opened && frame) { var R = frame.contentWindow.Reader; if (R.isOpen()) R.close(); else hide() } });
 
