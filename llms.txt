@@ -7,6 +7,11 @@
 - [Read](https://readwithglance.app/read.html): read your own PDF or text in the browser
 - [All books](https://readwithglance.app/books.html): the full list
 
+## Students
+
+- [Exam command words: discuss, evaluate, examine explained](https://readwithglance.app/exam-command-words.html): What does “critically examine” want? Paste an exam question and see what to write. 22 command words in plain English, free to print.
+- [Legalese translator: legal jargon to plain English, free](https://readwithglance.app/legalese-translator.html): Paste a sentence from a case or contract and read it in plain English. Plus 20 Latin terms for law students, and one goose on trial.
+
 ## Old words and famous lines
 
 - [Shakespeare Translator to Modern, Plain English | Glance](https://readwithglance.app/shakespeare-translator.html): Paste a line of Shakespeare and read it in plain modern English. Plus 24 famous lines from Hamlet, Macbeth and Romeo and Juliet, explained. Free.
