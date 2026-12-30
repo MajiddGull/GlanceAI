@@ -4,6 +4,7 @@
 
 - [Home](https://readwithglance.app/): what the app does and what it costs
 - [Set up](https://readwithglance.app/install.html): how to install it
+- [Read your own book](https://readwithglance.app/read-your-book.html): open an EPUB, PDF or text as a book with turning pages, highlights, notes and a tap for any word
 - [Read](https://readwithglance.app/read.html): read your own PDF or text in the browser
 - [All books](https://readwithglance.app/books.html): the full list
 

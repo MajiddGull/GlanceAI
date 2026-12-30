@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex"><title>Glance reader</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https://glance.local; script-src 'self' https://glance.local; style-src 'self' https://glance.local 'unsafe-inline'; img-src 'self' https://glance.local https://glance-books.local data: blob:; font-src 'self' https://glance.local data:; worker-src 'self' https://glance.local blob:; connect-src 'self' https://glance.local">
+<link rel="stylesheet" href="reader.css">
+</head>
+<body>
+<div id="place"><i></i><i></i></div>
+<div id="desk"><div id="book">
+  <div class="block l"></div><div class="block r"></div>
+  <section class="page l"></section><section class="page r"></section>
+  <div class="leaf" hidden><section class="page r front"></section><section class="page l back"></section></div>
+  <div class="lid" hidden><div class="front"><img alt=""></div><section class="page l back"></section></div>
+</div></div>
+<header id="bar"><button data-do="close"></button><span></span>
+  <button data-do="contents">Contents</button><button data-do="notes">Notes</button><button data-do="look">Look</button></header>
+<button id="corner" data-do="ribbon" title="Leave a ribbon here" aria-label="Leave a ribbon here"></button>
+<button id="prev" class="turn" aria-label="Page back"></button><button id="next" class="turn" aria-label="Next page"></button>
+<aside id="panel" hidden></aside>
+<div id="card" role="dialog" aria-label="Meaning" aria-live="polite" hidden></div>
+<div id="add" hidden></div>
+<script src="import.js"></script><script src="sound.js"></script><script src="pen.js"></script><script src="reader.js"></script>
+</body></html>
