@@ -1,0 +1,35 @@
+/* A place in three layers: the desk, the things on it, and the light in the air. Every thing is its own piece of paper. */
+.sc{position:absolute;inset:0;opacity:0;transition:opacity .7s;overflow:hidden}.sc.on{opacity:1}
+.sc .plate{position:absolute;inset:-24px;background:center/cover no-repeat;transform:translate3d(calc(var(--mx,0)*-5px),calc(var(--my,0)*-4px),0)}
+.sc .plate::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 90% at 50% 45%,transparent 50%,rgba(0,0,0,.3))}
+.prop{position:absolute;display:block;padding:0;border:0;background:none;width:calc(var(--w)*var(--u,1px));left:var(--l,auto);right:var(--r,auto);top:var(--t,auto);bottom:var(--b,auto);cursor:pointer;transform:translate3d(calc(var(--mx,0)*var(--d)*1px),calc(var(--my,0)*var(--d)*.8px),0) rotate(var(--a,0deg))}
+.prop>span{display:block;position:relative;transition:transform .35s cubic-bezier(.2,.9,.25,1.2),filter .35s;filter:drop-shadow(0 calc(var(--h,6)*1px) calc(var(--h,6)*1.1px) rgba(20,10,0,.5));transform-origin:var(--o,50% 60%)}
+.prop img{display:block;width:100%;pointer-events:none;-webkit-user-drag:none}
+.prop:hover>span,.prop:focus-visible>span{transform:translateY(-6px) scale(1.03);filter:drop-shadow(0 16px 16px rgba(20,10,0,.45))}.prop:active>span{transform:scale(.97)}.prop:focus-visible{outline:none}.prop:focus-visible img{outline:2px solid #F5D34A;outline-offset:6px;border-radius:12px}
+.prop.sea-w{width:calc(100% + 120px);left:-60px;cursor:default;pointer-events:none}.prop.sea-w>span{filter:drop-shadow(0 6px 7px rgba(60,40,10,.35))}.prop.sea-w img{height:calc(var(--w)*var(--u,1px));object-fit:fill}
+.hands{position:absolute;left:7%;top:33%;width:66%;aspect-ratio:1;overflow:visible}.hands line{stroke:#2B1B0E;stroke-linecap:round}.hands .arc{fill:none;stroke:#B5432F;stroke-width:9;stroke-dasharray:100 100;transform:rotate(-90deg);transform-origin:50% 50%;opacity:.85}.hands .arc.rest{stroke:#4F8A5B}
+.flame{position:absolute;left:42%;top:3%;width:17%;height:0;pointer-events:none}.flame svg{position:absolute;left:-50%;bottom:-3px;width:100%;overflow:visible;transform-origin:50% 100%}
+.halo{position:absolute;pointer-events:none;border-radius:50%;mix-blend-mode:screen;transition:opacity .5s}
+.candle .halo{left:-160%;top:-190%;width:420%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,186,92,.6),rgba(255,150,50,.2) 34%,transparent 66%)}
+.lamp .halo{left:-120%;top:-40%;width:340%;aspect-ratio:1;background:radial-gradient(circle,rgba(255,231,150,.5),rgba(255,215,120,.16) 36%,transparent 66%)}
+.unlit .halo,.unlit .flame{opacity:0}.sc.dim .plate{filter:brightness(.55)}.sc .plate{transition:filter .6s}.sc.dim .prop:not(.unlit)>span{filter:brightness(.6) drop-shadow(0 6px 7px rgba(0,0,0,.5))}
+.steam{position:absolute;left:34%;top:-26%;width:32%;pointer-events:none;overflow:visible}.steam path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0}.teapot .steam{left:76%;top:-40%}
+.drops{position:absolute;left:13%;top:7%;width:73%;height:81%;overflow:hidden;pointer-events:none}.drops i{position:absolute;width:3px;height:14px;border-radius:3px;background:#CFE3F0;opacity:.75}
+.star{position:absolute;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#FFE9A8);pointer-events:none}.bit{position:absolute;pointer-events:none;z-index:3}
+.fly{position:fixed;z-index:4;left:0;top:0;width:58px;pointer-events:none;perspective:300px}.fly b{display:block;position:relative;width:100%;aspect-ratio:308/231}.fly b i{position:absolute;inset:0;background:url(layers/butterfly.webp) 0 0/200% 100%;width:50%}.fly b i:last-child{left:50%;background-position:100% 0}
+body.noprops .prop:not(.sea-w),body.noprops .fly{display:none}
+#dimmer{position:fixed;inset:0;z-index:3;pointer-events:none;background:#1A0E04;opacity:var(--dim,0)}
+@media (prefers-reduced-motion:no-preference){
+.flame svg{animation:fl .9s ease-in-out infinite alternate}@keyframes fl{0%{transform:scale(1,1) skewX(0)}35%{transform:scale(.93,1.09) skewX(2.5deg)}70%{transform:scale(1.05,.94) skewX(-3deg)}100%{transform:scale(.96,1.06) skewX(1.5deg)}}
+.candle .halo{animation:ha 5.3s linear infinite}@keyframes ha{0%,100%{opacity:.78}9%{opacity:.98}17%{opacity:.68}38%{opacity:.8}52%{opacity:1}58%{opacity:.72}84%{opacity:.66}}
+.cat img{animation:br 3.8s ease-in-out infinite;transform-origin:55% 90%}@keyframes br{50%{transform:scale(1.022,1.035)}}
+.curtain img{animation:sw 9s ease-in-out infinite;transform-origin:0 0}@keyframes sw{50%{transform:skewY(1.6deg) scaleX(1.02)}}
+.quill img{animation:none}.roses img,.flowers img{animation:nod 7s ease-in-out infinite}@keyframes nod{50%{transform:rotate(1.4deg)}}
+.steam path{animation:st 4.2s ease-in-out infinite}.steam path:nth-child(2){animation-delay:1.5s}.steam path:nth-child(3){animation-delay:2.8s}@keyframes st{0%{opacity:0;transform:translateY(16px)}35%{opacity:.6}100%{opacity:0;transform:translateY(-26px)}}
+.drops i{animation:dr var(--s) linear var(--e) infinite}@keyframes dr{from{transform:translateY(-30px)}to{transform:translateY(260px)}}
+.sea-w.deep img{animation:wa 8s ease-in-out infinite}.sea-w.foam img{animation:wb 6.5s ease-in-out infinite}@keyframes wa{50%{transform:translate(-26px,5px)}}@keyframes wb{50%{transform:translate(30px,15px)}}
+.lamp .chain{animation:none}.fly b i:first-child{animation:fa .34s ease-in-out infinite alternate;transform-origin:100% 50%}.fly b i:last-child{animation:fb .34s ease-in-out infinite alternate;transform-origin:0 50%}@keyframes fa{to{transform:rotateY(62deg)}}@keyframes fb{to{transform:rotateY(-62deg)}}.fly.sit b i{animation-duration:1.7s}
+}
+@media (max-width:600px){.prop.far{display:none}}
+/* The arrows and the pens only catch the mouse where you see them, so the things under them can be pressed */
+body:not(.hand) .turn{pointer-events:none}body:not(.hand) .turn::before{pointer-events:auto}body:not(.hand) #tools{pointer-events:none}body:not(.hand) #tools>*{pointer-events:auto}

@@ -35,8 +35,7 @@ body[data-place=plain]{--paper:#FFFFFF;--ink:#2B2117;--soft:#6A5B45;--accent:#2B
 html,body{height:100%;margin:0;background:transparent;overflow:hidden;color:var(--ink);font-family:Literata,Georgia,serif;-webkit-user-select:none;user-select:none;cursor:default}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus{outline:none}:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
-#place,#place i{position:fixed;inset:0}#place{opacity:0}
-#place i{background:center/cover no-repeat;transition:opacity .7s;opacity:0}#place i.on{opacity:1}
+#place{position:fixed;inset:0;opacity:0}
 
 #desk{position:fixed;inset:0;perspective:2400px}
 #book{position:absolute;transform-style:preserve-3d;width:var(--bw);height:var(--ph);left:calc(50% - var(--bw)/2);top:var(--top)}
@@ -116,7 +115,7 @@ body.first #prev{visibility:hidden}
 #add textarea{height:96px;margin-top:16px}#add .ends{display:flex;gap:10px;align-items:center;margin-top:16px}#add .ends .go{margin:0}#add .no{height:38px;padding:0 14px;border-radius:10px;font-size:15px}#add .no:hover{background:var(--chov)}
 #add .err{color:var(--cerr);margin:12px 0 0}#add .err:empty{display:none}
 @media (max-height:640px){#add form{padding:22px 26px}#add label.drop{height:104px}}
-@media (prefers-reduced-motion:reduce){.wait{animation:none}#place i{transition:none}#life{display:none}}
+@media (prefers-reduced-motion:reduce){.wait{animation:none}#life{display:none}}
 /* A small paper-cut sign over each chapter */
 body{--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 38'%3E%3Cpath d='M32 3c6 10 10 15 10 21a10 10 0 0 1-20 0c0-6 4-11 10-21zM12 15c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11zM52 15c3 5 5 8 5 11a5 5 0 0 1-10 0c0-3 2-6 5-11z'/%3E%3C/svg%3E")}
 body[data-place=candle]{--orn:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 38'%3E%3Cpath d='M32 1c6 7 8 11 8 15a8 8 0 0 1-16 0c0-4 4-7 8-15zM28 27h8v11h-8zM4 31l18-2v2zM60 31l-18-2v2z'/%3E%3C/svg%3E")}
@@ -148,7 +147,7 @@ body{--card:#FFFBF2;--cink:#2B2117;--csoft:#6A5B45;--cline:#E2D6BC;--chov:#F3E8D
 body[data-place=candle]{--card:#382819;--cink:#F1E1C3;--csoft:#C6AD88;--cline:#594530;--chov:#4B3825;--cgo:#DDA44E;--cgot:#24180D;--cfield:#291C11;--cerr:#F2A08C;--shine:.045;--rib:#9C2F28;--ribl:#C65446;--ribd:#5E1712;--tab:#4A3724;--tabi:#F1E1C3;--wk:#F1E1C3;--wr:#F08A72;--wb:#86BEDA}
 body[data-place=garden]{--rib:#A8476A;--ribl:#D07E9B;--ribd:#752645}body[data-place=library]{--tab:#E4CF9F;--rib:#1F4D45;--ribl:#4B8377;--ribd:#0F302A}body[data-place=sea]{--rib:#17727A;--ribl:#54A6AC;--ribd:#0B4A50}
 .flow,.page{cursor:auto}.flow{cursor:text}body.edge .page{cursor:grab}body.held #book>.page,body.held .flow{cursor:var(--tip);-webkit-user-select:none;user-select:none;touch-action:none}
-#place{inset:-14px}#place b{position:absolute;inset:0;opacity:0}body[data-place=candle] #place b{background:radial-gradient(46% 60% at 90% 2%,rgba(255,176,74,.42),transparent 70%);animation:flick 5.3s linear infinite}@keyframes flick{0%,100%{opacity:.75}9%{opacity:.95}17%{opacity:.62}23%{opacity:.9}38%{opacity:.7}52%{opacity:1}58%{opacity:.68}71%{opacity:.88}84%{opacity:.6}}
+#place{inset:-14px}
 #life{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1s}body.here #life{opacity:1}
 #desk{pointer-events:none}#book{pointer-events:auto}
 /* Index tabs, tucked in behind the pages */
@@ -180,9 +179,9 @@ body.one #friend{left:calc(50% - var(--bw)/2 - 40px);top:calc(var(--top) + var(-
 body.hand #said{left:56px;top:calc(var(--top) + 12px)}body.hand .ribbon{right:-17px}body.hand #corner{left:calc(50% + var(--bw)/2 - 35px)}.slip{z-index:1}body.flying #corner{visibility:hidden}
 #panel .tab{font-size:14.500px;height:38px;padding:0 16px;border-radius:10px;background:var(--chov);color:var(--cink)}#panel .tab.ink_{background:var(--cgo);color:var(--cgot)}
 body:has(#add:not([hidden])) :is(#tools,#friend,.turn){display:none}
-@media (prefers-reduced-motion:reduce){#place b{animation:none!important;opacity:.8!important}#bar button,.turn::before,.turn::after,#tools svg,.switch i{transition:none!important}}
+@media (prefers-reduced-motion:reduce){#bar button,.turn::before,.turn::after,#tools svg,.switch i{transition:none!important}}
 /* A slow computer: no soft shadow, no moving background */
-body.lite .leaf .flap{filter:none;opacity:.25!important}body.lite #life{display:none}body.lite #place b{animation:none!important}
+body.lite .leaf .flap{filter:none;opacity:.25!important}body.lite #life{display:none}
 
 /* ---------- A phone, from the Figma design ---------- */
 /* Every button is a paper key that goes down under your finger. The pens stand in a stitched pocket. */
@@ -212,3 +211,15 @@ body.hand #panel{right:10px;left:10px;top:62px;width:auto;max-width:none;max-hei
 body.hand #friend{left:66px;width:48px;height:48px;top:20px;transform:none}body.hand #friend button{width:48px;height:48px}
 @media (max-width:360px){body.hand #bar{gap:5px}body.hand #bar button,body.hand #bar [data-do=sound]{width:40px}body.hand #friend{display:none}body.hand #card.pick,body.hand #card.pick .more{gap:5px}body.hand #card .ask,body.hand .more button{padding:0 9px}body.hand #card.pick .more button:nth-child(3){display:none}}
 @media (prefers-reduced-motion:reduce){body.hand.picked #tools .mk{animation:none}}
+
+/* Your own paper, whatever the place */
+body[data-tone=white]{--paper:#FFFFFF;--ink:#222222;--soft:#5E5E5E;--edge:#DDDDDD;--mark:#FFE07A}body[data-tone=cream]{--paper:#FBF3DF;--ink:#2B2117;--soft:#6A5B45;--edge:#E2D5B6;--mark:#FFE07A}body[data-tone=sepia]{--paper:#EBD8B4;--ink:#35250F;--soft:#69512F;--edge:#CDB684;--mark:#F2C24B}body[data-tone=night]{--paper:#23170D;--ink:#EFE0C2;--soft:#B9A37E;--edge:#46341F;--mark:#7A5714;--accent:#DDA44E;--iy:#96690F;--ip:#96404A;--ig:#5C7327;--ib:#2C6A80;--shade:0,0,0}
+body[data-place=candle]:is([data-tone=white],[data-tone=cream],[data-tone=sepia]){--accent:#8A4B12;--iy:#FFE58A;--ip:#FBC9CF;--ig:#CFE6B4;--ib:#BFDDEB}
+/* The timer in the bar */
+#bar [data-do=timer]{padding:0 11px 13px;gap:7px}#bar [data-do=timer] i{font-style:normal;font-variant-numeric:tabular-nums;font-size:14.5px}#bar [data-do=timer] i:empty{display:none}#bar .run{background:linear-gradient(rgba(255,255,255,.22),transparent 40%),#B5432F!important;color:#fff!important}#bar .run.rest{background:linear-gradient(rgba(255,255,255,.22),transparent 40%),#3E7449!important}
+/* What Glance offers */
+#panel .job{display:block;width:100%;text-align:left;padding:11px 12px;margin:6px 0 0;border-radius:10px;background:var(--chov)}#panel .job b{display:block;font-weight:600;font-size:15.5px}#panel .job small{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--csoft)}#panel .job:hover{outline:1.5px solid var(--csoft)}
+#panel .ends{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#panel .bigtime{font:400 46px/1.1 Young;font-variant-numeric:tabular-nums;margin:2px 0 6px;color:var(--cink)}#panel .quizword{font:400 26px/1.2 Young;color:var(--cink);margin:0 0 8px}#panel .ask_{font-size:16px;line-height:1.55;color:var(--cink)}#panel .ask_ mark{background:none;color:inherit;border-bottom:2px solid var(--cgo)}#panel .said_{margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--chov);color:var(--cink);font-size:16px;line-height:1.5}
+#panel select{height:34px;max-width:150px;padding:0 8px;border:1px solid var(--cline);border-radius:8px;background:var(--cfield);color:var(--cink);font:inherit;font-size:14px}#panel input[type=range]{width:150px;accent-color:var(--cgo)}
+#card h3 .hear{display:inline-grid;place-items:center;width:32px;height:32px;margin-left:6px;vertical-align:middle;border-radius:8px;color:var(--csoft)}#card h3 .hear:hover{background:var(--chov);color:var(--cink)}
+::highlight(voice){background:var(--mark)}#friend button{cursor:pointer}

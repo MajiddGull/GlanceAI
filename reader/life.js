@@ -21,11 +21,11 @@ const Friend=(()=>{
   const hop=(h=16)=>calm.matches||box.firstElementChild.animate([{transform:'none'},{transform:`translateY(${-h}px) scale(.97,1.04)`,offset:.4,easing:'cubic-bezier(.4,0,.7,.4)'},{transform:'translateY(3px) scale(1.05,.94)',offset:.8},{transform:'none'}],{duration:460,easing:'cubic-bezier(.2,.7,.4,1)'});
   const calmDown=(ms=2600)=>{clearTimeout(back);back=setTimeout(()=>face('idle'),ms)};
   const left=()=>{const n=pages(ch)-pg-(two?2:1),p=Math.floor((entry.read||0)*100);return n<=0?'This is the last page of the chapter.':`${n===1?'One more page':n+' more pages'} in this chapter.`+(p>0&&p<100?` You are ${p}% in.`:'')};
-  return{
-    ready(){if(box)return;box=$('#friend');box.firstElementChild.addEventListener('click',()=>{this.say(left());face('found');hop(20);calmDown()});face('idle');
+  return{left,hop,
+    ready(){if(box)return;box=$('#friend');box.firstElementChild.addEventListener('click',e=>{e.stopPropagation();face('found');calmDown();Help.menu()});face('idle');
       addEventListener('pointermove',e=>{if(!awake){awake=true;face('idle');hop()}clearTimeout(idle);idle=setTimeout(()=>{awake=false;face('sleeping')},9e4);const s=box.querySelector('svg');if(!s||state!=='idle')return;const r=box.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.hypot(x,y)||1,k=Math.min(1,d/160);GlanceAI.look(s,x/d*k,y/d*k)},{passive:true})},
     say(t){const b=$('#said');b.textContent=t;b.classList.add('on');clearTimeout(tell);tell=setTimeout(()=>b.classList.remove('on'),3600)},
     think(){if(box){awake=true;face('thinking')}},found(){if(box){face('found');hop();calmDown()}},oops(){if(box){face('oops');calmDown()}},glad(){if(box){face('celebrating');hop(24);calmDown(6000)}},
-    page(){if(box&&awake&&state==='idle'&&!calm.matches)box.firstElementChild.animate([{transform:'none'},{transform:'translateY(16px)',offset:.3},{transform:'none'}],{duration:640,easing:'cubic-bezier(.3,0,.2,1)'})},
+    page(){Help.moved();if(box&&awake&&state==='idle'&&!calm.matches)box.firstElementChild.animate([{transform:'none'},{transform:'translateY(16px)',offset:.3},{transform:'none'}],{duration:640,easing:'cubic-bezier(.3,0,.2,1)'})},
     hush(){$('#said').classList.remove('on')}};
 })();
