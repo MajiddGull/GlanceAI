@@ -36,10 +36,11 @@
   var lib = null; function pdfjs() { return lib || (lib = import(new URL('vendor/pdfjs/pdf.min.mjs', document.baseURI).href).then(function (m) { m.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/pdf.worker.min.mjs', document.baseURI).href; return m }).catch(function (e) { lib = null; throw e })) }
 
   var from = 1, ours = false;
+  function letGo(d) { try { d.loadingTask.destroy() } catch (e) {} }
   async function openPDF(f) {
     say('Opening…');
     try {
-      var P = await pdfjs(), d = await P.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false }).promise; if (doc) doc.destroy(); doc = d; mode = touch || innerWidth < 700 ? 'text' : 'page'; say(''); await show(f.name.replace(/\.pdf$/i, ''));
+      var P = await pdfjs(), d = await P.getDocument({ data: new Uint8Array(await f.arrayBuffer()), isEvalSupported: false }).promise; if (doc) letGo(doc); doc = d; mode = touch || innerWidth < 700 ? 'text' : 'page'; say(''); await show(f.name.replace(/\.pdf$/i, ''));
     } catch (e) { say(e && e.name === 'PasswordException' ? 'This PDF has a password. Save a copy without it, then open that.' : 'This file didn’t open. Check that it’s a PDF, or paste the text instead.') }
   }
   async function show(title) {
@@ -65,13 +66,13 @@
     function wipe(p) { p.done = false; p.e.replaceChildren() }
   }
   $('#pick').addEventListener('click', function () { file.click() }); file.addEventListener('change', function () { if (file.files[0]) { ours = false; from = 1; openPDF(file.files[0]) }; file.value = '' });
-  $('#paste').addEventListener('click', function () { var t = area.value.trim(); ours = false; if (t.length < 20) { say('Paste at least one sentence first.'); area.focus(); return } if (doc) { doc.destroy(); doc = null } document.body.classList.remove('wide'); say(t.length > 200000 ? 'That’s very long, so only the first part is shown.' : ''); tools.querySelector('.marks').hidden = false; showText(split(t.slice(0, 200000)), 'Your text') });
+  $('#paste').addEventListener('click', function () { var t = area.value.trim(); ours = false; if (t.length < 20) { say('Paste at least one sentence first.'); area.focus(); return } if (doc) { letGo(doc); doc = null } document.body.classList.remove('wide'); say(t.length > 200000 ? 'That’s very long, so only the first part is shown.' : ''); tools.querySelector('.marks').hidden = false; showText(split(t.slice(0, 200000)), 'Your text') });
   ['dragenter', 'dragover'].forEach(function (n) { document.addEventListener(n, function (e) { if (!drop.hidden) { e.preventDefault(); drop.classList.add('over') } }) });
   document.addEventListener('dragleave', function (e) { if (!e.relatedTarget) drop.classList.remove('over') });
   document.addEventListener('drop', function (e) { drop.classList.remove('over'); if (drop.hidden) return; var f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); ours = false; from = 1; openPDF(f) } });
   tools.querySelector('.mode').addEventListener('click', function () { mode = mode === 'page' ? 'text' : 'page'; show(name) });
   tools.querySelector('.marks').addEventListener('click', function () { var q = view.classList.toggle('quiet'); this.textContent = q ? 'Mark hard words' : 'Hide marks' });
-  tools.querySelector('.shut').addEventListener('click', function () { turn++; GlanceReader.close(); if (io) io.disconnect(); if (doc) { doc.destroy(); doc = null } view.replaceChildren(); tools.hidden = true; drop.hidden = false; document.body.classList.remove('wide'); say('') });
+  tools.querySelector('.shut').addEventListener('click', function () { turn++; GlanceReader.close(); if (io) io.disconnect(); if (doc) { letGo(doc); doc = null } view.replaceChildren(); tools.hidden = true; drop.hidden = false; document.body.classList.remove('wide'); say('') });
   // read.html?try=chunks opens a short text to try chunks on.
   if (new URLSearchParams(location.search).get('try') === 'chunks') {
     ours = true;

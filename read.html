@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Literata:opsz,wght@7..72,400;7..72,500&family=Nunito:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="css/page.css">
+<link rel="stylesheet" href="css/read.css">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="/img/icon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
@@ -33,27 +34,32 @@
     <div class="links"><a href="books.html">Books</a><a href="read.html">Read a PDF</a><a href="/#pricing">Pricing</a><a class="wide" href="install.html">Set up</a></div>
   </nav>
   <main>
-    <h1>Read your PDF or article with Glance</h1>
-    <p class="sub">Open a PDF or paste some text. Tap any word, and a card tells you what it means in that sentence. You never lose your line.</p>
-    <div class="drop"><div class="pad"><h2>Open what you’re reading</h2><p>Drop a PDF here, open one, or paste an article.</p>
-      <textarea aria-label="Paste text" placeholder="Paste an article, an email or a page here"></textarea>
-      <div class="acts"><button type="button" class="btn sun" id="pick">Open a PDF</button><button type="button" class="btn ghost" id="paste">Read the pasted text</button></div>
-      <input type="file" id="file" accept="application/pdf,.pdf" hidden><p class="err" role="status"></p>
-      <p class="fine">Your file stays in this browser and is never uploaded. When you ask about a word, only that word and the text around it are sent to get the answer, and they aren’t stored.</p></div></div>
+    <div class="drop room">
+      <div class="hero"><div class="lead"><h1>Read your PDF or article with Glance</h1>
+        <p class="sub">Tap any word and see what it means in that sentence. You never lose your line.</p>
+        <div class="acts"><button type="button" class="btn sun" id="pick">Open a PDF</button><a class="btn ghost" href="#own-text">Paste text</a></div></div>
+        <div class="frame"><div class="deep" role="img" aria-label="A paper room at night. A reader sits in a red armchair with a book, a cat sleeps on the arm, and paper birds fly out of the pages."><div class="cam" aria-hidden="true">
+          <div class="back"><img src="img/read/room.webp" srcset="img/read/room-900.webp 900w, img/read/room.webp 1536w" sizes="(max-width: 960px) 180vw, 1076px" width="1536" height="864" alt="" fetchpriority="high"></div>
+          <div class="sit"><img src="img/read/reader.webp" width="712" height="950" alt=""></div>
+          <div class="bird" style="--w:0"><span><i></i></span></div><div class="bird" style="--w:1"><span><i></i></span></div><div class="bird" style="--w:2"><span><i></i></span></div>
+          <div class="desk"><img src="img/read/table.webp" width="1531" height="724" alt=""></div></div></div>
+        <button type="button" class="still" aria-pressed="false">Pause</button></div></div>
+      <div class="pad"><div class="side"><h2>Try it on this line</h2>
+          <p class="hint only-touch">Tap a marked word.</p><p class="hint only-mouse">Click a marked word, or double-click any other word and tap <span class="key" data-key>Ctrl</span>.</p>
+          <p class="t" data-p>The committee <span role="button" tabindex="0" class="w nb" data-m="Put off until later." data-s="The committee will look at the plan again in spring.">tabled</span> the plan until spring, and its critics called the delay a <span role="button" tabindex="0" class="w nb" data-m="Understood, but not said out loud." data-s="Critics said the delay showed they knew the plan had failed.">tacit</span> <span role="button" tabindex="0" class="w nb" data-m="Saying that something bad is true." data-s="They were agreeing, without words, that it hadn’t worked.">admission</span> of failure.</p></div>
+        <div class="side" id="own-text"><h2>Now use your own</h2><p>Paste an article, or drop a PDF anywhere here.</p>
+          <textarea aria-label="Paste text" placeholder="Paste an article, an email or a page here"></textarea>
+          <div class="acts"><button type="button" class="btn ghost" id="paste">Read the pasted text</button></div>
+          <input type="file" id="file" accept="application/pdf,.pdf" hidden><p class="err" role="status"></p></div></div>
+      <p class="fine">Your file stays in this browser and is never uploaded. When you ask about a word, only that word and the text around it are sent to get the answer, and they aren’t stored.</p></div>
     <div class="tools" hidden><b></b><button type="button" class="marks">Hide marks</button><button type="button" class="mode">Text only</button><button type="button" class="shut">Close</button></div>
     <div id="view"></div>
-    <h2>How it works</h2>
-    <p class="hint only-touch">Tap any word. The marked ones are the hardest.</p>
-    <p class="hint only-mouse">Click a marked word, or double-click any other word and tap <span class="key" data-key>Ctrl</span>.</p>
-    <div class="passage leafy"><p class="t" data-p>The committee <span role="button" tabindex="0" class="w nb" data-m="Put off until later." data-s="The committee will look at the plan again in spring.">tabled</span> the plan until spring, and its critics called the delay a <span role="button" tabindex="0" class="w nb" data-m="Understood, but not said out loud." data-s="Critics said the delay showed they knew the plan had failed.">tacit</span> <span role="button" tabindex="0" class="w nb" data-m="Saying that something bad is true." data-s="They were agreeing, without words, that it hadn’t worked.">admission</span> of failure.</p></div>
-
     <h2>What to know first</h2>
     <ul><li>You get 60 live answers a day here, for free, with no account.</li><li>Pages that are only pictures, like scans, can’t be read here yet. The Glance app on a computer can read them.</li><li>AI can be wrong. Check anything that matters, like medicine or law.</li></ul>
     <div class="mine" hidden><h3>Words you looked up</h3><ul></ul><div class="acts"><button type="button" class="btn ghost">Copy the list</button></div></div>
-    <div class="own" id="get"><h2>Want it everywhere you read?</h2>
-    <p>Glance is the app version of this page. It works in your PDF reader, your browser, Word and most other apps on Mac and Windows. Select a word, tap one key, and keep reading. It’s free for 15 words a day.</p>
-    <div class="acts"><a class="btn sun" href="https://apps.microsoft.com/detail/9NB65XVPJS4R?referrer=site">Get it for Windows</a><a class="btn ghost" href="https://glance-api.readwithglance.workers.dev/dl">Download for Mac</a></div>
-    <p class="mob">On a phone this page is all you need. The Glance app is for Mac and Windows computers.</p></div>
+    <div class="away" id="get"><div><h2>Take Glance with you</h2>
+      <p>If you like this page, you’ll like the app. It does the same thing in your PDF reader, your browser, Word and most other apps on Mac and Windows. Select a word, tap one key, and keep reading. It’s free for 15 words a day.</p>
+      <div class="acts"><a class="btn sun" href="https://apps.microsoft.com/detail/9NB65XVPJS4R?referrer=site">Get it for Windows</a><a class="btn ghost" href="https://glance-api.readwithglance.workers.dev/dl">Download for Mac</a></div><p class="mob">On a phone this page is all you need. The Glance app is for Mac and Windows computers.</p></div><div class="pic" aria-hidden="true"><div class="bird"><span><i></i></span></div></div></div>
   </main>
   <footer>
     <a class="brand" href="/"><span class="ga" data-ga="idle"></span>Glance</a>
@@ -64,6 +70,7 @@
 <script>document.querySelectorAll('[data-ga]').forEach(function (el, n) { el.innerHTML = GlanceAI.svg({ state: el.dataset.ga, size: '100%', id: 'c' + n }) })</script>
 <script src="js/reader.js"></script>
 <script src="js/open.js"></script>
+<script>document.querySelector('.still').addEventListener('click', function () { var q = document.querySelector('.room').classList.toggle('quietly'); this.textContent = q ? 'Play' : 'Pause'; this.setAttribute('aria-pressed', q) })</script>
 <script src="js/m.js" defer></script>
 </body>
 </html>
