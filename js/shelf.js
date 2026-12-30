@@ -44,7 +44,7 @@
     Promise.all([get('shelf', e.id), get('words', e.id)]).then(function (x) { when(function () { frame.contentWindow.Reader.open({ entry: Object.assign({}, x[0] || e, { cover: new URL(picture(x[0] || e), location.href).href }), from: r ? { x: r.x, y: r.y, w: r.width, h: r.height } : null, prefs: prefs, words: x[1] || [], win: true, back: 'Close' }) }) });
   }
   window.readBook = read;
-  function add(file) { if (opened) return; opened = true; count('bring'); history.pushState({ book: 1 }, ''); when(function () { show(); frame.contentWindow.Reader.add({ win: true, blob: file }) }) }
+  function add(file) { if (opened) return; if (window.GlancePro && !GlancePro.room(mine.filter(function (e) { return /^my-/.test(e.id) && e.id !== 'my-carlill' }).length, function () { add(file) })) return; opened = true; count('bring'); history.pushState({ book: 1 }, ''); when(function () { show(); frame.contentWindow.Reader.add({ win: true, blob: file }) }) }
   addEventListener('popstate', function () { if (opened && frame) { var R = frame.contentWindow.Reader; if (R.isOpen()) R.close(); else hide() } });
 
   // ---- what the reader asks for ----
@@ -77,23 +77,23 @@
     if (matchMedia('(hover: none)').matches && navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f] }); return true } catch (e) { return false } }
     var a = el('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href) }, 9000); return true;
   }
-  var stop = null, told = false;
+  var stop = null, told = false, unspend = function (m) { if (window.GlancePro && /^my-/.test(m.id) && m.id !== 'my-carlill') GlancePro.back() };
   async function explain(m) {
     var say = function (o) { o.job = m.job; frame.contentWindow.Reader.answer(o) }, c = m.around || m.sentence, full = '', buf = ''; if (stop) stop.abort(); stop = new AbortController(); var late = setTimeout(function () { stop.abort() }, 20000), me = stop;
     if (!told) { told = true; count('demo') }
     try {
-      var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: me.signal, body: JSON.stringify({ t: m.word, c: c.slice(0, 990), s: (m.title + (m.author ? ' by ' + m.author : '')).slice(0, 118), o: /^my-/.test(m.id) ? undefined : 1 }) });
-      if (!r.ok) { var j = await r.json().catch(function () { return {} }), done = /^(daily_limit|web_done)$/.test(j.error); say({ error: j.message || 'Glance couldn’t get an answer. Try again.', action: done ? 'Get the app' : undefined }); return }
+      var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: me.signal, body: JSON.stringify({ t: m.word, c: c.slice(0, 990), s: (m.title + (m.author ? ' by ' + m.author : '')).slice(0, 118), o: /^my-/.test(m.id) ? undefined : 1, l: window.GlancePro && GlancePro.key() }) });
+      if (!r.ok) { unspend(m); var j = await r.json().catch(function () { return {} }), done = /^(daily_limit|web_done)$/.test(j.error); say({ error: j.message || 'Glance couldn’t get an answer. Try again.', action: done ? 'Get the app' : undefined }); return }
       var rd = r.body.getReader(), dec = new TextDecoder();
       for (;;) {
         var x = await rd.read(); buf += x.done ? '\n' : dec.decode(x.value, { stream: true }); var n;
         while ((n = buf.indexOf('\n')) >= 0) { var line = buf.slice(0, n).trim(); buf = buf.slice(n + 1); if (line.indexOf('data:') === 0 && line.slice(5).trim() !== '[DONE]') try { var d = JSON.parse(line.slice(5)).choices[0].delta.content; if (d) full += d } catch (e) {} }
         if (full.trim()) say({ text: full, done: false }); if (x.done) break;
       }
-      if (!full.trim()) return say({ error: 'Glance is busy right now. Try again in a minute.' });
+      if (!full.trim()) unspend(m); if (!full.trim()) return say({ error: 'Glance is busy right now. Try again in a minute.' });
       var w = { w: m.word, m: full.replace(/\*/g, ''), s: m.sentence }; say({ text: full, done: true, saved: w });
       var l = (await get('words', m.id)) || []; l = l.filter(function (y) { return y.w.toLowerCase() !== w.w.toLowerCase() || y.s !== w.s }); l.unshift(w); put('words', m.id, l.slice(0, 2000)).catch(function () {});
-    } catch (e) { if (me === stop) say({ error: 'Glance couldn’t get an answer. Check your internet and try again.' }) } finally { clearTimeout(late) }
+    } catch (e) { unspend(m); if (me === stop) say({ error: 'Glance couldn’t get an answer. Check your internet and try again.' }) } finally { clearTimeout(late) }
   }
 
   // read-your-book.html#dracula opens that book

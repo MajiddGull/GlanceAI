@@ -70,6 +70,7 @@ ol { margin: 22px 0 0; padding-left: 22px; color: var(--ink2) } ol li { margin-t
         <span class="done" id="copied" hidden>Copied</span>
       </div>
     </div>
+    <p id="web-on">Reading on the website? <button class="btn ghost" id="web" type="button">Turn on Pro in this browser</button></p>
     <ol>
       <li><strong>Open Glance</strong> and confirm “Activate Glance Pro on this Mac?”.</li>
       <li>Or click the little GlanceAI face in your menu bar, choose <strong>Enter Licence Key…</strong> and paste the key.</li>
@@ -80,7 +81,7 @@ ol { margin: 22px 0 0; padding-left: 22px; color: var(--ink2) } ol li { margin-t
   <!-- 2. Paid, key not in the link -->
   <section id="s-email" hidden>
     <h1>You're on Glance Pro</h1>
-    <p>Thank you. <strong>Check your email for your licence key</strong>. It can take a minute to arrive. Then click the little GlanceAI face in your menu bar, choose <strong>Enter Licence Key…</strong> and paste the key.</p>
+    <p>Thank you. <strong>Check your email for your licence key</strong>. It can take a minute to arrive. In the app, click the little GlanceAI face in your menu bar, choose <strong>Enter Licence Key…</strong> and paste the key. On the website, open <a href="read-your-book.html">your books</a>, press <strong>See Pro</strong>, then <strong>I have a key</strong>.</p>
     <div class="btns"><a class="btn sun" href="glance://activate">Open Glance</a></div>
   </section>
 
@@ -118,7 +119,7 @@ ol { margin: 22px 0 0; padding-left: 22px; color: var(--ink2) } ol li { margin-t
   var key = (q.get("license_key") || "").split(",")[0].trim();
   var status = (q.get("status") || "").toLowerCase();
   var email = q.get("email") || "";
-  // Remove everything from the address bar right away so the key doesn't stay in history. Nothing is stored or sent.
+  // Remove everything from the address bar right away so the key doesn't stay in history. Nothing is stored unless you press the button for this browser.
   if (location.search) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
 
   var ok = ["succeeded", "active", "paid"];
@@ -145,6 +146,12 @@ ol { margin: 22px 0 0; padding-left: 22px; color: var(--ink2) } ol li { margin-t
     var r = document.createRange(); r.selectNodeContents(document.getElementById("licence"));
     var s = getSelection(); s.removeAllRanges(); s.addRange(r);
   }
+  // Only when you press it, the key is kept in this browser, so the reading pages know you have Pro.
+  document.getElementById("web").addEventListener("click", function () {
+    var p = document.getElementById("web-on");
+    try { localStorage.setItem("glance-pro", JSON.stringify({ key: key })); p.innerHTML = 'Pro is on in this browser. <a href="read-your-book.html">Your books</a> or <a href="case-brief.html">your cases</a>'; }
+    catch (e) { p.textContent = "This browser didn't keep the key. Open a reading page, press See Pro, then I have a key."; }
+  });
   show("s-key");
 })();
 </script>

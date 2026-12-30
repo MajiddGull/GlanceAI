@@ -15,6 +15,7 @@
   var MOST = 60, day = new Date().toISOString().slice(0, 10), left = null; try { var was = (sessionStorage.getItem('left') || '').split(' '); if (was[0] === day && was[1]) left = +was[1] } catch (e) {}
   function count(v, n) {
     if (n != null) { left = n; try { sessionStorage.setItem('left', day + ' ' + n) } catch (e) {} }
+    var P = window.GlancePro; if (P && !opt.ours) { v.n.textContent = P.key() ? 'Glance Pro' : P.left() + ' of ' + P.day + ' free words left today'; v.n.hidden = false; return }
     v.n.textContent = left === null ? 'You get ' + MOST + ' live answers a day' : left ? left + ' of ' + MOST + ' live answers left today' : 'No live answers left today'; v.n.hidden = false;
     var a = el('a', '', 'Download Glance'); a.href = opt.foot ? opt.foot[2] : '#get'; v.g.replaceChildren('Want more? The app on your computer gives you unlimited words, free for your first 7 days. ', a);
   }
@@ -50,9 +51,10 @@
   async function live(v, o, my, again) {
     var key = (o.k || 0) + o.t + '|' + o.c, full = memo[key]; if (full) { if (o.chunk) o.chunk(full); fill(v, full); v.fit(); return }
     if (used && o.back && await o.back()) return; if (my !== job) return;
+    var P = window.GlancePro; if (P && !o.o && !again) { if (!P.word()) { v.m.textContent = P.done(); count(v); var mo = el('button', 'more-words', 'Get more words'); mo.type = 'button'; mo.onclick = function () { P.words(function () { if (my === job) live(v, o, my) }) }; v.m.append(' ', mo); v.fit(); return } count(v) }
     var c = stop = new AbortController(), late = setTimeout(function () { c.abort() }, o.sure ? 7000 : 20000), buf = '', shown = '', told = false; full = '';
     try {
-      var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: c.signal, body: JSON.stringify({ t: o.t, c: o.c, s: opt.source, k: o.k, o: o.o, h: o.h }) });
+      var r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, signal: c.signal, body: JSON.stringify({ t: o.t, c: o.c, s: opt.source, k: o.k, o: o.o, h: o.h, l: window.GlancePro && GlancePro.key() }) });
       if (!r.ok) { var j = await r.json().catch(function () { return {} }); if (/^(daily_limit|web_done)$/.test(j.error)) { used = true; count(v, 0) } throw Object.assign(new Error(j.message || ''), { say: j.message, wait: r.status === 502 || j.error === 'busy' || j.error === 'upstream' }) }
       var h = r.headers.get('x-glance-remaining'); if (h !== null && h !== '') count(v, +h);
       var rd = r.body.getReader(), dec = new TextDecoder();
@@ -64,7 +66,7 @@
       if (!shown) throw Object.assign(new Error(''), { wait: true, say: 'Glance is busy right now. Try again in a minute.' }); memo[key] = full; keep(v.b.textContent, shown); v.fit();
     } catch (e) {
       if (my !== job) return; clearTimeout(late); if (o.back && await o.back()) return; if (my !== job) return;
-      if ((e.wait || !e.say) && !again) { await new Promise(function (k) { setTimeout(k, 3000) }); if (my === job) return live(v, o, my, true); return } v.m.textContent = e.say || 'Glance couldn’t get an answer. Check your internet and try again.'
+      if ((e.wait || !e.say) && !again) { await new Promise(function (k) { setTimeout(k, 3000) }); if (my === job) return live(v, o, my, true); return } if (window.GlancePro && !o.o) { GlancePro.back(); count(v) } v.m.textContent = e.say || 'Glance couldn’t get an answer. Check your internet and try again.'
     } finally { clearTimeout(late) }
   }
   // Teachers say it well: words come in chunks. If the word is part of one, underline and explain the whole chunk.

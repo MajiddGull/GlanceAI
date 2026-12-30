@@ -26,7 +26,7 @@
 <meta name="twitter:title" content="Read a PDF and Tap Any Word for Its Meaning | Glance">
 <meta name="twitter:description" content="Open a PDF in your browser and tap any word to see what it means in that sentence. Your file is never uploaded. Free, no account, works on phones.">
 <meta name="twitter:image" content="https://readwithglance.app/img/og-card-3.jpg">
-</head>
+<link rel="stylesheet" href="css/pro.css"></head>
 <body>
 <div class="wrap">
   <nav class="top" aria-label="Main">
@@ -60,7 +60,7 @@
       <button type="button" class="no">Cancel</button></dialog>
     <div id="view"></div>
     <h2>What to know first</h2>
-    <ul><li>You get 60 live answers a day here, for free, with no account.</li><li>Pages that are only pictures, like scans, can’t be read here yet. The Glance app on a computer can read them.</li><li>AI can be wrong. Check anything that matters, like medicine or law.</li></ul>
+    <ul><li><span data-pro>Free for 15 words a day in your own files, with no account.</span></li><li>Pages that are only pictures, like scans, can’t be read here yet. The Glance app on a computer can read them.</li><li>AI can be wrong. Check anything that matters, like medicine or law.</li></ul>
     <div class="mine" hidden><h3>Words you looked up</h3><ul></ul><div class="acts"><button type="button" class="btn ghost">Copy the list</button></div></div>
     <div class="away" id="get"><div><h2>Take Glance with you</h2>
       <p>If you like this page, you’ll like the app. It does the same thing in your PDF reader, your browser, Word and most other apps on Mac and Windows. Select a word, tap one key, and keep reading. It’s free for 15 words a day.</p>
@@ -73,6 +73,7 @@
 </div>
 <script src="js/glanceai.js"></script>
 <script>document.querySelectorAll('[data-ga]').forEach(function (el, n) { el.innerHTML = GlanceAI.svg({ state: el.dataset.ga, size: '100%', id: 'c' + n }) })</script>
+<script src="js/pro.js"></script>
 <script src="js/reader.js"></script>
 <script src="js/open.js"></script>
 <script>document.querySelector('.still').addEventListener('click', function () { var q = document.querySelector('.room').classList.toggle('quietly'); this.textContent = q ? 'Play' : 'Pause'; this.setAttribute('aria-pressed', q) })</script>
