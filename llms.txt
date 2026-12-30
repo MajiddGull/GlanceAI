@@ -1,0 +1,66 @@
+# Glance
+
+> Glance is a Mac and Windows app. Point at a word, press one key, and see what it means in that sentence. The site also has free pages that explain hard words in old books, the King James Bible, Shakespeare, contracts and essays.
+
+- [Home](https://readwithglance.app/): what the app does and what it costs
+- [Set up](https://readwithglance.app/install.html): how to install it
+- [Read](https://readwithglance.app/read.html): read your own PDF or text in the browser
+- [All books](https://readwithglance.app/books.html): the full list
+
+## Old words and famous lines
+
+- [Shakespeare Translator to Modern, Plain English | Glance](https://readwithglance.app/shakespeare-translator.html): Paste a line of Shakespeare and read it in plain modern English. Plus 24 famous lines from Hamlet, Macbeth and Romeo and Juliet, explained. Free.
+- [Auld Lang Syne meaning, verse by verse in plain English](https://readwithglance.app/auld-lang-syne-meaning.html): What does “auld lang syne” mean? The old days. Try the one minute quiz, then see what each verse says in plain English.
+- [KJV words that have changed meaning, with verses](https://readwithglance.app/kjv-words-that-changed-meaning.html): Let, prevent, suffer, careful: 12 King James Bible words that mean something else today. Try the quiz, then compare each verse.
+- [Middle English Words to Know Before You Watch Werwulf](https://readwithglance.app/middle-english-words.html): Werwulf is in Middle English. Type a word the way it sounded and see what it means. Plus a 10-word quiz and a real werewolf story from about 1350.
+- [Taylor Swift or Shakespeare? The Big Words Quiz](https://readwithglance.app/taylor-swift-or-shakespeare.html): Did Taylor Swift or Shakespeare use this word? A 10-word vocabulary quiz with meanings. One of them said unfriended 400 years ago.
+
+## Books, with the hard words explained
+
+- [Can You Survive Chapter 1? Moby Dick, Dracula, Sherlock Holmes](https://readwithglance.app/survive-chapter-1.html): You have 5 lives and 12 hard words from page one. Can you survive chapter 1 of Moby Dick, Dracula or Sherlock Holmes? Play the free word quiz.
+- [Why Is Wuthering Heights So Hard to Read? Family Tree, No Spoilers](https://readwithglance.app/wuthering-heights-explained.html): Two Catherines, one Joseph and a story told backwards. A family tree with no spoilers, Joseph in plain English, and chapter 1 with 202 words explained.
+- [The Odyssey, Easy to Read: Story in Order, Names and First Page](https://readwithglance.app/the-odyssey-made-easy.html): The Odyssey, easy to read: see the story in the right order, learn who is who, and read the first page with every hard word explained. Free, no account.
+- [Meditations by Marcus Aurelius in Plain English, Book 2 Explained](https://readwithglance.app/meditations-marcus-aurelius-explained.html): Read Meditations by Marcus Aurelius, Book 2, with all 17 thoughts in plain English. 225 hard words explained. Pick what bothers you today. Free to read.
+- [Read A Tale of Two Cities Online With Every Hard Word Explained](https://readwithglance.app/a-tale-of-two-cities-words.html): Read A Tale of Two Cities chapters 1 to 3 online with every hard word explained in its sentence. Tap a word to see what it means. Free, nothing to install.
+- [Read Pride and Prejudice Online With Every Hard Word Explained](https://readwithglance.app/pride-and-prejudice-words.html): Read Pride and Prejudice chapters 1 to 4 online with every hard word explained in its sentence. Tap a word to see what it means. Free, nothing to install.
+- [Read Frankenstein Letters 1 to 4 With Every Hard Word Explained](https://readwithglance.app/frankenstein-words.html): Read Letters 1 to 4 of Frankenstein online with every hard word explained in its sentence. Tap a word to see what it means. Free, nothing to install.
+- [Read Middlemarch Online With Every Hard Word Explained](https://readwithglance.app/middlemarch-words.html): Read the Prelude and chapters 1 and 2 of Middlemarch online with every hard word explained in its sentence. Tap a word to see what it means. Free to read.
+- [Read Jane Eyre Online With Every Hard Word Explained](https://readwithglance.app/jane-eyre-words.html): Read Jane Eyre chapters 1 to 4 online with every hard word explained in its sentence. Tap a word to see what it means. Free, nothing to install.
+- [Canterbury Tales Prologue in Modern English, Line by Line](https://readwithglance.app/canterbury-tales-words.html): Read the General Prologue of The Canterbury Tales with every hard word explained, and plain English for every line. Made for beginners. Free to read.
+- [Read Don Quixote Online With Every Hard Word Explained](https://readwithglance.app/don-quixote-words.html): Read Don Quixote chapters 1 to 4 online with every hard word explained in its sentence. Tap a word to see what it means. Free, nothing to install.
+- [A Tale of Two Cities Vocabulary List, Chapters 1 to 3, Quiz and PDF](https://readwithglance.app/a-tale-of-two-cities-vocabulary.html): 458 words from A Tale of Two Cities, chapters 1 to 3, each with a short meaning. Take the quiz, or print the free worksheet with answers. No sign-up.
+- [Pride and Prejudice Vocabulary List by Chapter, Quiz and PDF](https://readwithglance.app/pride-and-prejudice-vocabulary.html): 352 words from Pride and Prejudice, chapters 1 to 4, each with a short meaning. Take the quiz, or print the free worksheet with answers. No sign-up.
+- [Frankenstein Vocabulary List, Letters 1 to 4, With Quiz and PDF](https://readwithglance.app/frankenstein-vocabulary.html): 487 words from Frankenstein, Letters 1 to 4, each with a short meaning. Take the quiz, or print the free worksheet with answers. No sign-up.
+- [Jane Eyre Vocabulary List by Chapter, With Quiz and PDF](https://readwithglance.app/jane-eyre-vocabulary.html): 1,115 words from Jane Eyre, chapters 1 to 4, each with a short meaning. Take the quiz, or print the free worksheet with answers. No sign-up.
+- [Don Quixote Vocabulary List by Chapter, With Quiz and PDF](https://readwithglance.app/don-quixote-vocabulary.html): 598 words from Don Quixote, chapters 1 to 4, each with a short meaning. Take the quiz, or print the free worksheet with answers. No sign-up.
+- [Middlemarch Vocabulary List, With Quiz and PDF](https://readwithglance.app/middlemarch-vocabulary.html): 532 words from Middlemarch, the Prelude and chapters 1 and 2, each with a short meaning. Take the quiz, or print the free worksheet with answers. No sign-up.
+- [Canterbury Tales Prologue Vocabulary List, With Quiz and PDF](https://readwithglance.app/canterbury-tales-vocabulary.html): 1,043 words from The Canterbury Tales, the General Prologue, each with a short meaning. Take the quiz, or print the free worksheet with answers. No sign-up.
+
+## Free books as PDFs
+
+- [Wuthering Heights PDF: Free Download, Full Book](https://readwithglance.app/wuthering-heights-pdf.html): Download Wuthering Heights as a free PDF: the full book, 420 pages, with who is who and 202 hard words explained. No sign-up. Or read it online.
+- [Pride and Prejudice PDF: Free Download, Full Book](https://readwithglance.app/pride-and-prejudice-pdf.html): Download Pride and Prejudice as a free PDF: the full book, 483 pages, with who is who and 348 hard words explained. No sign-up. Or read it online.
+- [Frankenstein PDF: Free Download, Full Book](https://readwithglance.app/frankenstein-pdf.html): Download Frankenstein as a free PDF: the full book, 293 pages, with who is who and 478 hard words explained. No sign-up. Or read it online.
+- [Jane Eyre PDF: Free Download, Full Book](https://readwithglance.app/jane-eyre-pdf.html): Download Jane Eyre as a free PDF: the full book, 711 pages, with who is who and 1,084 hard words explained. No sign-up. Or read it online.
+- [A Tale of Two Cities PDF: Free Download, Full Book](https://readwithglance.app/a-tale-of-two-cities-pdf.html): Download A Tale of Two Cities as a free PDF: the full book, 533 pages, with who is who and 458 hard words explained. No sign-up. Or read it online.
+- [Middlemarch PDF: Free Download, Full Book](https://readwithglance.app/middlemarch-pdf.html): Download Middlemarch as a free PDF: the full book, 1108 pages, with who is who and 532 hard words explained. No sign-up. Or read it online.
+- [Don Quixote PDF: Free Download, Full Book](https://readwithglance.app/don-quixote-pdf.html): Download Don Quixote as a free PDF: the full book, 1431 pages, with who is who and 594 hard words explained. No sign-up. Or read it online.
+- [The Canterbury Tales PDF: Free Download, Full Book](https://readwithglance.app/the-canterbury-tales-pdf.html): Download The Canterbury Tales as a free PDF: the full book, 1178 pages, with who is who and 925 hard words explained. No sign-up. Or read it online.
+- [The Odyssey PDF: Free Download, Full Book](https://readwithglance.app/the-odyssey-pdf.html): Download The Odyssey as a free PDF: the full book, 403 pages, with who is who and 59 hard words explained. No sign-up. Or read it online.
+- [Meditations PDF: Free Download, Full Book](https://readwithglance.app/meditations-pdf.html): Download Meditations as a free PDF: the full book, 178 pages, with who is who and 217 hard words explained. No sign-up. Or read it online.
+- [Dracula PDF: Free Download, Full Book](https://readwithglance.app/dracula-pdf.html): Download Dracula as a free PDF: the full book, 513 pages, with who is who and 12 hard words explained. No sign-up. Or read it online.
+- [Moby Dick PDF: Free Download, Full Book](https://readwithglance.app/moby-dick-pdf.html): Download Moby Dick as a free PDF: the full book, 830 pages, with who is who and 12 hard words explained. No sign-up. Or read it online.
+- [The Adventures of Sherlock Holmes PDF: Free Download, Full Book](https://readwithglance.app/the-adventures-of-sherlock-holmes-pdf.html): Download The Adventures of Sherlock Holmes as a free PDF: the full book, 360 pages, with who is who and 12 hard words explained. No sign-up. Or read it online.
+- [Free Classic Books in PDF: Full Books, No Sign-Up](https://readwithglance.app/free-classic-books-pdf.html): Download 13 classic books as free PDFs, from Pride and Prejudice to Moby Dick. Full text, who is who, and the hard words explained. No sign-up.
+
+## Work, news and essays
+
+- [Look Up Words in a PDF Without Losing Your Place | Glance](https://readwithglance.app/look-up-words-in-pdf.html): Open your PDF and tap any word to see what it means in that sentence. Four ways to look up words in a PDF on a phone, Mac or Windows, compared.
+- [Popup Dictionary for Windows and Mac, PDFs Too | Glance](https://readwithglance.app/popup-dictionary.html): A popup dictionary that works in your PDF reader, browser and Word, not only in Chrome. It gives the one meaning that fits your sentence. Try it here.
+- [Editorial Vocabulary: Paste It, Tap the Hard Words | Glance](https://readwithglance.app/editorial-vocabulary.html): Paste a newspaper editorial and the hard words are marked for you. Tap one to see what it means in that sentence. Free, for UPSC, CAT, CLAT and bank exams.
+- [Paul Graham’s Essays: Hard Words in Plain English | Glance](https://readwithglance.app/paul-graham-essays-explained.html): Stuck on a word in a Paul Graham essay? 61 hard words from How to Do Great Work, Founder Mode and more, explained in easy English. Free, no account.
+- [Paul Graham's Ideas in Plain Words: Ramen Profitable, Default Alive](https://readwithglance.app/paul-graham-ideas.html): What ramen profitable, default alive, founder mode, schlep and 19 more Paul Graham ideas mean, in one easy line each, with a link to every essay.
+- [Corporate Jargon Translator: What They Really Mean | Glance](https://readwithglance.app/corporate-jargon-translator.html): Circle back, bandwidth, per my last email: 24 office phrases in plain words, and what people really mean. Paste your own line too. Free.
+- [Rental Agreement Words Explained Before You Sign | Glance](https://readwithglance.app/rental-agreement-words.html): Security deposit, break clause, indemnify: 22 rental agreement words in easy English, what to check, and what you pay on day one. Free.
+- [Sign Here: Find the 7 Traps in This Job Contract](https://readwithglance.app/sign-here.html): A joke job contract with 7 real tricks in it. Learn what waive, indemnify, in perpetuity and sole discretion mean before you sign a real one.
+- [The Word That Beat Me: Make a Fight Poster](https://readwithglance.app/word-that-beat-me.html): Which word knocked you out while reading? Make a boxing poster for it in ten seconds, save it and share it. Free, and nothing you type is sent.
