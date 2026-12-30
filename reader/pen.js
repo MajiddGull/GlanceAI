@@ -3,8 +3,11 @@
 const INKS=[['y','Yellow'],['p','Pink'],['g','Green'],['b','Blue'],['u','Underline']];
 let pens=[],inked=new Map(),done_=null,lastInk='y',fresh=null;
 const Pen={
-  async load(){pens=[];inked.clear();try{const t=await Host.call('pens',{id:entry.id}),l=typeof t==='string'?JSON.parse(t):t;if(Array.isArray(l))pens=l.filter(x=>x&&Number.isInteger(x.c)&&Number.isInteger(x.a))}catch{}},
-  save(){inked.clear();Host.call('penKeep',{id:entry.id,pens:JSON.stringify(pens)});marks()},
+  past:[],was:'[]',
+  async load(){pens=[];inked.clear();laid.clear();Pen.past=[];try{const t=await Host.call('pens',{id:entry.id}),l=typeof t==='string'?JSON.parse(t):t;if(Array.isArray(l))pens=l.filter(x=>x&&Number.isInteger(x.c)&&Number.isInteger(x.a)&&(x.k!=='d'||Array.isArray(x.s)))}catch{}Pen.was=JSON.stringify(pens)},
+  // Every change can be taken back, forty steps deep.
+  save(noted){const now=JSON.stringify(pens);if(!noted&&now!==Pen.was){Pen.past.push(Pen.was);if(Pen.past.length>40)Pen.past.shift()}Pen.was=now;inked.clear();Host.call('penKeep',{id:entry.id,pens:now});marks()},
+  undo(){const t=Pen.past.pop();if(!t)return;shut();pens=JSON.parse(t);laid.clear();Pen.save(true);Sound.one('mark2',.16,{rate:1.35});Tools.undoable()},
   // The first letter of this flow that starts at or after x.
   at(f,x){const w=texts(f),g=document.createRange();let n,at=0;while((n=w.nextNode())){g.selectNodeContents(n);const rs=g.getClientRects(),z=rs[rs.length-1];if(z&&z.right>x&&n.data.trim()){let a=0,b=n.length;while(a<b){const m=a+b>>1;g.setStart(n,m);g.setEnd(n,Math.min(n.length,m+1));const r=g.getClientRects()[0];if(r&&r.left>=x)b=m;else a=m+1}if(a<n.length)return at+a}at+=n.length}return at},
   span(page){const k=page.dataset.c+':'+page.dataset.n+':s';if(!inked.has(k)){const f=page.querySelector('.flow'),b=page.querySelector('.win').getBoundingClientRect();inked.set(k,[+page.dataset.n?Pen.at(f,b.left-1):0,Pen.at(f,b.right+1)])}return inked.get(k)},
@@ -18,37 +21,41 @@ const Pen={
     const r=range(f,a,b);return{c:+page.dataset.c,a,b,t:(r?r.cloneContents():0)?words_(r):all.slice(a,b)};
   },
   over:s=>pens.find(x=>x.k==='h'&&x.c===s.c&&x.a<=s.a&&x.b>=s.b)||pens.find(x=>x.k==='h'&&x.c===s.c&&x.a<s.b&&x.b>s.a),
-  ink(s,p){
-    const old=Pen.over(s);if(old&&old.a<=s.a&&old.b>=s.b){old.p=p;lastInk=p;fresh=old;Pen.save();fresh=null;Pen.hear(p);return old}
+  ink(s,p,dry){
+    const old=Pen.over(s);if(old&&old.a<=s.a&&old.b>=s.b){old.p=p;lastInk=p;fresh=dry?null:old;Pen.save();fresh=null;Pen.hear(p);return old}
     // Marking over an older mark makes one longer mark, like on paper.
     const hit=pens.filter(x=>x.k==='h'&&x.c===s.c&&x.a<s.b&&x.b>s.a),a=Math.min(s.a,...hit.map(x=>x.a)),b=Math.max(s.b,...hit.map(x=>x.b)),n=hit.map(x=>x.n).filter(Boolean).join('\n');
     const f=[wins().l,wins().r].find(q=>q.dataset.c===String(s.c))?.querySelector('.flow'),r=f&&range(f,a,b),x={k:'h',c:s.c,a,b,t:(r?words_(r):s.t).slice(0,4000),p,n,d:Date.now()};
-    pens=pens.filter(y=>!hit.includes(y));pens.push(x);fresh=x;lastInk=p;Pen.save();fresh=null;Pen.hear(p);return x;
+    pens=pens.filter(y=>!hit.includes(y));pens.push(x);fresh=dry?null:x;lastInk=p;Pen.save();fresh=null;Pen.hear(p);return x;
   },
   hear(p){Sound.mark(document.querySelectorAll('#book>.page .ink i.new').length||1,p)},
   drop(x){Sound.one('mark2',.16,{rate:1.35});pens=pens.filter(y=>y!==x);Pen.save()},
   // The ink on one page, measured while the page lies flat and kept for when it turns.
   draw(page,flat){
-    if(!page.querySelector('.ink')){page.querySelector('.win').prepend(el('div','ink'));page.append(el('div','slips'))}
-    const ink=page.querySelector('.ink'),slips=page.querySelector('.slips'),k=page.dataset.c+':'+page.dataset.n;
-    if(page.dataset.c===''){ink.replaceChildren();slips.replaceChildren();return}
+    if(!page.querySelector('.ink')){page.querySelector('.win').prepend(el('div','ink'));const d=document.createElementNS('http://www.w3.org/2000/svg','svg');d.setAttribute('class','draw');page.append(d,el('div','slips'))}
+    const ink=page.querySelector('.ink'),slips=page.querySelector('.slips'),art=page.querySelector('.draw'),k=page.dataset.c+':'+page.dataset.n;
+    if(page.dataset.c===''){ink.replaceChildren();slips.replaceChildren();slips.dataset.v='';art.replaceChildren();return}
     if(flat&&!inked.has(k)){
-      const f=page.querySelector('.flow'),w=page.querySelector('.win').getBoundingClientRect(),P=page.getBoundingClientRect(),i=[],s=[],mine=pens.filter(x=>x.c===+page.dataset.c),[from_,to]=mine.length?Pen.span(page):[0,0];
+      const f=page.querySelector('.flow'),w=page.querySelector('.win').getBoundingClientRect(),P=page.getBoundingClientRect(),i=[],s=[],art_=[],mine=pens.filter(x=>x.c===+page.dataset.c),[from_,to]=mine.length?Pen.span(page):[0,0];
       for(const x of mine){
-        if(x.k==='r'){if(x.a>=from_&&x.a<Math.max(to,from_+1))s.push('<u class="ribbon"></u>');continue}
+        if(x.k==='r'){if(x.a>=from_&&x.a<Math.max(to,from_+1))s.push(Silk.svg());continue}
+        if(x.k==='d'){if(+page.dataset.n<pages(x.c)&&x.a>=from_&&x.a<Math.max(to,from_+1))art_.push(Tools.lay(page,x));continue}
         if(x.b<=from_||x.a>=to)continue;const g=range(f,Math.max(x.a,from_),Math.min(x.b,to));if(!g)continue;const L=[];
         for(const r of g.getClientRects()){if(r.width<1||r.right<w.left||r.left>w.right)continue;const m=r.top+r.height/2,q=L.find(q=>Math.abs(q.m-m)<G.lh*.45);if(q){q.l=Math.min(q.l,r.left);q.r=Math.max(q.r,r.right)}else L.push({m,l:r.left,r:r.right})}
-        L.forEach((q,j)=>i.push(`<i class="p-${x.p}${x===fresh?' new':''}" style="left:${(q.l-w.left-2).toFixed(1)}px;top:${(q.m-w.top-G.fs*.66).toFixed(1)}px;width:${(q.r-q.l+4).toFixed(1)}px;height:${(G.fs*1.3).toFixed(1)}px;--j:${j}"></i>`));
+        // A big first letter stands beside its lines, so their ink starts under it.
+        const z=L[0],by=z&&f.querySelector('p.cap')&&z.r-z.l<G.lh*2?L.filter(q=>q!==z&&q.l>=z.r-6&&q.l-z.r<G.lh*.6):[];if(by.length){L.shift();by.forEach(q=>q.l=z.l)}
+        L.forEach((q,j)=>i.push(`<i class="p-${x.p}${x===fresh?' new':''}" data-pen="${pens.indexOf(x)}" style="left:${(q.l-w.left-2).toFixed(1)}px;top:${(q.m-w.top-G.fs*.66).toFixed(1)}px;width:${(q.r-q.l+4).toFixed(1)}px;height:${(G.fs*1.3).toFixed(1)}px;--j:${j}"></i>`));
         if(x.n&&x.a>=from_&&L[0])s.push(`<button class="slip p-${x.p}" data-pen="${pens.indexOf(x)}" aria-label="Your note" style="top:${(L[0].m-P.top-13).toFixed(1)}px"></button>`);
       }
-      inked.set(k,[i.join(''),s.join('')]);if(fresh)setTimeout(()=>{const v=inked.get(k);if(v)v[0]=v[0].replaceAll(' new','')});
+      inked.set(k,[i.join(''),s.join(''),art_.join('')]);if(fresh)setTimeout(()=>{const v=inked.get(k);if(v)v[0]=v[0].replaceAll(' new','')});
     }
-    const v=inked.get(k)||['',''];ink.innerHTML=v[0];slips.innerHTML=v[1];
+    const v=inked.get(k)||['','',''];ink.innerHTML=v[0];art.innerHTML=v[2];if(slips.dataset.v!==v[1]){slips.dataset.v=v[1];slips.innerHTML=v[1]}
+    if(page.parentElement.id==='book')B.classList.toggle('ribboned',!!document.querySelector('#book>.page.r .ribbon'));
   },
   ribbon(){
     const page=two?wins().l:wins().r,[a]=Pen.span(page),z=Pen.span(wins().r)[1]||a+1,on=pens.filter(x=>x.k==='r'&&x.c===ch&&x.a>=a&&x.a<Math.max(z,a+1));if(on.length){Sound.one('ribbon',.24,{rate:1.2,pan:.4});pens=pens.filter(x=>!on.includes(x));Pen.save();return}
     const at=two&&wins().r.dataset.n<pages(ch)?Math.max(a,Pen.span(wins().r)[0]):a,f=wins().r.querySelector('.flow');pens.push({k:'r',c:ch,a:at,t:f.textContent.slice(at,at+90).trim(),d:Date.now()});Pen.save();Sound.one('ribbon',.42,{pan:.4});
-    if(!calm.matches)document.querySelectorAll('#book>.page .ribbon').forEach(r=>r.animate([{transform:'translateY(-100%)'},{transform:'translateY(4%)',offset:.7},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,.8,.3,1)'}));
+    document.querySelectorAll('#book>.page .ribbon').forEach(r=>Silk.move(r,{drop:true,push:3}));
   },
   // The row of inks and what else you can do with these words.
   tools(s,close_){
@@ -83,12 +90,15 @@ const Pen={
   },
   // Everything you marked, in the order of the book.
   panel(){
-    const ink=pens.filter(x=>x.k==='h').sort((a,b)=>a.c-b.c||a.a-b.a),rib=pens.filter(x=>x.k==='r').sort((a,b)=>a.c-b.c||a.a-b.a),n=ink.length+rib.length+saved.length;
+    const ink=pens.filter(x=>x.k==='h').sort((a,b)=>a.c-b.c||a.a-b.a),rib=pens.filter(x=>x.k==='r').sort((a,b)=>a.c-b.c||a.a-b.a),art=[];
+    // Strokes made close together are one drawing.
+    for(const x of pens.filter(x=>x.k==='d').sort((a,b)=>a.c-b.c||a.a-b.a)){const l=art[art.length-1];if(l&&l.c===x.c&&x.a-l.z<500){l.z=x.a}else art.push({...x,z:x.a})}const n=ink.length+rib.length+saved.length+art.length;
     panel('Your notes',p=>{
-      if(!n){p.append(el('p','','Drag over a line to highlight it or write a note. Click a word to see what it means. Click the top corner of a page to leave a ribbon. It all collects here.'));return}
+      if(!n){p.append(el('p','','Take a marker or the pen from the edge of the desk, or drag over a line to write a note. Click a word to see what it means. Click the top corner of a page to leave a ribbon. It all collects here.'));return}
       const sec=(t,items,one)=>{if(!items.length)return;p.append(el('h3','',t));const l=el('div','list');for(const x of items){const b=el('button');one(b,x);l.append(b)}p.append(l)},go=x=>{shut();goTo(x.c,x.a)};
       sec('Ribbons',rib,(b,x)=>{b.append(el('span','rib'),(x.t||'').slice(0,64)+'…');if(book.chapters[x.c]?.t)b.append(el('small','',book.chapters[x.c].t));b.onclick=()=>go(x)});
       sec('Highlights',ink,(b,x)=>{const m=el('span','hl p-'+x.p,x.t.length>180?x.t.slice(0,178)+'…':x.t);b.append(m);if(x.n)b.append(el('em','',x.n));b.onclick=()=>go(x)});
+      sec('Drawings',art,(b,x)=>{b.append('By “'+(x.t||'').slice(0,60)+'…”');if(book.chapters[x.c]?.t)b.append(el('small','',book.chapters[x.c].t));b.onclick=()=>go(x)});
       sec('Words you looked up',saved,(b,w)=>{b.append(el('mark','',w.w),el('small','',(w.m||'').split('In this sentence:')[0].trim()));b.onclick=()=>{const f=w.s&&find(w.s);shut();if(f)goTo(...f)}});
       const all=el('button','tab ink_ all','Copy everything');all.onclick=()=>{const L=[book.title+(book.author?', '+book.author:'')];let c=-1;for(const x of ink){if(x.c!==c){c=x.c;if(book.chapters[c].t)L.push('',book.chapters[c].t)}L.push('','“'+x.t+'”');if(x.n)L.push('Note: '+x.n)}if(saved.length){L.push('','Words');for(const w of saved)L.push(`${w.w}: ${(w.m||'').split('In this sentence:')[0].trim()}`)}Host.call('copy',{text:L.join('\n')});all.textContent='Copied'};if(ink.length||saved.length)p.append(all);
     },btn('notes'));

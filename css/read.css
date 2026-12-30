@@ -53,3 +53,30 @@ html:not(.touch) .away .mob { display: none }
   .quietly .cam *, .quietly .cam *::before { animation-play-state: paused !important }
 }
 @media (prefers-reduced-motion: reduce) { .still { display: none } }
+
+/* A file is open: it lies on the desk, like in the book reader. */
+body.open { --desk: #2E4253 }
+body.open::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--desk) url(../reader/places/rain.webp) center / cover }
+body.open nav.top, body.open footer, body.open main > h2, body.open main > ul { display: none }
+body.open main { padding-top: 14px }
+body.open .tools { top: 0; margin-top: 0; padding: 0 0 0 4px; gap: 6px; align-items: flex-start; background: none; box-shadow: none; border-radius: 0 }
+body.open .tools b, body.open .tools button { min-height: 46px; display: inline-flex; align-items: center; border-radius: 0 0 11px 11px; background: #F6EEDC url(../reader/paper.webp) 0 0 / 420px; background-blend-mode: multiply; color: #2B2117; box-shadow: 0 1px 0 rgba(255,255,255,.55) inset, 0 6px 14px rgba(10,14,20,.34); font: 400 16px/1 var(--display) }
+body.open .tools b { flex: 0 1 auto; max-width: 38%; padding: 0 18px; background-color: #FFFBF2 } body.open .tools button[hidden] { display: none }
+body.open .tools button { padding: 0 17px; transition: transform .18s cubic-bezier(.2,.8,.2,1) } body.open .tools button:hover { transform: translateY(4px) } body.open .tools button:active { transform: translateY(1px) } body.open .tools button:focus-visible { outline: 3px solid #F5D34A; outline-offset: 2px }
+body.open .tools .asbook { background-color: #F5D34A } body.open .tools .at { min-height: 46px; display: inline-flex; align-items: center; margin: 0 auto 0 0; padding: 0 16px; border-radius: 0 0 11px 11px; background: rgba(24,32,42,.82); color: #F3EAD6; font: 400 15px/1 var(--read) } body.open .tools .at:empty { visibility: hidden }
+body.open .pg { margin-top: 30px; border-radius: 3px; background: #FBF8F0; box-shadow: 0 1px 2px rgba(8,12,18,.4), 3px 3px 0 -1px #EFE8D8, 4px 4px 0 -1px #B9AE98, 7px 7px 0 -2px #E8E0CE, 8px 8px 0 -2px #A99E88, 0 26px 50px rgba(8,12,18,.42) }
+body.open .pg::after { content: ""; position: absolute; inset: 0; background: url(../reader/paper.webp) 0 0 / 640px; mix-blend-mode: multiply; pointer-events: none }
+body.open #view > .sheet { margin-top: 26px; background: #FFFBF2 url(../reader/paper.webp) 0 0 / 640px; background-blend-mode: multiply; --ink: #2B2117; color: #2B2117; box-shadow: inset 16px 0 22px -18px rgba(60,40,10,.35), 3px 3px 0 -1px #EFE8D8, 4px 4px 0 -1px #B9AE98, 7px 7px 0 -2px #E8E0CE, 8px 8px 0 -2px #A99E88, 0 26px 50px rgba(8,12,18,.42) }
+body.open .mine { margin-top: 40px; padding: 26px 30px; border-radius: 6px; background: #FFFBF2; color: #2B2117; --ink: #2B2117; --ink2: #6B5B45; box-shadow: 0 18px 40px rgba(8,12,18,.4) }
+/* One question before a file opens */
+.how { width: min(820px, calc(100vw - 28px)); max-height: calc(100dvh - 28px); overflow: auto; margin: auto; padding: 34px 36px 24px; border: 0; border-radius: 14px; background: #FFFBF2 url(../reader/paper.webp) 0 0 / 640px; background-blend-mode: multiply; color: #2B2117; box-shadow: 0 2px 4px rgba(20,12,4,.3), 0 40px 90px rgba(20,12,4,.5) }
+.how::backdrop { background: rgba(28,20,10,.62) } .how h2 { margin: 0; color: #2B2117; text-align: center }
+.how .two { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 26px }
+.how .two button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; border-radius: 10px }
+.how img { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 4px rgba(20,12,4,.28), 0 14px 28px rgba(20,12,4,.26); transition: transform .24s cubic-bezier(.2,.8,.2,1) } .how .two button:hover img { transform: translateY(-6px) rotate(-.7deg) } .how .two button + button:hover img { transform: translateY(-6px) rotate(.7deg) }
+.how .two b { display: block; margin-top: 18px; font: 400 23px/1.2 var(--display) } .how .two span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.45; color: #5E4E39 }
+.how .two button:focus-visible, .how .no:focus-visible { outline: 3px solid #C98A12; outline-offset: 5px } .how .no { display: block; margin: 20px auto 0; min-height: 44px; padding: 0 20px; border: 0; background: none; color: #5E4E39; font: 700 15px var(--ui); text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
+@media (max-width: 640px) { .how { padding: 24px 20px 14px } .how .two { grid-template-columns: 1fr; gap: 22px } .how .two button { display: grid; grid-template-columns: 116px 1fr; column-gap: 16px; align-items: center } .how img { grid-row: 1 / 3; height: 92px; object-fit: cover } .how .two b { margin: 0; align-self: end; font-size: 20px } .how .two span { align-self: start; font-size: 14.5px }
+  body.open .tools { flex-wrap: nowrap; justify-content: flex-start } body.open .tools .at, body.open .tools b { display: none } body.open .tools { padding: 0 } body.open .tools button { flex: 0 0 auto; padding: 0 clamp(7px, 2vw, 12px); font-size: clamp(13px, 3.6vw, 14.5px); white-space: nowrap } body.open .tools { gap: 4px } body.open .tools .shut { margin-left: auto } }
+@media (max-width: 345px) { body.open .tools .marks { display: none } }
+@media (prefers-reduced-motion: reduce) { body.open .tools button, .how img { transition: none } }

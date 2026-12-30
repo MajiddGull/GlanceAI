@@ -51,9 +51,13 @@
           <textarea aria-label="Paste text" placeholder="Paste an article, an email or a page here"></textarea>
           <div class="acts"><button type="button" class="btn ghost" id="paste">Read the pasted text</button></div>
           <input type="file" id="file" accept="application/pdf,.pdf" hidden><p class="err" role="status"></p></div></div>
-      <p class="fine">Is it a book? <a href="read-your-book.html">Open it in the book reader</a>, with pages that turn, highlights and notes.</p>
-      <p class="fine">Your file stays in this browser and is never uploaded. When you ask about a word, only that word and the text around it are sent to get the answer, and they aren’t stored.</p></div>
-    <div class="tools" hidden><b></b><button type="button" class="marks">Hide marks</button><button type="button" class="mode">Text only</button><button type="button" class="shut">Close</button></div>
+      <p class="fine">Have an EPUB, or want a free classic? <a href="read-your-book.html">Go to the book reader</a>.</p>
+      <p class="fine">Your file is never uploaded. When you ask about a word, only that word and the text around it are sent to get the answer, and they aren’t stored.</p></div>
+    <div class="tools" hidden><b></b><span class="at" aria-live="off"></span><button type="button" class="asbook">As a book</button><button type="button" class="marks">Hide marks</button><button type="button" class="mode">Text only</button><button type="button" class="shut">Close</button></div>
+    <dialog class="how" aria-labelledby="how-t"><h2 id="how-t">How do you want to read it?</h2>
+      <div class="two"><button type="button" data-how="book"><img src="img/read/as-book.webp" width="720" height="450" alt=""><b>As a book</b><span>Turn pages, mark lines, draw, leave a bookmark. Best for books and long reading.</span></button>
+        <button type="button" data-how="page"><img src="img/read/as-pages.webp" width="720" height="450" alt=""><b>The real pages</b><span>Just as they are in the file. Best for tables, forms and pictures.</span></button></div>
+      <button type="button" class="no">Cancel</button></dialog>
     <div id="view"></div>
     <h2>What to know first</h2>
     <ul><li>You get 60 live answers a day here, for free, with no account.</li><li>Pages that are only pictures, like scans, can’t be read here yet. The Glance app on a computer can read them.</li><li>AI can be wrong. Check anything that matters, like medicine or law.</li></ul>

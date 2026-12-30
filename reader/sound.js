@@ -8,8 +8,10 @@ const Sound=(()=>{
   const now=(a,b,f)=>{let t;const go=()=>{t=setTimeout(()=>{if(!document.hidden)f();go()},(a+Math.random()*(b-a))*1000)};go();stop.push(()=>clearTimeout(t))};
   const tick=(f,v,len,type='bandpass')=>{const n=ac.sampleRate*len|0,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);const s=ac.createBufferSource(),p=ac.createStereoPanner();s.buffer=b;p.pan.value=Math.random()*1.4-.7;chain(s,filt(type,f,2),p,gain(v));s.start()};
   const sing=()=>{let t=ac.currentTime,f=2600+Math.random()*1500;const p=ac.createStereoPanner(),g=gain(0);p.pan.value=Math.random()*1.6-.8;g.connect(p).connect(out);for(let i=0,n=2+Math.random()*4|0;i<n;i++){const o=ac.createOscillator(),l=.07+Math.random()*.09;o.frequency.setValueAtTime(f*(.92+Math.random()*.2),t);o.frequency.exponentialRampToValueAtTime(f*(.85+Math.random()*.45),t+l);o.connect(g);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035,t+l*.3);g.gain.linearRampToValueAtTime(0,t+l);o.start(t);o.stop(t+l);t+=l+.04+Math.random()*.09}};
+  // A drop that falls into the cup.
+  const plip=()=>{const o=ac.createOscillator(),g=gain(0),p=ac.createStereoPanner(),t=ac.currentTime,f=520+Math.random()*700;p.pan.value=Math.random()*1.6-.8;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.9,t+.07);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+.006);g.gain.exponentialRampToValueAtTime(.0005,t+.13);o.connect(g).connect(p).connect(out);o.start(t);o.stop(t+.15)};
   const play={
-    rain(){chain(noise(7),filt('highpass',900),filt('lowpass',7000),gain(.05));chain(noise(9,1),filt('lowpass',420),gain(.22));now(.05,.3,()=>tick(1800+Math.random()*2600,.09,.03))},
+    rain(){chain(noise(7),filt('highpass',900),filt('lowpass',7000),gain(.05));chain(noise(9,1),filt('lowpass',420),gain(.22));now(.05,.3,()=>tick(1800+Math.random()*2600,.09,.03));now(.5,2.6,plip)},
     candle(){const[,,g]=chain(noise(9,1),filt('lowpass',300),gain(.3));wobble(g.gain,.13,.08);now(.12,1.1,()=>tick(900+Math.random()*3200,.05+Math.random()*.22,.012+Math.random()*.03))},
     garden(){const[,,g]=chain(noise(11,1),filt('bandpass',500,.4),gain(.16));wobble(g.gain,.07,.08);now(2,8,sing)},
     library(){chain(noise(9,1),filt('lowpass',190),gain(.2));let k=0;const t=setInterval(()=>{if(!document.hidden)tick(k++%2?1500:1900,.07,.02)},1000);stop.push(()=>clearInterval(t))},
@@ -28,6 +30,6 @@ const Sound=(()=>{
     // The sheet travels across the room with its sound.
     turn(way,quick){let n;do n='turn'+(1+Math.random()*6|0);while(n===last);last=n;this.one(n,quick?.3:.46,{pan:way*.45,to:-way*.35,rate:quick?1.15:1})},
     mark(lines,ink){if(ink==='u')return this.one('line',.34,{pan:-.1,to:.2});for(let i=0;i<Math.min(lines,6);i++)this.one('mark'+(1+(i+(last.charCodeAt(4)||0))%3),.36,{at:i*.17,pan:-.2,to:.2,rate:i%2?1.05:.97})},
-    start(place){this.quiet();ac=ac||new AudioContext();ac.resume();out=gain(0);out.connect(ac.destination);out.gain.linearRampToValueAtTime(.8,ac.currentTime+1.4);(play[place]||play.garden)();this.on=true},
+    start(place){this.quiet();if(place==='plain')return;ac=ac||new AudioContext();ac.resume();if(ac.state!=='running')addEventListener('pointerdown',()=>ac.resume(),{once:true});out=gain(0);out.connect(ac.destination);out.gain.linearRampToValueAtTime(1.15,ac.currentTime+2.4);(play[place]||play.garden)();this.on=true},
     quiet(){if(!this.on)return;const s=stop,o=out;stop=[];o.gain.cancelScheduledValues(ac.currentTime);o.gain.setTargetAtTime(0,ac.currentTime,.15);setTimeout(()=>{s.forEach(f=>{try{f()}catch{}});o.disconnect()},900);this.on=false}};
 })();

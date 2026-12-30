@@ -3,7 +3,7 @@
   var drop = document.querySelector('.drop'), view = document.getElementById('view'), tools = document.querySelector('.tools'); if (!drop) return;
   var $ = function (s) { return document.querySelector(s) }, file = $('#file'), area = drop.querySelector('textarea'), err = drop.querySelector('.err'), touch = document.documentElement.classList.contains('touch');
   var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e };
-  var hard = null, doc = null, mode = 'page', io = null, turn = 0, pages = [], name = '';
+  var hard = null, doc = null, mode = 'page', io = null, turn = 0, pages = [], name = '', ours = false, slug = '', kept = null, how = $('.how'), at = tools.querySelector('.at');
   var say = function (t) { err.textContent = t || '' };
   function loadHard() { return hard || (hard = fetch('data/hard-words.txt').then(function (r) { if (!r.ok) throw 0; return r.text() }).then(function (t) { return new Set(t.split('\n')) }).catch(function () { hard = null; return new Set() })) }
 
@@ -14,7 +14,7 @@
     p.append(text.slice(i)); return p;
   }
   function start(title) {
-    turn++; GlanceReader.close(); GlanceReader.set({ ours: ours, source: title, foot: ['Glance does this in most apps on your computer.', 'Get Glance', '#get'] }); name = title; tools.querySelector('b').textContent = title; view.replaceChildren(); drop.hidden = true; tools.hidden = false; pages = []; if (io) io.disconnect();
+    turn++; GlanceReader.close(); GlanceReader.set({ ours: ours, source: title, foot: ['Glance does this in most apps on your computer.', 'Get Glance', '#get'] }); name = title; tools.querySelector('b').textContent = title; view.replaceChildren(); drop.hidden = true; tools.hidden = false; document.body.classList.add('open'); at.textContent = ''; tools.querySelector('.asbook').hidden = !(slug || kept); pages = []; if (io) io.disconnect();
     tools.querySelector('.mode').hidden = !doc; tools.scrollIntoView({ block: 'start' }); if (window.glanceSend) glanceSend('demo'); return turn;
   }
   async function showText(paras, title) {
@@ -35,7 +35,13 @@
   }
   var lib = null; function pdfjs() { return lib || (lib = import(new URL('vendor/pdfjs/pdf.min.mjs', document.baseURI).href).then(function (m) { m.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/pdf.worker.min.mjs', document.baseURI).href; return m }).catch(function (e) { lib = null; throw e })) }
 
-  var from = 1, ours = false;
+  // The same file in the book reader. It is handed over inside this browser and taken out again at once.
+  function asBook(f) { var r = indexedDB.open('glance-hand', 1); r.onupgradeneeded = function () { r.result.createObjectStore('file') }; r.onerror = function () { openPDF(f) }; r.onsuccess = function () { var t = r.result.transaction('file', 'readwrite'); t.objectStore('file').put(f, 'now'); t.onerror = t.onabort = function () { openPDF(f) }; t.oncomplete = function () { r.result.close(); location.href = 'read-your-book.html#bring' } } }
+  function mine(f) { ours = false; from = 1; slug = ''; if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') { say('This isn’t a PDF. For an EPUB or a text file, use the book reader below.'); return } kept = f; if (how && how.showModal) how.showModal(); else openPDF(f) }
+  if (how) { how.querySelectorAll('[data-how]').forEach(function (b) { b.addEventListener('click', function () { how.close(); if (b.dataset.how === 'book') asBook(kept); else openPDF(kept) }) }); how.querySelector('.no').addEventListener('click', function () { how.close() }); how.addEventListener('click', function (e) { if (e.target === how) how.close() }) }
+  var tick = 0; addEventListener('scroll', function () { if (tick || !doc || mode !== 'page' || tools.hidden) return; tick = requestAnimationFrame(function () { tick = 0; where() }) }, { passive: true });
+  function where() { var k = view.children, a = 0, z = k.length - 1, y = innerHeight * .45; while (a < z) { var m = (a + z) >> 1; if (k[m].getBoundingClientRect().bottom < y) a = m + 1; else z = m } if (k.length) at.textContent = (a + 1) + ' of ' + k.length }
+  var from = 1;
   function letGo(d) { try { d.loadingTask.destroy() } catch (e) {} }
   async function openPDF(f) {
     say('Opening…');
@@ -54,6 +60,7 @@
     io = new IntersectionObserver(function (es) { es.forEach(function (x) { var p = x.target.pg; if (x.isIntersecting) paint(p); else if (p.done) wipe(p) }) }, { rootMargin: '1400px 0px' });
     for (var n = 1; n <= doc.numPages; n++) { var e = el('div', 'pg'); e.style.width = W + 'px'; e.style.aspectRatio = first.width + ' / ' + first.height; e.setAttribute('role', 'group'); e.setAttribute('aria-label', 'Page ' + n); e.pg = { n: n, e: e, W: W, my: my }; view.append(e); io.observe(e) }
     if (from > 1 && view.children[from - 1]) { view.children[from - 1].style.scrollMarginTop = '84px'; view.children[from - 1].scrollIntoView({ behavior: 'instant' }) }
+    where();
     async function paint(p) {
       if (p.busy || p.done) return; p.busy = true;
       try {
@@ -65,14 +72,15 @@
     }
     function wipe(p) { p.done = false; p.e.replaceChildren() }
   }
-  $('#pick').addEventListener('click', function () { file.click() }); file.addEventListener('change', function () { if (file.files[0]) { ours = false; from = 1; openPDF(file.files[0]) }; file.value = '' });
-  $('#paste').addEventListener('click', function () { var t = area.value.trim(); ours = false; if (t.length < 20) { say('Paste at least one sentence first.'); area.focus(); return } if (doc) { letGo(doc); doc = null } document.body.classList.remove('wide'); say(t.length > 200000 ? 'That’s very long, so only the first part is shown.' : ''); tools.querySelector('.marks').hidden = false; showText(split(t.slice(0, 200000)), 'Your text') });
+  $('#pick').addEventListener('click', function () { file.click() }); file.addEventListener('change', function () { if (file.files[0]) mine(file.files[0]); file.value = '' });
+  $('#paste').addEventListener('click', function () { var t = area.value.trim(); ours = false; slug = ''; kept = null; if (t.length < 20) { say('Paste at least one sentence first.'); area.focus(); return } if (doc) { letGo(doc); doc = null } document.body.classList.remove('wide'); say(t.length > 200000 ? 'That’s very long, so only the first part is shown.' : ''); tools.querySelector('.marks').hidden = false; showText(split(t.slice(0, 200000)), 'Your text') });
   ['dragenter', 'dragover'].forEach(function (n) { document.addEventListener(n, function (e) { if (!drop.hidden) { e.preventDefault(); drop.classList.add('over') } }) });
   document.addEventListener('dragleave', function (e) { if (!e.relatedTarget) drop.classList.remove('over') });
-  document.addEventListener('drop', function (e) { drop.classList.remove('over'); if (drop.hidden) return; var f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); ours = false; from = 1; openPDF(f) } });
+  document.addEventListener('drop', function (e) { drop.classList.remove('over'); if (drop.hidden) return; var f = e.dataTransfer.files[0]; if (f) { e.preventDefault(); mine(f) } });
   tools.querySelector('.mode').addEventListener('click', function () { mode = mode === 'page' ? 'text' : 'page'; show(name) });
   tools.querySelector('.marks').addEventListener('click', function () { var q = view.classList.toggle('quiet'); this.textContent = q ? 'Mark hard words' : 'Hide marks' });
-  tools.querySelector('.shut').addEventListener('click', function () { turn++; GlanceReader.close(); if (io) io.disconnect(); if (doc) { letGo(doc); doc = null } view.replaceChildren(); tools.hidden = true; drop.hidden = false; document.body.classList.remove('wide'); say('') });
+  tools.querySelector('.asbook').addEventListener('click', function () { if (slug) location.href = 'read-your-book.html#' + slug; else if (kept) asBook(kept) });
+  tools.querySelector('.shut').addEventListener('click', function () { turn++; GlanceReader.close(); if (io) io.disconnect(); if (doc) { letGo(doc); doc = null } view.replaceChildren(); tools.hidden = true; drop.hidden = false; document.body.classList.remove('wide', 'open'); scrollTo({ top: 0, behavior: 'instant' }); say('') });
   // read.html?try=chunks opens a short text to try chunks on.
   if (new URLSearchParams(location.search).get('try') === 'chunks') {
     ours = true;
@@ -84,7 +92,7 @@
   // read.html?book=jane-eyre&page=12 opens one of our own free books.
   var q = new URLSearchParams(location.search), b = q.get('book');
   if (b && /^[a-z-]{3,60}$/.test(b)) {
-    from = Math.max(1, parseInt(q.get('page'), 10) || 1); say('Opening the book…');
+    from = Math.max(1, parseInt(q.get('page'), 10) || 1); say('Opening the book…'); slug = b;
     fetch('pdf/' + b + '.pdf').then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer() }).then(function (a) { ours = true; return openPDF({ name: b.replace(/-/g, ' ').replace(/(^|\s)(?!of\b|and\b)([a-z])/g, function (m, x, y) { return x + y.toUpperCase() }) + '.pdf', arrayBuffer: function () { return Promise.resolve(a) } }) }).catch(function () { say('This book didn’t open. Check your connection and load the page again.') });
   }
 })();

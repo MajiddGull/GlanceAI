@@ -99,13 +99,20 @@
   // read-your-book.html#dracula opens that book
   function byName() { var b = /^#([a-z-]+)$/.exec(location.hash), c = b && classics.find(function (x) { return x.id === b[1] }); if (c) { history.replaceState(null, '', location.pathname); read(c, null) } }
 
+  // read-your-book.html#bring takes the PDF that was just opened on read.html
+  function brought() {
+    if (location.hash !== '#bring') return; history.replaceState(null, '', location.pathname);
+    var r = indexedDB.open('glance-hand', 1); r.onupgradeneeded = function () { r.result.createObjectStore('file') };
+    r.onsuccess = function () { var t = r.result.transaction('file', 'readwrite'), s = t.objectStore('file'), q = s.get('now'); s.clear(); t.oncomplete = function () { r.result.close(); if (q.result) add(q.result) } };
+  }
+
   // ---- hands ----
   var input = $('#file'); $('#pick').onclick = function () { input.click() }; $('#paste').onclick = function () { add() };
   input.onchange = function () { var f = input.files[0]; input.value = ''; if (f) add(f) };
   addEventListener('dragover', function (e) { if (e.dataTransfer && [].slice.call(e.dataTransfer.types).indexOf('Files') >= 0) e.preventDefault() });
   addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) { e.preventDefault(); add(f) } });
   Promise.all([fetch('reader/classics.json').then(function (r) { return r.json() }).then(function (c) { classics = c }), list()]).then(function () {
-    draw(); byName(); addEventListener('hashchange', byName);
+    draw(); byName(); brought(); addEventListener('hashchange', byName);
   });
   addEventListener('load', function () { setTimeout(warm, 1200) });
   var v = $('#film'); if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.controls = true }

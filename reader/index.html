@@ -6,19 +6,23 @@
 <link rel="stylesheet" href="reader.css">
 </head>
 <body>
-<div id="place"><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="silk"><stop offset="0" stop-color="var(--ribd)"/><stop offset=".28" stop-color="var(--rib)"/><stop offset=".48" stop-color="var(--ribl)"/><stop offset=".62" stop-color="var(--rib)"/><stop offset="1" stop-color="var(--ribd)"/></linearGradient></defs></svg>
+<div id="place"><i></i><i></i><b></b></div><canvas id="life" aria-hidden="true"></canvas>
+<header id="bar"><button data-do="close"></button><span></span>
+  <button data-do="contents">Contents</button><button data-do="notes">Notes</button><button data-do="look">Look</button><button data-do="sound" aria-label="Sounds of the place"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="on" d="M15 9c1.600 1.700 1.600 4.300 0 6M17.600 6.500c3 3 3 8 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="no" d="M15.500 9.500l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></header>
+<div id="friend"><button aria-label="Glance. How far am I?"></button></div>
 <div id="desk"><div id="book">
   <div class="block l"></div><div class="block r"></div>
   <section class="page l"></section><section class="page r"></section>
-  <div class="leaf" hidden><section class="page r front"></section><section class="page l back"></section></div>
+  <div class="leaf" hidden><div class="cast"><b></b></div><section class="page r front"></section><div class="flap"><b></b></div><section class="page l back"></section></div>
   <div class="lid" hidden><div class="front"><img alt=""></div><section class="page l back"></section></div>
 </div></div>
-<header id="bar"><button data-do="close"></button><span></span>
-  <button data-do="contents">Contents</button><button data-do="notes">Notes</button><button data-do="look">Look</button></header>
 <button id="corner" data-do="ribbon" title="Leave a ribbon here" aria-label="Leave a ribbon here"></button>
 <button id="prev" class="turn" aria-label="Page back"></button><button id="next" class="turn" aria-label="Next page"></button>
+<p id="said" role="status"></p>
+<div id="tools" role="toolbar" aria-label="Pens"></div>
 <aside id="panel" hidden></aside>
 <div id="card" role="dialog" aria-label="Meaning" aria-live="polite" hidden></div>
 <div id="add" hidden></div>
-<script src="import.js"></script><script src="sound.js"></script><script src="pen.js"></script><script src="reader.js"></script>
+<script src="import.js"></script><script src="sound.js"></script><script src="glanceai.js"></script><script src="turn.js"></script><script src="life.js"></script><script src="tools.js"></script><script src="pen.js"></script><script src="reader.js"></script>
 </body></html>

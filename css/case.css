@@ -1,0 +1,43 @@
+/* case-brief.html: a student marks the book, four strips fly out, and the brief on the wall fills up. Uses scene.css. */
+main.shelf.law:has(.room) { padding-top: 8px; margin-top: 0 } .brief-room .cam img { box-shadow: none; border-radius: 0; margin: 0 } .shelf .brief-room .desk img { aspect-ratio: auto } .brief-room, .brief-room .hero { margin-top: 0 }
+.brief-room .hero { display: block } .brief-room .hero h1 { font-size: 50px }
+.brief-room .deep { height: 560px; background: #C9A76B; container-type: size }
+.brief-room .back img { object-position: 100% 60% } .brief-room .back::after { background: linear-gradient(90deg, rgba(255,240,205,.5) 26%, rgba(255,240,205,0) 50%) }
+.brief-room .sit { --d: 7; left: 37% !important; bottom: 17% !important; height: 68% !important; aspect-ratio: 700 / 864 } .brief-room .sit::before { top: -12%; opacity: .7 }
+.brief-room .desk { --d: 20; left: auto !important; right: -20px !important; bottom: -30px !important; width: 57% !important } .brief-room .desk img { height: auto; filter: drop-shadow(-8px 6px 14px rgba(30,14,0,.36)) }
+/* the page on the wall */
+.brief-room .cam > .sheet1 { --d: 3; left: 67.5% !important; top: 5%; width: 21cqw; color: #2B2117 }
+.sheet1 div { position: relative; padding: 1.5cqw 1.3cqw 1.3cqw; background: #FFFBF0; border-radius: 3px 5px 4px 3px; box-shadow: 0 1px 0 #fff inset, 0 12px 22px rgba(20,10,0,.42), 0 2px 3px rgba(20,10,0,.3); transform: rotate(1.6deg); transform-origin: 50% 0 }
+.sheet1 div::before { content: ""; position: absolute; left: 50%; top: -.7cqw; width: 1.5cqw; height: 1.5cqw; margin-left: -.75cqw; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #E06A4E, #A33420 62%); box-shadow: 1px 4px 4px rgba(20,10,0,.4) }
+.sheet1 b { display: block; margin-top: .75cqw; font: 400 1.45cqw/1.2 var(--display) } .sheet1 b:first-child { margin-top: 0 }
+.sheet1 i { display: block; height: 2.5cqw; margin-top: .3cqw; border-radius: 2px; background: repeating-linear-gradient(transparent 0 .5cqw, rgba(43,33,23,.5) .5cqw .68cqw, transparent .68cqw 1.15cqw), var(--c); clip-path: inset(0 0 0 0) }
+.k0 { --c: #F9D85E } .k1 { --c: #F2A99F } .k2 { --c: #BFD48B } .k3 { --c: #A5CEDA }
+/* the strips */
+.brief-room .cam > .fly { --d: 14; inset: 0; pointer-events: none }
+.fly i { position: absolute; left: 0; top: 0; width: 15cqw; height: 2.6cqw; border-radius: 2px 4px 3px 2px; background: repeating-linear-gradient(transparent 0 .55cqw, rgba(43,33,23,.5) .55cqw .75cqw, transparent .75cqw 1.25cqw), var(--c); box-shadow: 0 9px 14px rgba(20,10,0,.34), inset 0 0 0 1px rgba(255,255,255,.35); opacity: 0 }
+.brief-room .away-line { margin: 18px 12px 0 } .brief-room .fine { padding: 0 12px }
+.law .shot { margin-top: 22px }
+@media (min-width: 961px) { .brief-room .lead { top: 74px; width: 360px } }
+@media (max-width: 960px) {
+  .brief-room .hero h1 { font-size: clamp(36px, 9.4vw, 52px) } .brief-room .deep { aspect-ratio: auto; max-height: none; height: clamp(340px, 56vw, 540px) } .brief-room .back img { object-position: 92% 50% }
+  .brief-room .sit { left: 12% !important } .brief-room .desk { width: 72% !important } .brief-room .cam > .sheet1 { left: 58% !important; width: 22cqw }
+}
+@media (max-width: 600px) {
+  .brief-room .sit { left: -3% !important; bottom: 25% !important; height: 58% !important } .brief-room .desk { width: 108% !important; right: -22% !important; bottom: -30px !important }
+  .brief-room .cam > .sheet1 { left: 45% !important; top: 5%; width: 33cqw } .sheet1 b { font-size: 3.1cqw; margin-top: 1.2cqw } .sheet1 i { height: 4.2cqw; background: repeating-linear-gradient(transparent 0 .9cqw, rgba(43,33,23,.5) .9cqw 1.25cqw, transparent 1.25cqw 2cqw), var(--c) } .sheet1 div { padding: 2.6cqw 2.2cqw 2.2cqw }
+  .fly i { width: 24cqw; height: 4.2cqw } .brief-room .still { right: 14px; top: 14px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brief-room .sit img { animation: r-sit 1.1s .15s var(--ease) backwards, b-lean 5s 1.3s ease-in-out infinite alternate } @keyframes b-lean { to { transform: scale(1.005, 1.012) rotate(.7deg) } }
+  .brief-room .sheet1 div { animation: b-hang 1s .5s var(--ease) backwards, b-sway 6s 1.5s ease-in-out infinite alternate } @keyframes b-hang { from { opacity: 0; transform: translateY(-40px) rotate(-5deg) } } @keyframes b-sway { to { transform: rotate(-.6deg) } }
+  .aimed .fly i { animation: b-fly 12s calc(1.6s + var(--w) * 1.9s) infinite both }
+  @keyframes b-fly {
+    0% { opacity: 0; transform: translate(var(--x0), var(--y0)) rotate(-3deg) scale(.7); animation-timing-function: cubic-bezier(.3,0,.5,1) }
+    2.5% { opacity: 1 }
+    8% { opacity: 1; transform: translate(calc(var(--x0) + 5cqw), calc(var(--y0) - 24cqh)) rotate(9deg) scale(1.12); animation-timing-function: cubic-bezier(.4,0,.3,1) }
+    15% { opacity: 1; transform: translate(var(--x1), var(--y1)) rotate(1.6deg) scale(1) }
+    16.5%, 100% { opacity: 0; transform: translate(var(--x1), var(--y1)) rotate(1.6deg) scale(1) }
+  }
+  .aimed .sheet1 i { animation: b-land 12s calc(1.6s + var(--w) * 1.9s) infinite both }
+  @keyframes b-land { 0%, 14.6% { clip-path: inset(0 100% 0 0) } 17.5%, 74% { clip-path: inset(0 0 0 0); opacity: 1 } 79%, 100% { clip-path: inset(0 0 0 0); opacity: 0 } }
+}
