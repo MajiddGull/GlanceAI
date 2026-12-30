@@ -103,6 +103,7 @@
 <script>(function () { var s = document.querySelector('.ord'), l = s.querySelector('.steps'), H = [13, 12, 14, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, 16, 17], calm = matchMedia('(prefers-reduced-motion: reduce)').matches; s.querySelector('.picks').onclick = function (e) { var b = e.target.closest('[data-o]'); if (!b) return; var h = b.dataset.o === '1', li = [].slice.call(l.children), y = li.map(function (x) { return x.offsetTop }); s.querySelectorAll('[data-o]').forEach(function (x) { x.setAttribute('aria-pressed', x === b) });
   li.slice().sort(function (a, c) { var p = +a.dataset.k, q = +c.dataset.k; return h ? H.indexOf(p) - H.indexOf(q) : p - q }).forEach(function (x) { l.append(x); x.classList.toggle('told', h && +x.dataset.k <= 11) }); s.querySelector('.new').textContent = h ? 'Homer starts with the son. The yellow part is a story that Odysseus tells at dinner.' : 'Start here if you’re lost.';
   if (!calm && l.animate) li.forEach(function (x, i) { var d = y[i] - x.offsetTop; if (d) x.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)' }) }) } })();</script>
+<script src="js/bring.js"></script>
 <script src="js/m.js" defer></script>
 </body>
 </html>

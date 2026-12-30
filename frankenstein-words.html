@@ -132,6 +132,7 @@
       <div class="next"><button type="button" class="btn ghost" data-go="2">Letter 3</button></div></section>
     </div></div>
     <div class="mine" hidden><h3>Words you looked up</h3><ul></ul><div class="acts"><button type="button" class="btn ghost">Copy the list</button></div></div>
+    <div class="more" data-more><h2>More hard words, explained</h2><ul><li><a href="frankenstein-vocabulary.html">Frankenstein word list</a></li><li><a href="free-classic-books-pdf.html">13 free classic books as PDFs</a></li><li><a href="shakespeare-translator.html">Shakespeare translator</a></li></ul></div>
     <div class="own" id="get"><h2>Take it to the rest of the book</h2>
     <p>I’m Majid. I made this page, and I made Glance, the app behind it. These are the 4 letters that open the book. There are 24 chapters after them. In your PDFs, web pages and most other apps, select a word and tap one key. A card tells you what it means in that sentence, and you’re still on your line. It’s free for 15 words a day, with no account.</p>
     <div class="acts"><a class="btn sun" href="https://apps.microsoft.com/detail/9NB65XVPJS4R?referrer=site">Get it for Windows</a><a class="btn ghost" href="https://glance-api.readwithglance.workers.dev/dl">Download for Mac</a></div>
@@ -177,6 +178,7 @@
     if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ title: document.querySelector('h1').textContent, url: u }).catch(function () {}); else navigator.clipboard.writeText(u).then(function () { done('Link copied') }, function () { done(u) }) });
 })();
 </script>
+<script src="js/bring.js"></script>
 <script src="js/m.js" defer></script>
 <style>
 .say1,.sum{margin:36px 0 0;padding:26px 28px 18px;border-radius:22px;background:var(--sheet);box-shadow:0 0 0 1px var(--line),var(--shadow)}

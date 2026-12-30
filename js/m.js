@@ -1,6 +1,7 @@
 // Cookie-free visit counter. Sends only: the page path, the referring site's domain, an outreach
 // tag from ?ref= (letters, numbers, - and _), whether a download, buy or "Send to my Mac" button was clicked,
 // whether the launch video was played (started, half, to the end), whether the live demo was tried,
+// whether a free book PDF was opened, whether the page was open for 30 seconds,
 // and which parts of the home page came on screen (section names only, once each).
 // No cookies and no IP kept. Nothing is stored on visitors' devices, except the owner's opt-out switch below.
 // Not loaded on the thank-you page.
@@ -45,12 +46,19 @@
       var pg = document.getElementById('page');
       if (pg) ['pointerup', 'keyup'].forEach(function (n) { pg.addEventListener(n, function () { first('demo'); }); });
     }
+    // Quizzes, translators and other tools: counted once per visit when someone really uses one. Never what they typed or picked.
+    if (!/^\/(index\.html)?$/.test(location.pathname)) ['pointerup', 'keyup'].forEach(function (n) {
+      document.addEventListener(n, function (e) { if (e.isTrusted && e.target.closest && e.target.closest('main button, main input, main textarea, main select, main [role="button"]')) first('demo'); }, true);
+    });
+    // Did somebody really read? Once, after 30 seconds with the page in front. Robots rarely stay.
+    var sec = 0, tick = setInterval(function () { if (document.visibilityState === 'visible' && ++sec >= 30) { clearInterval(tick); first('stay'); } }, 1000);
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
       if (!a) return;
       if (/workers\.dev\/dl|Glance\.dmg/.test(a.href) && !document.documentElement.classList.contains('not-mac')) send('download');
       else if (/dodopayments\.com\/buy/.test(a.href)) send('buy');
       else if (/apps\.microsoft\.com/.test(a.href)) send('store');
+      else if (/\/pdf\/[a-z0-9-]+\.pdf$/.test(a.pathname)) send('pdf');
     }, true);
   } catch (e) {}
 })();

@@ -116,6 +116,7 @@
   box.onclick = pick; box.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e) } }; r.oninput = draw; draw();
   document.querySelector('.jo').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; b.nextElementSibling.hidden = false; b.remove() };
 })();</script>
+<script src="js/bring.js"></script>
 <script src="js/m.js" defer></script>
 </body>
 </html>
