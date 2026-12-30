@@ -133,7 +133,7 @@ async function getBook(id){
 }
 async function open(o){
   // o: {entry, from, prefs, words, find}
-  opening=true;shut();$('#add').hidden=true;B.classList.toggle('win',!!o.win);Object.assign(prefs,o.prefs||{});entry={...o.entry};from=o.from;saved=o.words||[];if(entry.place)prefs.place=entry.place;
+  opening=true;shut();$('#add').hidden=true;B.classList.toggle('win',!!o.win);Object.assign(prefs,o.prefs||{});entry={...o.entry};from=o.from;saved=o.words||[];if(entry.place)prefs.place=entry.place;else if(!prefs.chosen&&(o.night??matchMedia('(prefers-color-scheme: dark)').matches))prefs.place='candle';
   try{book=await getBook(entry.id)}catch(e){book=null}
   if(!book){opening=false;Host.call('closed',{error:'This book didn’t open. Try adding it again.'});return false}
   place(prefs.place);plain=[];Tools.ready();Friend.ready();B.classList.toggle('alone',prefs.friend===false);await Pen.load();$('[data-do=close]').textContent=o.back||'Library';ch=Math.min(entry.ch||0,book.chapters.length-1);pg=0;

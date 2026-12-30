@@ -1,0 +1,34 @@
+/* Scenes for an open PDF: five places, three kinds of page. */
+.how b, .how h2 { color: #2B2117 }
+body.open[data-scene=candle] { --desk: #1D0F06 } body.open[data-scene=library] { --desk: #14301F } body.open[data-scene=sea] { --desk: #E3C68F } body.open[data-scene=garden] { --desk: #90A67B }
+body.open[data-scene=candle]::before { background-image: url(../reader/places/candle.webp) } body.open[data-scene=library]::before { background-image: url(../reader/places/library.webp) } body.open[data-scene=sea]::before { background-image: url(../reader/places/sea.webp) } body.open[data-scene=garden]::before { background-image: url(../reader/places/garden.webp) }
+body.open[data-tone] { --sheet: #FFFBF2; --ink: #2B2117; --ink2: #5A4D3E; --ink3: #6A5C4A; --line: rgba(43,33,23,.14) }
+body.open[data-tone=night] { --sheet: #2B1E13; --ink: #F1E2C4; --ink2: #D0BC97; --ink3: #B7A17C; --line: rgba(241,226,196,.16) }
+/* light that falls on the desk and on the page */
+.glow { display: none } body.open[data-scene=candle] .glow, body.open[data-scene=library] .glow { display: block; position: fixed; inset: 0; z-index: 7; pointer-events: none; background: radial-gradient(62vmax 58vmax at 88% 6%, rgba(255,166,64,.2), rgba(255,140,40,.05) 46%, transparent 72%); mix-blend-mode: screen }
+body.open[data-scene=library] .glow { background: radial-gradient(56vmax 50vmax at 90% 8%, rgba(255,226,140,.18), transparent 68%) }
+/* warm: the white of the page becomes cream, pictures keep their colours */
+body.open[data-tone=warm] .pg { background: #F4E7CB } body.open[data-tone=warm] .pg canvas { mix-blend-mode: multiply } body.open[data-tone=warm] #view > .sheet { background-color: #F7ECD3 }
+/* night: dark brown paper with cream letters */
+body.open[data-tone=night] .pg { background: #23170D; box-shadow: 0 1px 0 rgba(255,214,150,.16) inset, 0 0 0 1px rgba(0,0,0,.4), 4px 4px 0 -1px #3B2A1B, 5px 5px 0 -1px #120A05, 8px 8px 0 -2px #35251A, 9px 9px 0 -2px #120A05, 0 34px 70px rgba(0,0,0,.6) }
+body.open[data-tone=night] .pg canvas { filter: invert(1) hue-rotate(180deg) sepia(.38) brightness(.93); mix-blend-mode: screen }
+body.open[data-tone=night] .pg::after { opacity: .22; mix-blend-mode: multiply } body.open[data-tone=night] .pg .hl { background: rgba(245,190,70,.34); mix-blend-mode: normal }
+body.open[data-tone=night] #view > .sheet { background: radial-gradient(120% 700px at 96% 0, #3A2716, transparent 70%), #23170D; --ink: #F1E2C4; color: #F1E2C4; box-shadow: 0 1px 0 rgba(255,214,150,.16) inset, 4px 4px 0 -1px #3B2A1B, 5px 5px 0 -1px #120A05, 8px 8px 0 -2px #35251A, 9px 9px 0 -2px #120A05, 0 34px 70px rgba(0,0,0,.6) }
+body.open[data-tone=night] .tools b, body.open[data-tone=night] .tools button { background: linear-gradient(#3B2917, #2C1D10); color: #F1E2C4; box-shadow: 0 1px 0 rgba(255,220,160,.2) inset, 0 6px 14px rgba(0,0,0,.45) }
+body.open[data-tone=night] .tools .asbook { background: linear-gradient(#EDB64C, #D3922B); color: #23160A } body.open[data-tone=night] .mine { background: #2B1E13; color: #F1E2C4; --ink: #F1E2C4; --ink2: #D0BC97 }
+body.open[data-tone=night] .gcard { box-shadow: 0 0 0 1px rgba(255,214,150,.22), 0 30px 70px rgba(0,0,0,.6) } body.open[data-tone] .gcard .left { color: #B3261E } body.open[data-tone=night] .gcard .left { color: #FF9A8C }
+/* the little box of scenes */
+.scenes { position: fixed; top: 62px; right: max(20px, calc((100vw - 1000px) / 2)); z-index: 30; width: 396px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 80px); overflow: auto; padding: 22px; border-radius: 16px; background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0,0,0,.5) } .scenes[hidden] { display: none }
+.scenes h2 { margin: 0 0 14px; font: 400 23px/1.2 var(--display); color: var(--ink) } .scenes .five { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 12px }
+.scenes button { border: 0; padding: 0; background: none; color: var(--ink); font: 700 14.5px/1.3 var(--ui); text-align: left; cursor: pointer } .scenes .five i { display: block; aspect-ratio: 4 / 3; margin-bottom: 7px; border-radius: 10px; background: center / cover; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2), 0 5px 12px rgba(0,0,0,.24); transition: transform .2s cubic-bezier(.2,.8,.2,1) } .scenes .five button:hover i { transform: translateY(-3px) rotate(-.8deg) }
+.scenes [aria-pressed=true] i { outline: 3px solid #E0A63A; outline-offset: 2px } .scenes .three { display: flex; gap: 8px; margin: 20px 0 0; padding-top: 18px; border-top: 1px solid var(--line) } .scenes .three button { flex: 1; min-height: 44px; border-radius: 10px; text-align: center; box-shadow: inset 0 0 0 1.5px var(--line) }
+.scenes .three [data-tone=white] { background: #fff; color: #222 } .scenes .three [data-tone=warm] { background: #F4E7CB; color: #2B2117 } .scenes .three [data-tone=night] { background: #281B11; color: #F1E2C4 } .scenes .three [aria-pressed=true] { box-shadow: 0 0 0 3px #E0A63A }
+.scenes .snap { display: block; width: 100%; min-height: 48px; margin-top: 18px; border-radius: 12px; background: #F5D34A; color: #2B2117; text-align: center; font-size: 16px } .scenes p { margin: 10px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink2) } .scenes button:focus-visible { outline: 3px solid #E0A63A; outline-offset: 3px }
+@media (max-width: 640px) { .scenes { top: auto; bottom: 10px; left: 12px; right: 12px; width: auto } body.open .tools .marks { display: none } }
+@media (prefers-reduced-motion: no-preference) { body.open[data-scene=candle] .glow { animation: flick 5.2s ease-in-out infinite } @keyframes flick { 0%, 100% { opacity: .92 } 18% { opacity: 1 } 31% { opacity: .84 } 44% { opacity: .97 } 63% { opacity: .88 } 80% { opacity: 1 } } .scenes:not([hidden]) { animation: r-up .26s cubic-bezier(.2,.8,.2,1) } @keyframes r-up { from { opacity: 0; transform: translateY(12px) } } }
+@media print { .glow, .scenes { display: none !important } }
+/* the front of the page at night */
+@media (prefers-color-scheme: dark) {
+  .back img, .sit img, .desk img, .away .pic { filter: brightness(.66) saturate(.94) } .sit::before { background: radial-gradient(circle, rgba(255,206,110,.62), rgba(255,180,80,.2) 40%, transparent 68%); mix-blend-mode: screen }
+  @media (min-width: 961px) { .back::after { background: linear-gradient(90deg, rgba(28,15,5,.9) 18%, rgba(28,15,5,.5) 44%, rgba(28,15,5,0) 66%) } .lead h1 { color: #FBEBCB } .room .lead .sub { color: #E9D6B2 } .lead .btn.sun { background: #F5D34A; color: #2B2117; box-shadow: 0 6px 0 #A77A14 } .lead .btn.ghost { background: rgba(255,240,210,.14); color: #FBEBCB; box-shadow: inset 0 0 0 1.5px rgba(255,235,200,.4) } }
+}
