@@ -17,6 +17,11 @@ body{--paper:#F5F3EC;--ink:#26303A;--soft:#5E6A74;--accent:#4A6272;--edge:#D9D5C
 body[data-place=candle]{--paper:#2C2016;--ink:#EAD9B9;--soft:#B39B78;--accent:#DDA44E;--edge:#46341F;--text:Garamond;--head:Garamond;--k:1.13;--mark:#7A5714;--shade:0,0,0}
 body[data-place=garden]{--paper:#FFFCF2;--ink:#32362A;--soft:#6A6F5C;--accent:#A24A62;--edge:#E4DEC8;--text:Alegreya;--head:Alegreya;--k:1.08;--shade:52,60,34}
 body[data-place=library]{--paper:#F0E1C0;--ink:#2C2015;--soft:#6F5A3E;--accent:#7A2A22;--edge:#CDB684;--text:Caslon;--head:Fell;--k:.93;--mark:#F7CB52;--shade:40,24,8}
+body[data-place=cafe]{--paper:#FBF3E4;--ink:#33231A;--soft:#7A6250;--accent:#A34E2C;--edge:#E2D2B6;--text:Crimson;--head:Young;--k:1.09;--shade:60,34,14;--rib:#A34E2C;--ribl:#D08058;--ribd:#6D2F18;--po:#8A5A34;--po2:#6A4224;--st:#E8CFA8}
+body[data-place=magic]{--paper:#EFE3C6;--ink:#2B1E33;--soft:#6B5872;--accent:#6A3C8E;--edge:#CDBB90;--text:Caslon;--head:Fell;--k:.93;--mark:#F3CE5C;--shade:30,16,44;--rib:#5B2E86;--ribl:#8F63BC;--ribd:#371854;--po:#3D2A56;--po2:#2A1B3E;--st:#C9A44C}
+body[data-place=law]{--paper:#F7F0E1;--ink:#2A1A16;--soft:#6F574C;--accent:#7E1F26;--edge:#DBCBAC;--text:Garamond;--head:Garamond;--k:1.13;--shade:46,14,8;--rib:#8C1C28;--ribl:#BC4A55;--ribd:#560D16;--po:#5C2A20;--po2:#431C15;--st:#C99A6A}
+body[data-place=doctor]{--paper:#FFFFFF;--ink:#1F3438;--soft:#5A7276;--accent:#0F7577;--edge:#D9E6E4;--shade:20,60,62;--rib:#B5432F;--ribl:#DB7A66;--ribd:#7C2617;--po:#4C8E90;--po2:#357072;--st:#D8ECEA}
+body[data-place=lab]{--paper:#FBFBF6;--ink:#22303A;--soft:#5E6D78;--accent:#176B70;--edge:#D8DDDC;--shade:14,26,36;--rib:#C08A1E;--ribl:#E4B954;--ribd:#805A0C;--po:#4A5C6C;--po2:#364653;--st:#CBD6DD}
 body[data-place=sea]{--paper:#FFFDF7;--ink:#20383C;--soft:#587074;--accent:#17727A;--edge:#E6DECB;--text:Crimson;--head:Young;--k:1.09;--shade:70,50,20}
 
 /* Ink. Light papers take light markers, candlelight takes deep ones. */

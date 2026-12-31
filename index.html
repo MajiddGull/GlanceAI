@@ -88,6 +88,7 @@ dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
 dialog.after.easy { width: min(460px, calc(100vw - 32px)) }
 dialog.after.easy .in { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 34px 32px 22px }
 dialog.after.easy h2, dialog.after.easy p { margin: 0; text-wrap: balance }
+dialog.after.easy .btn[hidden] { display: none }
 dialog.after.easy .hi { width: 72px; height: 72px }
 dialog.after.easy .btn { width: 100%; height: 54px; font-size: 17px; justify-content: center }
 dialog.after.easy .tip { margin-top: 4px }
@@ -523,7 +524,8 @@ dialog.after .callme .tip { margin: 14px 0 0 }
   <div class="in">
     <img class="hi" src="img/icon-192.png" width="72" height="72" alt="">
     <h2 id="after-h" tabindex="-1" autofocus>Glance is downloading. Let’s set it up together.</h2>
-    <p class="why">Pick a time, and I’ll set it up with you on a short video call. It’s free.</p>
+    <p class="why" id="after-p">Pick a time, and I’ll set it up with you on a short video call. It’s free.</p>
+    <a class="btn sun" id="afterDl" href="https://glance-api.readwithglance.workers.dev/dl" hidden>Download Glance for Mac</a>
     <a class="btn sun" id="afterCall" href="https://calendly.com/maajidgull/30min?utm_source=site&amp;utm_content=download" target="_blank" rel="noopener">Book a setup call with Majid</a>
     <a class="btn ghost" id="afterGuide" href="glance-setup-guide.pdf" download>Download the setup guide (PDF)</a>
     <p class="tip">Your Mac will say it can’t check Glance. It says that about apps that aren’t registered with Apple yet. The guide shows what to click.</p>
@@ -877,13 +879,18 @@ dialog.after .callme .tip { margin: 14px 0 0 }
 (() => {
   const d = document.getElementById('after'), bar = document.getElementById('stuck');
   if (!d || !d.showModal || window.GLANCE_MOBILE || document.documentElement.classList.contains('not-mac') || document.documentElement.classList.contains('is-win')) return;
-  const open = () => { if (bar) bar.hidden = true; if (!d.open) d.showModal() };
-  document.querySelectorAll('a[href*="workers.dev/dl"]').forEach(a => a.addEventListener('click', () => setTimeout(open, 400)));
+  // Two ways in: a real download has started, or somebody only asked for help. Say "downloading" only in the first.
+  const h = document.getElementById('after-h'), p = document.getElementById('after-p'), dl = document.getElementById('afterDl'), call = document.getElementById('afterCall');
+  const open = started => {
+    h.textContent = started ? 'Glance is downloading. Let’s set it up together.' : 'Let’s set up Glance together.';
+    p.textContent = started ? 'Pick a time, and I’ll set it up with you on a short video call. It’s free.' : 'Click Download first. Then pick a time, and I’ll set it up with you on a short video call. It’s free.';
+    dl.hidden = started; call.className = started ? 'btn sun' : 'btn ghost'; if (bar) bar.hidden = true; if (!d.open) d.showModal() };
+  document.querySelectorAll('a[href*="workers.dev/dl"]').forEach(a => a.addEventListener('click', () => setTimeout(() => open(true), 400)));
   const ok = document.getElementById('afterOk'); if (ok) ok.addEventListener('click', () => d.close());
   const say = (id, ev) => { const a = document.getElementById(id); if (a) a.addEventListener('click', () => window.glanceSend && glanceSend(ev)) }; say('afterCall', 'call'); say('afterGuide', 'guide');
   d.addEventListener('close', () => { if (bar && !bar.dataset.dismissed) bar.hidden = false });
   if (bar) {
-    bar.querySelector('.open').addEventListener('click', open);
+    bar.querySelector('.open').addEventListener('click', () => open(false));
     bar.querySelector('.x').addEventListener('click', () => { bar.hidden = true; bar.dataset.dismissed = '1' });
   }
 })();

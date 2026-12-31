@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const calm=matchMedia('(prefers-reduced-motion: reduce)'),B=document.body,root=document.documentElement.style;
 const Host={call:(cmd,a={})=>{const m={cmd,...a};if(window.webkit?.messageHandlers?.reader)return webkit.messageHandlers.reader.postMessage(m);if(parent!==window&&parent.readerCall)return Promise.resolve(parent.readerCall(m));return Promise.resolve(window.mockHost?.(m)??null)}};
-const PLACES=[['rain','Rainy day','#F5F3EC','#26303A','Young'],['candle','Candlelight','#2C2016','#EAD9B9','Garamond'],['garden','Garden','#FFFCF2','#32362A','Alegreya'],['library','Old library','#F0E1C0','#2C2015','Fell'],['sea','By the sea','#FFFDF7','#20383C','Young'],['plain','Just the page','#FFFFFF','#2B2117','Literata']];
+const PLACES=[['rain','Rainy day','#F5F3EC','#26303A','Young'],['candle','Candlelight','#2C2016','#EAD9B9','Garamond'],['garden','Garden','#FFFCF2','#32362A','Alegreya'],['library','Old library','#F0E1C0','#2C2015','Fell'],['sea','By the sea','#FFFDF7','#20383C','Young'],['cafe','Café','#FBF3E4','#33231A','Young'],['magic','Magic school','#EFE3C6','#2B1E33','Fell'],['law','Law office','#F7F0E1','#2A1A16','Garamond'],['doctor','Doctor’s desk','#FFFFFF','#1F3438','Literata'],['lab','Research lab','#FBFBF6','#22303A','Literata'],['plain','Just the page','#FFFFFF','#2B2117','Literata']];
 let plain=[],book=null,entry=null,ch=0,pg=0,two=true,busy=null,prefs={place:'rain',size:19,chosen:false},saved=[],from=null,opening=false;
 const wins=()=>({l:$('#book>.page.l'),r:$('#book>.page.r'),f:$('.leaf .front'),b:$('.leaf .back'),k:$('.lid .back')});
 

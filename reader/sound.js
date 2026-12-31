@@ -19,6 +19,9 @@ const Sound=(()=>{
     rain(){chain(noise(7),filt('highpass',900),filt('lowpass',7000),gain(.05));chain(noise(9,1),filt('lowpass',low(420)),gain(.22));now(.05,.3,()=>tick(1800+Math.random()*2600,.09,.03));now(.5,2.6,plip)},
     candle(){const[,,g]=chain(noise(9,1),filt('lowpass',low(300)),gain(.3));wobble(g.gain,.13,.08);now(.12,1.1,()=>tick(900+Math.random()*3200,.05+Math.random()*.22,.012+Math.random()*.03))},
     garden(){const[,,g]=chain(noise(11,1),filt('bandpass',500,.4),gain(.16));wobble(g.gain,.07,.08);now(2,8,sing)},
+    cafe(){chain(noise(9,1),filt('lowpass',low(380)),gain(.26));const[,,g]=chain(noise(13,1),filt('bandpass',430,.6),gain(.12));wobble(g.gain,.11,.06);now(1.6,6,()=>tick(3400+Math.random()*1800,.1,.05));now(5,14,()=>tick(2300,.12,.12))},
+    magic(){play.candle();now(5,13,()=>{for(let i=0;i<4;i++)setTimeout(()=>ac&&plip(),i*110)})},
+    law(){play.library()},doctor(){play.library()},lab(){chain(noise(9,1),filt('lowpass',low(230)),gain(.22));now(.7,3.4,plip)},
     library(){chain(noise(9,1),filt('lowpass',low(190)),gain(.2));let k=0;const t=setInterval(()=>{if(!document.hidden)tick(k++%2?1500:1900,.07,.02)},1000);stop.push(()=>clearInterval(t))},
     sea(){for(const[hz,v,f]of[[.09,.16,900],[.063,.12,1700]]){const[,,g]=chain(noise(11),filt('lowpass',f),gain(v*.3));wobble(g.gain,hz,v*.27)}chain(noise(9,1),filt('lowpass',low(240)),gain(.26))}
   };

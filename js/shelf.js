@@ -12,6 +12,8 @@
   function run(store, mode, f) { return db.then(function (d) { return new Promise(function (ok, no) { var t = d.transaction(store, mode), q = f(t.objectStore(store)); t.oncomplete = function () { ok(q && q.result) }; t.onerror = t.onabort = function () { no(t.error) } }) }) }
   var get = function (s, k) { return run(s, 'readonly', function (o) { return o.get(k) }).catch(function () { return null }) };
   var put = function (s, k, v) { return run(s, 'readwrite', function (o) { return o.put(v, k) }) };
+  // The first time, a case opens at the law desk, and a PDF at the desk picked on read.html.
+  var desk = document.body.dataset.desk || ''; try { desk = desk || localStorage.getItem('gl-scene') || '' } catch (e) {}
   var prefs = {}; try { prefs = JSON.parse(localStorage.getItem('glance-look') || '{}') } catch (e) {}
 
   var classics = [], mine = [], frame = null, ready = false, waiting = [], opened = false, now = null;
@@ -41,7 +43,7 @@
   function seen(id) { var n = document.querySelector('.bk[data-id="' + CSS.escape(id) + '"] .cv'); if (!n) return null; var r = n.getBoundingClientRect(); return r.width > 10 && r.top > -60 && r.bottom < innerHeight + 120 ? { x: r.x, y: r.y, w: r.width, h: r.height } : null }
   function read(e, from) {
     if (opened) return; opened = true; now = e; count(/^my-/.test(e.id) ? 'bring' : 'pdf'); var r = from && from.getBoundingClientRect(); history.pushState({ book: 1 }, '');
-    Promise.all([get('shelf', e.id), get('words', e.id)]).then(function (x) { when(function () { frame.contentWindow.Reader.open({ entry: Object.assign({}, x[0] || e, { cover: new URL(picture(x[0] || e), location.href).href }), from: r ? { x: r.x, y: r.y, w: r.width, h: r.height } : null, prefs: prefs, words: x[1] || [], win: true, back: 'Close' }) }) });
+    Promise.all([get('shelf', e.id), get('words', e.id)]).then(function (x) { when(function () { frame.contentWindow.Reader.open({ entry: Object.assign(desk && !prefs.chosen ? { place: desk } : {}, x[0] || e, { cover: new URL(picture(x[0] || e), location.href).href }), from: r ? { x: r.x, y: r.y, w: r.width, h: r.height } : null, prefs: prefs, words: x[1] || [], win: true, back: 'Close' }) }) });
   }
   window.readBook = read;
   function add(file) { if (opened) return; if (window.GlancePro && !GlancePro.room(mine.filter(function (e) { return /^my-/.test(e.id) && e.id !== 'my-carlill' }).length, function () { add(file) })) return; opened = true; count('bring'); history.pushState({ book: 1 }, ''); when(function () { show(); frame.contentWindow.Reader.add({ win: true, blob: file }) }) }
