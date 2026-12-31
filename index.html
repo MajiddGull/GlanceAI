@@ -85,6 +85,13 @@ dialog.after .pics { display: grid; grid-template-columns: 1fr 1.5fr; gap: 12px;
 dialog.after .pics img { width: 100%; height: auto; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line), 0 2px 8px rgba(0,0,0,.08) }
 dialog.after .acts { display: flex; gap: 10px; flex-wrap: wrap }
 dialog.after .btn { height: 46px; padding: 0 20px; font-size: 15px }
+dialog.after.easy { width: min(460px, calc(100vw - 32px)) }
+dialog.after.easy .in { display: grid; justify-items: center; text-align: center; gap: 12px; padding: 34px 32px 22px }
+dialog.after.easy h2, dialog.after.easy p { margin: 0; text-wrap: balance }
+dialog.after.easy .hi { width: 72px; height: 72px }
+dialog.after.easy .btn { width: 100%; height: 54px; font-size: 17px; justify-content: center }
+dialog.after.easy .tip { margin-top: 4px }
+dialog.after.easy .no { min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--ink2); font: 700 15px/1 inherit; font-family: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
 @media (max-width: 520px) { dialog.after .pics { grid-template-columns: 1fr } dialog.after .pics img:first-child { max-width: 200px } dialog.after .in { padding: 24px 20px 20px } }
 #stuck { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 40; display: flex; align-items: center; gap: 6px;
   background: var(--ink); color: var(--paper); border-radius: 999px; padding: 6px 6px 6px 18px; font: 700 14.5px var(--ui); box-shadow: 0 10px 30px rgba(0,0,0,.25); max-width: calc(100vw - 24px) }
@@ -512,34 +519,18 @@ dialog.after .callme .tip { margin: 14px 0 0 }
 </div></section>
 </main>
 
-<dialog class="after" id="after" aria-labelledby="after-h">
+<dialog class="after easy" id="after" aria-labelledby="after-h">
   <div class="in">
-    <h2 id="after-h" tabindex="-1" autofocus>Your download has started</h2>
-    <p class="why">One heads-up from me, the developer. The first time you open Glance, your Mac will say: <q>Apple could not verify “Glance” is free of malware that may harm your Mac or compromise your privacy.</q> Apple shows that exact sentence for every app it hasn't checked, and Glance isn't in the App Store yet. Here's how to open it:</p>
-    <div class="safe mac"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F8A4C"/><path d="M7 12.4l3.2 3.1L17 8.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Safe to download</b><span>Apple’s warning means Apple hasn’t checked Glance yet, not that anything harmful was found. You see it once; updates open normally.</span><ul><li>Reads only the text you select, and only when you tap Option</li><li>No account, no tracking, no ads</li><li>Switch off its access any time in System Settings</li><li>Uninstalls cleanly in a minute (<a href="install.html#uninstall">how</a>)</li></ul></div></div>
-    <ol>
-      <li>Open Glance.dmg and drag Glance onto the <b>Applications</b> folder. Then open Applications (in Finder's sidebar) and double-click Glance there.</li>
-      <li>When the warning appears, click <b>Done</b>, not Move to Trash.</li>
-      <li>Open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. macOS asks for your password or Touch ID and shows the warning one last time. This time click <b>Open Anyway</b>.</li>
-    </ol>
-    <div class="callme">
-      <p><b>Stuck anywhere? I'll set it up with you.</b> Most people get stuck on that warning, and that's normal. On a short video call I'll walk you through it, and you'll be reading in a few minutes.</p>
-      <a class="btn sun" href="https://calendly.com/maajidgull/30min?utm_source=site&amp;utm_content=download" target="_blank" rel="noopener">Book a free setup call with Majid</a>
-      <p class="tip">Or message me on X at <a href="https://x.com/MajidGulll" rel="noopener">@MajidGulll</a>, or email <a href="mailto:readwithglance@gmail.com">readwithglance@gmail.com</a>.</p>
-    </div>
-    <p class="tip">Don't see Open Anyway? Double-click Glance in Applications again, click Done, then go straight back to Privacy &amp; Security.</p>
-    <p class="tip">Needs a Mac with an M1 chip or newer.</p>
-    <div class="pics">
-      <img src="img/gatekeeper.png" width="260" height="268" alt="The warning: “Glance” Not Opened, with Move to Trash and Done buttons. Click Done.">
-      <img src="img/open-anyway.png" width="480" height="180" alt="Privacy and Security in System Settings, with the Open Anyway button for Glance.">
-    </div>
-    <div class="acts">
-      <button class="btn sun" type="button" id="afterOk">Got it</button>
-      <a class="btn ghost" href="install.html#s3" target="_blank" rel="noopener">Full setup guide</a>
-    </div>
+    <img class="hi" src="img/icon-192.png" width="72" height="72" alt="">
+    <h2 id="after-h" tabindex="-1" autofocus>Glance is downloading. Let’s set it up together.</h2>
+    <p class="why">Pick a time, and I’ll set it up with you on a short video call. It’s free.</p>
+    <a class="btn sun" id="afterCall" href="https://calendly.com/maajidgull/30min?utm_source=site&amp;utm_content=download" target="_blank" rel="noopener">Book a setup call with Majid</a>
+    <a class="btn ghost" id="afterGuide" href="glance-setup-guide.pdf" download>Download the setup guide (PDF)</a>
+    <p class="tip">Your Mac will say it can’t check Glance. It says that about apps that aren’t registered with Apple yet. The guide shows what to click.</p>
+    <button type="button" class="no" id="afterOk">I’ll do it myself</button>
   </div>
 </dialog>
-<div id="stuck" role="region" aria-label="Setup help" hidden><span>Stuck on the Apple warning?</span><button class="open" type="button">See the 3 steps</button><button class="x" type="button" aria-label="Dismiss">×</button></div>
+<div id="stuck" role="region" aria-label="Setup help" hidden><span>Want help setting up Glance?</span><button class="open" type="button">Yes, help me</button><button class="x" type="button" aria-label="Dismiss">×</button></div>
 
 <div class="foot-in"><div class="wrap nav-in">
   <footer>
@@ -889,6 +880,7 @@ dialog.after .callme .tip { margin: 14px 0 0 }
   const open = () => { if (bar) bar.hidden = true; if (!d.open) d.showModal() };
   document.querySelectorAll('a[href*="workers.dev/dl"]').forEach(a => a.addEventListener('click', () => setTimeout(open, 400)));
   const ok = document.getElementById('afterOk'); if (ok) ok.addEventListener('click', () => d.close());
+  const say = (id, ev) => { const a = document.getElementById(id); if (a) a.addEventListener('click', () => window.glanceSend && glanceSend(ev)) }; say('afterCall', 'call'); say('afterGuide', 'guide');
   d.addEventListener('close', () => { if (bar && !bar.dataset.dismissed) bar.hidden = false });
   if (bar) {
     bar.querySelector('.open').addEventListener('click', open);
