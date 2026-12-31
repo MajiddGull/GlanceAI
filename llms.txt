@@ -1,6 +1,6 @@
 # Glance
 
-> Glance is a Mac and Windows app. Point at a word, press one key, and see what it means in that sentence. The site also has free pages that explain hard words in old books, the King James Bible, Shakespeare, contracts and essays.
+> Glance explains a hard word in the exact sentence you are reading. There are two ways to use it. 1) A Mac and Windows app: point at a word in any app, press one key, see the meaning. 2) Free in the browser, nothing to install: open your own PDF or book and tap a word, read a research paper or a contract in simple words, fill a case brief from a judgment, or read classic books with the hard words explained.
 
 - [Home](https://readwithglance.app/): what the app does and what it costs
 - [Set up](https://readwithglance.app/install.html): how to install it
