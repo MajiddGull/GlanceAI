@@ -8,6 +8,15 @@
     <!-- Each release adds an <item> here with sparkle:version (CFBundleVersion) and an
          enclosure signed with: swift scripts/update-sign.swift sign build/Glance.zip -->
     <item>
+      <title>Glance 1.0.13</title>
+      <description><![CDATA[<h3>Five new desks to read at</h3><ul><li>A café, a magic school, a law office, a doctor's desk and a research lab. Open a book, then pick one under Look.</li><li>Everything on the desk moves when you click it, and each desk has its own sound.</li></ul>]]></description>
+      <pubDate>Thu, 31 Dec 2026 09:49:02 +0000</pubDate>
+      <sparkle:version>20261231151852</sparkle:version>
+      <sparkle:shortVersionString>1.0.13</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure url="https://github.com/MajiddGull/GlanceAI/releases/download/v1.0.13/Glance.zip" sparkle:edSignature="J98L2ZeTGG2JaPp+L5sFg7T1s/9gbMT9TaXpUK4vTq5Qe2ZaXDJ/g7YE/k0VFaDgLYUCcQSwdGlSju5NP3ivBw==" length="19852107" type="application/octet-stream"/>
+    </item>
+    <item>
       <title>Glance 1.0.12</title>
       <description><![CDATA[<h3>Read whole books and research papers in Glance</h3><ul><li>Research: 10 famous papers, starting with Attention Is All You Need. Each has a simple guide on where to start.</li><li>Read your own books and PDFs, or a free classic. Click a word, or drag over a hard sentence.</li><li>Pinch to zoom in papers.</li><li>Five places to read in, with a reading timer.</li><li>Click Glance: it can read the page aloud or quiz you on your words.</li><li>A warm, candlelit night look.</li></ul>]]></description>
       <pubDate>Wed, 30 Dec 2026 18:39:35 +0000</pubDate>
