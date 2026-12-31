@@ -9,15 +9,18 @@
   // ---- where books are kept ----
   var db = new Promise(function (ok, no) { var r = indexedDB.open('glance-books', 1); r.onupgradeneeded = function () { ['books', 'shelf', 'pens', 'words'].forEach(function (s) { r.result.createObjectStore(s) }) }; r.onsuccess = function () { ok(r.result) }; r.onerror = function () { no(r.error) } });
   db.catch(function () {});
-  function run(store, mode, f) { return db.then(function (d) { return new Promise(function (ok, no) { var t = d.transaction(store, mode), q = f(t.objectStore(store)); t.oncomplete = function () { ok(q && q.result) }; t.onerror = t.onabort = function () { no(t.error) } }) }) }
-  var get = function (s, k) { return run(s, 'readonly', function (o) { return o.get(k) }).catch(function () { return null }) };
+  function run(store, mode, f, from) { return (from || db).then(function (d) { return new Promise(function (ok, no) { var t = d.transaction(store, mode), q = f(t.objectStore(store)); t.oncomplete = function () { ok(q && q.result) }; t.onerror = t.onabort = function () { no(t.error) } }) }) }
+  // Some browsers never answer when asked for the kept books. Reading waits three seconds, then goes on without them.
+  var patience = new Promise(function (ok, no) { setTimeout(no, 3000) }); patience.catch(function () {});
+  function soon() { return Promise.race([db, patience]) }
+  var get = function (s, k) { return run(s, 'readonly', function (o) { return o.get(k) }, soon()).catch(function () { return null }) };
   var put = function (s, k, v) { return run(s, 'readwrite', function (o) { return o.put(v, k) }) };
   // The first time, a case opens at the law desk, and a PDF at the desk picked on read.html.
   var desk = document.body.dataset.desk || ''; try { desk = desk || localStorage.getItem('gl-scene') || '' } catch (e) {}
   var prefs = {}; try { prefs = JSON.parse(localStorage.getItem('glance-look') || '{}') } catch (e) {}
 
   var classics = [], mine = [], frame = null, ready = false, waiting = [], opened = false, now = null;
-  function list() { return run('shelf', 'readonly', function (o) { return o.getAll() }).catch(function () { return [] }).then(function (l) { mine = l.sort(function (a, b) { return b.when - a.when }) }) }
+  function list() { return run('shelf', 'readonly', function (o) { return o.getAll() }, soon()).catch(function () { return [] }).then(function (l) { mine = l.sort(function (a, b) { return b.when - a.when }) }) }
   var picture = function (e) { return e.cover || (/^my-/.test(e.id) ? '' : 'reader/covers/' + e.id + '.webp') };
 
   // ---- the shelf ----
@@ -32,7 +35,7 @@
       x.onclick = function () { if (x.textContent === 'Remove') { x.textContent = 'Remove for good?'; setTimeout(function () { x.textContent = 'Remove' }, 4000); return } Promise.all(['shelf', 'books', 'pens', 'words'].map(function (s) { return run(s, 'readwrite', function (o) { return o.delete(e.id) }) })).then(list).then(draw) };
       w.append(book(e, e.read >= 1 ? 'Finished' : Math.floor((e.read || 0) * 100) + '% read'), x); a.append(w);
     });
-    g.replaceChildren(); classics.forEach(function (e) { g.append(book(e, e.author)) });
+    if (g.dataset.full || !classics.length) return; g.dataset.full = 1; g.replaceChildren(); classics.forEach(function (e) { g.append(book(e, e.author)) });
   }
 
   // ---- the reader, on top of the page ----
@@ -113,9 +116,9 @@
   input.onchange = function () { var f = input.files[0]; input.value = ''; if (f) add(f) };
   addEventListener('dragover', function (e) { if (e.dataTransfer && [].slice.call(e.dataTransfer.types).indexOf('Files') >= 0) e.preventDefault() });
   addEventListener('drop', function (e) { var f = e.dataTransfer && e.dataTransfer.files[0]; if (f) { e.preventDefault(); add(f) } });
-  Promise.all([fetch('reader/classics.json').then(function (r) { return r.json() }).then(function (c) { classics = c }), list()]).then(function () {
-    draw(); byName(); brought(); addEventListener('hashchange', byName);
-  });
+  // The free books are written in the page, so they show at once. Your own books join them when the browser hands them over.
+  var baked = $('#classics'), books = baked ? Promise.resolve(JSON.parse(baked.textContent)) : fetch('reader/classics.json').then(function (r) { return r.json() });
+  books.then(function (c) { classics = c; draw() }).catch(function () {}).then(list).then(function () { draw(); byName(); brought(); addEventListener('hashchange', byName) });
   addEventListener('load', function () { setTimeout(warm, 1200) });
   var v = $('#film'); if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.controls = true }
 })();
