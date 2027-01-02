@@ -6,6 +6,7 @@
   var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e }, say = function (t) { err.textContent = t || ''; err.hidden = !t };
   // One line per sentence, without cutting at "No. 4", "Inc." or "4.2".
   function lines(p) { p = p.replace(/\s+/g, ' ').trim(); var out = [], cur = ''; p.split(/(?<=[.!?]["”’)]?)\s+(?=["“(]?[A-Z0-9(])/).forEach(function (s) { cur = cur ? cur + ' ' + s : s; if (/(\b(al|Fig|Figs|Eq|Eqs|Ref|Refs|Tab|cf|ca|approx|resp|ref|vol|pp|No|Nos|Inc|Ltd|Co|Corp|Mr|Mrs|Ms|Dr|St|Art|Sec|cl|para|v|vs|e\.g|i\.e|etc)\.|^\(?[\dA-Za-z]{1,3}[.)]|^\d+(\.\d+)+\.?)$/.test(cur)) return; out.push(cur); cur = '' }); if (cur) out.push(cur); return out }
+  var auto = 0;
   function build(paras, title) {
     turn++; rows = []; $('.nextl').append(nx); deed.replaceChildren(); flags.replaceChildren(); $('.top3 b').textContent = title; var n = 0, hit = F.map(function () { return [] });
     paras.forEach(function (p) { lines(p).forEach(function (s) {
@@ -13,7 +14,7 @@
       if (head) { deed.append(el('p', 'ln head', s)); return }
       var b = el('button', 'ln', s); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); var f = []; F.forEach(function (x, i) { if (x[1].test(s)) { f.push(x[0]); hit[i].push(b) } }); if (f.length) b.dataset.f = f.join(', '); b.onclick = function () { tap(b) }; deed.append(b); rows.push(b) }) });
     F.forEach(function (x, i) { if (!hit[i].length) return; var b = el('button', '', x[0]), k = 0; b.type = 'button'; b.append(el('i', '', String(hit[i].length))); b.setAttribute('aria-label', x[0] + ', ' + hit[i].length + (hit[i].length === 1 ? ' line' : ' lines')); b.onclick = function () { var r = hit[i][k++ % hit[i].length]; go(r); if (!r.classList.contains('on')) tap(r) }; flags.append(b) });
-    $('.first3').hidden = !flags.children.length; B.classList.add('hasopen'); $('.top3').scrollIntoView({ block: 'start' }); if (window.glanceSend) glanceSend('demo'); say('');
+    $('.first3').hidden = !flags.children.length; B.classList.add('hasopen'); $('.top3').scrollIntoView({ block: 'start' }); if (!auto && window.glanceSend) glanceSend('demo'); say('');
   }
   function go(r) { r.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
   function tap(b) {
@@ -63,4 +64,12 @@
   $('#cshut').onclick = function () { turn++; rows = []; $('.nextl').append(nx); deed.replaceChildren(); B.classList.remove('hasopen'); scrollTo(0, 0); say('') };
   nx.onclick = function () { var r = rows.filter(function (x) { return !x.classList.contains('on') && x.dataset.f })[0] || rows.filter(function (x) { return !x.classList.contains('on') })[0]; if (!r) return; tap(r); go(r.nextSibling) };
   $('#ccopy').onclick = function () { var me = this, o = rows.filter(function (r) { return r.ans || saved[r.textContent] }).map(function (r) { return r.textContent + '\nIn simple words: ' + (r.ans || saved[r.textContent]) }), done = function (t) { me.textContent = t; setTimeout(function () { me.textContent = 'Copy my notes' }, 2600) }; if (!o.length) return done('Tap a line first'); navigator.clipboard.writeText(o.join('\n\n')).then(function () { done('Copied') }, function () { done('Copy didn’t work') }) };
+  // simplify-research-paper.html#intellect-4 opens a first page we prepared, from papers/. Only papers whose licence allows it.
+  var ready = location.hash.slice(1);
+  if (/^[a-z0-9-]{3,40}$/.test(ready || '')) fetch('papers/' + ready + '.json').then(function (r) { if (!r.ok) throw 0; return r.json() }).then(function (d) {
+    d.lines.forEach(function (x) { saved[x.q] = x.a }); auto = 1; build(d.lines.map(function (x) { return x.q }), d.title); auto = 0;
+    var c = el('p', 'fine', d.credit + ' '), a = el('a', '', 'Read the full paper'); a.href = d.url; a.rel = 'noopener'; c.append(a, '. To tap the other pages too, save its PDF, then close this and open the PDF here.'); deed.append(c);
+    deed.addEventListener('click', function (e) { if (!sent && e.target.closest('.ln') && window.glanceSend) { sent = 1; glanceSend('demo') } });
+    if (rows[0]) tap(rows[0]);
+  }).catch(function () { say('That page didn’t open. You can open your own paper here instead.') });
 })();

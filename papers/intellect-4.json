@@ -1,0 +1,35 @@
+{
+ "title": "INTELLECT-4: Technical Report, page 1",
+ "credit": "Text from “INTELLECT-4: Technical Report” by Prime Intellect, CC BY 4.0. The simple words are by Glance, not by the authors.",
+ "url": "https://arxiv.org/abs/2612.35428",
+ "lines": [
+  {
+   "q": "How well open-weight models handle long-running agentic work depends on co-designing post-training data, environments, agent harnesses, and reinforcement learning (RL) infrastructure.",
+   "a": "Some AI models can be downloaded by anyone. To make one good at long jobs, you can’t fix only one thing. The training examples, the practice tasks, the program around the model and the training computers must be planned together."
+  },
+  {
+   "q": "We present INTELLECT-4, a 284B-parameter Mixture-of-Experts model post-trained from DeepSeek-V4-Flash-Base on a single unified stack spanning data generation, supervised fine-tuning, asynchronous RL (1,130 steps, 9.5 days on 456 B200 GPUs), and evaluation.",
+   "a": "This is their model, INTELLECT-4. They didn’t start from zero. They took DeepSeek’s base model and trained it further.\nMixture-of-Experts: the model has many parts, and only some of them work on each piece of text.\nSupervised fine-tuning: it learns by copying good examples.\nAsynchronous RL: it practises tasks and learns from the scores, and both go on at the same time. This took 9.5 days."
+  },
+  {
+   "q": "We open-source the model weights on Hugging Face alongside the core stack: prime-rl, verifiers, and Prime Agent.",
+   "a": "Anyone can download the model, and the three tools they built it with.\nWeights: the numbers a model learns in training. They are the model."
+  },
+  {
+   "q": "We train INTELLECT-4 in Prime Agent, so it operates natively as a recursive language model (RLM): writing Python in a persistent kernel, calling tools from code, compacting context beyond the context window, and delegating subtasks to sub-agents.",
+   "a": "They trained the model inside the same program it will be used in, so this way of working is normal for it. It writes Python code to do its work, and uses its tools from that code. When its memory gets full, it shortens its notes and carries on. It can also give small jobs to helper agents.\nPersistent kernel: a Python session that stays open, so earlier results are still there."
+  },
+  {
+   "q": "Across 14 agentic benchmarks covering coding, knowledge work, and frontier environments, INTELLECT-4 outperforms DeepSeek-V4-Flash-0731 (post-trained from the same base model) on 13 of 14 suites, ranks first overall and on seven individual suites among six evaluated open-weight models, and defines the overall score-versus-inference-cost Pareto frontier.",
+   "a": "They ran 14 tests. INTELLECT-4 beat DeepSeek’s own model on 13 of them. That is a fair match, because both began from the same base. Among the six open models they tested, it came first overall, and first on seven of the tests.\nPareto frontier: the best deals. For a model on this line, you can’t get a higher score without paying more."
+  },
+  {
+   "q": "In cross-harness evaluations holding INTELLECT-4 weights fixed, model-harness co-training pays off directly: running natively as an RLM inside Prime Agent places INTELLECT-4 at the top of the pass-rate versus cost frontier over external harnesses.",
+   "a": "They kept the model the same and only changed the program around it. It did best for its cost in Prime Agent, the one it was trained in. So training the model and its program together helped.\nHarness: the program around a model that gives it tools and runs its steps."
+  },
+  {
+   "q": "Figure 1: Mean benchmark score versus theoretical per-episode inference cost.",
+   "a": "The picture on page 1. Up means a better score. Left means cheaper to run. So the best place is the top left.\nEpisode: one full try at one task."
+  }
+ ]
+}
